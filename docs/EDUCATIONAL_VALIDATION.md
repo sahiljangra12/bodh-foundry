@@ -19,6 +19,7 @@ This is not peer review.
 - A difference-in-differences example was too noisy to show its point, so its sample was enlarged.
 - A reference slope written by hand (0.926) was wrong. NumPy gives 0.918.
 - The opening animation stopped before its first frame when motion was allowed. A test now plays it.
+- R did not start in a real browser, although the same examples ran in the build. The wrong build of webR was loaded. Browser tests now run R and Python for real.
 
 ## Evidence behind the teaching choices
 
