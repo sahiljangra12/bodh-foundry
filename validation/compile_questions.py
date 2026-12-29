@@ -4,8 +4,8 @@ import hashlib, json, math, pathlib, re, sqlite3, sys
 import numpy as np
 R = pathlib.Path(__file__).resolve().parents[1]
 POOL = {"p": "practice", "h": "assessment", "d": "diagnostic"}; MIN = {"num": 3, "mc": 1.5, "multi": 2, "tf": 2, "code": 1, "open": 6}
-lessons = {f.stem for f in (R / "content/lessons").glob("*.md")}; objectives = {}
-for f in (R / "content/lessons").glob("*.md"):
+lessons = {f.stem for f in sorted((R / "content/lessons").glob("*.md"))}; objectives = {}
+for f in sorted((R / "content/lessons").glob("*.md")):
     objectives[f.stem] = [l[4:].strip() for l in f.read_text().split("objectives:\n")[1].split("concepts:")[0].splitlines()]
 out, errs, count = [], [], {}
 for part in re.split(r"^@ ", (R / "content/questions/bank.txt").read_text(), flags=re.M)[1:]:

@@ -4,7 +4,7 @@ import csv, json, math, pathlib, re, sys
 import yaml
 R = pathlib.Path(__file__).resolve().parents[1]; L = R / "content/library"; errs = []
 Y = {n: yaml.safe_load((L / f"{n}.yaml").read_text()) for n in ("schools", "datasets", "projects", "paths", "refs", "calendar", "labs", "researcher-modules")}
-lessons = {f.stem: yaml.safe_load(f.read_text().split("---\n")[1]) | {"body": f.read_text().split("---\n", 2)[2]} for f in (R / "content/lessons").glob("*.md")}
+lessons = {f.stem: yaml.safe_load(f.read_text().split("---\n")[1]) | {"body": f.read_text().split("---\n", 2)[2]} for f in sorted((R / "content/lessons").glob("*.md"))}
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower().replace("²", "2")).strip("-")
 env = dict(sqrt=math.sqrt, exp=math.exp, log=math.log, abs=abs, pi=math.pi, comb=math.comb, factorial=math.factorial)
 js = lambda e: re.sub(r"\b(sqrt|exp|log|abs)\(", r"Math.\1(", e).replace("pi)", "Math.PI)")

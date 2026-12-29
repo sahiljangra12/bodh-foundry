@@ -234,9 +234,9 @@
 "example": "3,627 to 3,774 g.",
 "confused": "credible interval",
 "lessons": [
-"reporting-results",
 "confidence-intervals",
-"reading-papers"
+"reading-papers",
+"reporting-results"
 ],
 "formula": "confidence-interval-for-a-mean"
 },
@@ -313,8 +313,8 @@
 "example": "Positive when both tend to be high together.",
 "confused": "correlation",
 "lessons": [
-"matrices",
-"expected-value"
+"expected-value",
+"matrices"
 ],
 "formula": null
 },
@@ -476,10 +476,10 @@
 "example": "1.8 fewer errors a week.",
 "confused": "p-value",
 "lessons": [
-"reporting-results",
+"hypothesis-tests",
 "reading-papers",
-"statistical-power",
-"hypothesis-tests"
+"reporting-results",
+"statistical-power"
 ],
 "formula": null
 },
@@ -783,8 +783,8 @@
 "example": "log₁₀ 1000 = 3",
 "confused": "square root",
 "lessons": [
-"logarithms",
-"emissions-decomposition"
+"emissions-decomposition",
+"logarithms"
 ],
 "formula": "logarithm-of-a-product"
 },
@@ -806,8 +806,8 @@
 "example": "5 for 2, 4 and 9",
 "confused": "median",
 "lessons": [
-"describing-data",
-"derivatives"
+"derivatives",
+"describing-data"
 ],
 "formula": "sample-mean"
 },
@@ -818,8 +818,8 @@
 "example": "4 for 2, 4 and 9",
 "confused": "mean",
 "lessons": [
-"describing-data",
-"bootstrap"
+"bootstrap",
+"describing-data"
 ],
 "formula": null
 },
@@ -1156,8 +1156,8 @@
 "example": "One command rebuilds the table.",
 "confused": "replication",
 "lessons": [
-"research-portfolio",
-"reproducible-work"
+"reproducible-work",
+"research-portfolio"
 ],
 "formula": null
 },
