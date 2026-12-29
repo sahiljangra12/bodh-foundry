@@ -13,14 +13,14 @@ def get(u, n=3):
         except Exception as e:
             if i == n - 1: return type(e).__name__, b""
         time.sleep(3 * (i + 1))
-norm = lambda s: re.sub(r"[^a-z0-9 ]", "", re.sub(r"<.*?>", "", s).lower()).strip(); rows, bad = [], 0
+norm = lambda s: " ".join(re.sub(r"[^a-z0-9]+", " ", re.sub(r"<.*?>", "", s).lower()).split()); rows, bad = [], 0
 for k, r in refs.items():
     if r.get("doi"):
         c, b = get("https://api.crossref.org/works/" + urllib.parse.quote(str(r["doi"])))
         if c == 200:
             m = json.loads(b)["message"]; t = " ".join(m.get("title", []) + m.get("subtitle", [])); a, z = norm(r["t"]), norm(t)
             ok = difflib.SequenceMatcher(None, a, z).ratio() > .75 or a.startswith(norm((m.get("title") or [""])[0])) or z.startswith(a); y = (m.get("published") or m.get("issued") or {}).get("date-parts", [[None]])[0][0]
-            rows.append((k, "DOI matches" if ok else "WRONG WORK", t[:90], y)); bad += not ok
+            rows.append((k, "DOI matches" if ok else "WRONG WORK", " ".join(t.split())[:90], y)); bad += not ok
         else: rows.append((k, f"DOI answer {c}", r["doi"], "")); bad += c == 404
         time.sleep(.3)
     else: c, _ = get(r["u"]); rows.append((k, "link opens" if c == 200 else f"link answer {c}", r["u"], ""))

@@ -21,7 +21,7 @@ jobs:
       - name: Answer keys, formulas, daily tasks and laboratories
         run: python3 validation/compile_questions.py && python3 validation/compile_content.py && npm test
       - name: Live site and Datawise links
-        run: node scripts/live_check.mjs https://sahiljangra12.github.io/bodh-foundry/
+        run: node scripts/live_check.mjs https://sahillab.com/bodh-foundry/
       - name: Code examples and references (Sundays, or started by hand)
         if: ${{ !cancelled() }}
         run: |

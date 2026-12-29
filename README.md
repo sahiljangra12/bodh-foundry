@@ -2,7 +2,7 @@
 
 **Understand anything. Discover something.** Mathematics, statistics, programming and research, taught with real data and live experiments. A division of Sahil Lab.
 
-**Website:** https://sahiljangra12.github.io/bodh-foundry/
+**Website:** https://sahillab.com/bodh-foundry/
 
 | | |
 |---|---|
