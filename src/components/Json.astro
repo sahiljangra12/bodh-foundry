@@ -1,0 +1,4 @@
+---
+const { id, data } = Astro.props as { id: string; data: any };
+---
+<script type="application/json" id={id} set:html={JSON.stringify(data).replace(/</g, '\\u003c')} is:inline></script>

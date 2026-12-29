@@ -1,0 +1,4 @@
+---
+import fs from 'node:fs'; import { u } from '../lib/content'; const { id, eager } = Astro.props as { id?: string; eager?: boolean }; const ok = id && fs.existsSync(`public/illustrations/${id}-dark.webp`);
+---
+{ok && ['dark', 'light'].map(t => <img class={`pic ${t[0]}`} src={u(`illustrations/${id}-${t}.webp`)} alt="" width="640" height="400" loading={eager ? 'eager' : 'lazy'} decoding="async" />)}

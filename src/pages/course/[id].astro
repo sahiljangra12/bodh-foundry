@@ -1,0 +1,4 @@
+---
+import School from '../../components/School.astro'; import { schools } from '../../lib/content'; export const getStaticPaths = () => schools.map(s => ({ params: { id: s.id } }));
+---
+<School id={Astro.params.id} course />

@@ -1,0 +1,54 @@
+{
+  "name": "bodh-foundry",
+  "version": "1.0.0",
+  "description": "BodhFoundry: mathematics, statistics, programming and research, taught with real data. A division of Sahil Lab.",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "verify": "python3 validation/facts.py && python3 validation/compile_questions.py && python3 validation/compile_content.py && python3 validation/run_examples.py --check && node validation/run_r.mjs --check",
+    "check": "astro check",
+    "build": "astro build",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "serve": "node scripts/serve.mjs",
+    "pictures": "node scripts/pictures.mjs",
+    "release": "npm run verify && npm run check && npm run build && npm test && npm run test:browser"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sahiljangra12/bodh-foundry.git"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/sahiljangra12/bodh-foundry/issues"
+  },
+  "homepage": "https://github.com/sahiljangra12/bodh-foundry#readme",
+  "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "^6.0.1",
+    "@fontsource-variable/newsreader": "^6.0.2",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "astro": "^7.5.4",
+    "katex": "^0.19.4",
+    "marked": "^18.4.5",
+    "sql.js": "^1.17.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "axe-core": "^4.14.1",
+    "pyodide": "^314.0.8",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
+    "webr": "^0.6.1"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,5 @@
+---
+import { forClient } from '../lib/content'; const { qs } = Astro.props as { qs: any[] }; const data = JSON.stringify(qs.map(forClient)).replace(/</g, '\\u003c');
+---
+<bodh-quiz class="quiz"><script type="application/json" set:html={data} is:inline></script><noscript><p>The questions need JavaScript.</p></noscript></bodh-quiz>
+<script>import '../scripts/quiz';</script>

@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro'; import LessonTile from '../components/LessonTile.astro'; import { lessons, paths, u } from '../lib/content'; const first = lessons.filter(l => !l.prereqs.length);
+---
+<Base title="Learn" desc="Find a starting point: a short placement check, ten learning paths, or a single lesson."><div class="wrap"><div class="head"><h1>Where would you like to begin?</h1><p class="lead">Ten questions suggest a path. You can ignore the suggestion, and nothing leaves your browser.</p><div class="row" style="margin-top:1.6rem"><a class="btn solid" href={u('assessment/diagnostic/')}>Find my starting point</a><a class="btn" href={u('paths/')}>See all paths</a><a class="btn" href={u('my-learning/#preferences')}>Set preferences</a></div></div>
+<section class="band" style="padding-top:0"><div class="sec"><div><h2>Lessons that need nothing first</h2></div></div><div class="grid">{first.map(l => <LessonTile id={l.id} />)}</div></section>
+<section class="band"><div class="sec"><div><h2>Learning paths</h2></div><a class="btn" href={u('paths/')}>Compare paths</a></div><ul class="rows">{paths.map(p => <li><a class="r" href={u(`path/${p.id}/`)}><b>{p.title}</b><span>{p.who}</span><span>{p.lessons.length} lessons</span></a></li>)}</ul></section></div></Base>

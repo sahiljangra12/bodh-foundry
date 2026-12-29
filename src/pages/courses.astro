@@ -1,0 +1,5 @@
+---
+import Base from '../layouts/Base.astro'; import { inSchool, lessons, schools, u } from '../lib/content';
+---
+<Base title="Courses" desc="Fourteen schools, from mathematics to scientific writing, with every published lesson."><div class="wrap"><div class="head"><h1>Fourteen schools, one connected course</h1><p class="lead">{lessons.length} lessons are published. Each one names what it builds on, so you can start anywhere and find your way back.</p></div>
+<ul class="rows">{schools.map(s => <li data-ac={s.accent}><a class="r" href={u(`course/${s.id}/`)}><b style="font-size:1.5rem">{s.name}</b><span>{s.line}</span><span class="meta">{inSchool(s.id).length} {inSchool(s.id).length === 1 ? 'lesson' : 'lessons'}</span></a></li>)}</ul></div></Base>

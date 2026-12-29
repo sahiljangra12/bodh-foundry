@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro'; import LessonTile from './LessonTile.astro'; import LabTile from './LabTile.astro'; import { inSchool, labs, questions, refs, school, u } from '../lib/content';
+const { id, course } = Astro.props as { id: string; course?: boolean }; const s = school[id], ls = inSchool(id), lb = Object.keys(labs).filter(k => labs[k].school === id), bk = Object.entries(refs).filter(([k, r]) => r.book && ls.some(l => l.refs.includes(k) || r.for?.includes(l.id))), pq = questions.filter(q => q.pool === 'assessment' && ls.some(l => l.id === q.lesson)).length;
+---
+<Base title={course ? `${s.name} course` : s.name} desc={`${s.name} at BodhFoundry: ${s.line} ${ls.length} lessons with real data, laboratories and practice.`}>
+<div class="wrap" data-ac={s.accent}><div class="head"><p class="crumb"><a href={u('courses/')}>Courses</a> / {s.name}</p><h1>{s.name}</h1><p class="lead">{s.line}</p><p class="soft">{ls.length} {ls.length === 1 ? 'lesson' : 'lessons'}, {ls.reduce((a, l) => a + l.minutes, 0)} minutes of study{lb.length ? `, ${lb.length} ${lb.length === 1 ? 'laboratory' : 'laboratories'}` : ''}.</p></div>
+<h2 class="vh">Lessons</h2><div class="grid">{ls.map(l => <LessonTile id={l.id} />)}</div>
+{lb.length > 0 && <section class="band"><div class="sec"><h2>Laboratories</h2></div><div class="grid">{lb.map(k => <LabTile id={k} />)}</div></section>}
+<section class="band two"><div><h2>Books for this subject</h2><ul class="rows" style="margin-top:1.2rem">{bk.slice(0, 5).map(([k, r]) => <li><a class="r" style="grid-template-columns:1fr" href={u(`books/#${k}`)}><b>{r.t}</b><span>{r.a}</span></a></li>)}</ul></div>
+<div><h2>Not written yet</h2><p class="soft" style="margin-top:.8rem">These topics are on the roadmap. They will appear when they are finished and checked.</p><ul class="soft">{s.planned.map(p => <li>{p}</li>)}</ul>{pq > 0 && <p style="margin-top:1.6rem"><a class="btn" href={u(`assessment/${id}/`)}>Take the assessment ({pq} questions)</a></p>}</div></section></div>
+</Base>

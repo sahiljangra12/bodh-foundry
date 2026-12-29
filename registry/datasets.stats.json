@@ -1,0 +1,1214 @@
+{
+ "penguins": {
+  "rows": 344,
+  "columns": [
+   {
+    "name": "species",
+    "type": "text",
+    "missing": 0,
+    "distinct": 3
+   },
+   {
+    "name": "island",
+    "type": "text",
+    "missing": 0,
+    "distinct": 3
+   },
+   {
+    "name": "bill_length_mm",
+    "type": "number",
+    "missing": 2,
+    "min": 32.1,
+    "median": 44.45,
+    "max": 59.6
+   },
+   {
+    "name": "bill_depth_mm",
+    "type": "number",
+    "missing": 2,
+    "min": 13.1,
+    "median": 17.3,
+    "max": 21.5
+   },
+   {
+    "name": "flipper_length_mm",
+    "type": "number",
+    "missing": 2,
+    "min": 172.0,
+    "median": 197.0,
+    "max": 231.0
+   },
+   {
+    "name": "body_mass_g",
+    "type": "number",
+    "missing": 2,
+    "min": 2700.0,
+    "median": 4050.0,
+    "max": 6300.0
+   },
+   {
+    "name": "sex",
+    "type": "text",
+    "missing": 11,
+    "distinct": 2
+   },
+   {
+    "name": "year",
+    "type": "number",
+    "missing": 0,
+    "min": 2007.0,
+    "median": 2008.0,
+    "max": 2009.0
+   }
+  ],
+  "bytes": 16735,
+  "sha256": "f2d6493fc64ad958edbabd55eb0fc989af2c5a0458a2c79ccffe7985606feb60",
+  "preview": [
+   {
+    "species": "Adelie",
+    "island": "Torgersen",
+    "bill_length_mm": 39.1,
+    "bill_depth_mm": 18.7,
+    "flipper_length_mm": 181.0,
+    "body_mass_g": 3750.0,
+    "sex": "male",
+    "year": 2007
+   },
+   {
+    "species": "Adelie",
+    "island": "Torgersen",
+    "bill_length_mm": 39.5,
+    "bill_depth_mm": 17.4,
+    "flipper_length_mm": 186.0,
+    "body_mass_g": 3800.0,
+    "sex": "female",
+    "year": 2007
+   },
+   {
+    "species": "Adelie",
+    "island": "Torgersen",
+    "bill_length_mm": 40.3,
+    "bill_depth_mm": 18.0,
+    "flipper_length_mm": 195.0,
+    "body_mass_g": 3250.0,
+    "sex": "female",
+    "year": 2007
+   },
+   {
+    "species": "Adelie",
+    "island": "Torgersen",
+    "bill_length_mm": null,
+    "bill_depth_mm": null,
+    "flipper_length_mm": null,
+    "body_mass_g": null,
+    "sex": null,
+    "year": 2007
+   },
+   {
+    "species": "Adelie",
+    "island": "Torgersen",
+    "bill_length_mm": 36.7,
+    "bill_depth_mm": 19.3,
+    "flipper_length_mm": 193.0,
+    "body_mass_g": 3450.0,
+    "sex": "female",
+    "year": 2007
+   },
+   {
+    "species": "Adelie",
+    "island": "Torgersen",
+    "bill_length_mm": 39.3,
+    "bill_depth_mm": 20.6,
+    "flipper_length_mm": 190.0,
+    "body_mass_g": 3650.0,
+    "sex": "male",
+    "year": 2007
+   }
+  ]
+ },
+ "us-states-2009": {
+  "rows": 51,
+  "columns": [
+   {
+    "name": "state",
+    "type": "text",
+    "missing": 0,
+    "distinct": 51
+   },
+   {
+    "name": "hs_grad",
+    "type": "number",
+    "missing": 0,
+    "min": 79.9,
+    "median": 87.4,
+    "max": 91.8
+   },
+   {
+    "name": "poverty",
+    "type": "number",
+    "missing": 0,
+    "min": 8.5,
+    "median": 14.2,
+    "max": 21.9
+   },
+   {
+    "name": "single",
+    "type": "number",
+    "missing": 0,
+    "min": 17.9,
+    "median": 25.5,
+    "max": 48.0
+   },
+   {
+    "name": "urban",
+    "type": "number",
+    "missing": 0,
+    "min": 17.38,
+    "median": 59.17,
+    "max": 100.0
+   },
+   {
+    "name": "violent",
+    "type": "number",
+    "missing": 0,
+    "min": 119.9,
+    "median": 366.4,
+    "max": 1348.9
+   },
+   {
+    "name": "murder",
+    "type": "number",
+    "missing": 0,
+    "min": 0.9,
+    "median": 4.7,
+    "max": 24.2
+   }
+  ],
+  "bytes": 2120,
+  "sha256": "611795bc3d657939060144a2a28ecfad3661ac95b863a18b3677c4ff20629273",
+  "preview": [
+   {
+    "state": "Alabama",
+    "hs_grad": 82.1,
+    "poverty": 17.5,
+    "single": 29.0,
+    "urban": 48.65,
+    "violent": 459.9,
+    "murder": 7.1
+   },
+   {
+    "state": "Alaska",
+    "hs_grad": 91.4,
+    "poverty": 9.0,
+    "single": 25.5,
+    "urban": 44.46,
+    "violent": 632.6,
+    "murder": 3.2
+   },
+   {
+    "state": "Arizona",
+    "hs_grad": 84.2,
+    "poverty": 16.5,
+    "single": 25.7,
+    "urban": 80.07,
+    "violent": 423.2,
+    "murder": 5.5
+   },
+   {
+    "state": "Arkansas",
+    "hs_grad": 82.4,
+    "poverty": 18.8,
+    "single": 26.3,
+    "urban": 39.54,
+    "violent": 530.3,
+    "murder": 6.3
+   },
+   {
+    "state": "California",
+    "hs_grad": 80.6,
+    "poverty": 14.2,
+    "single": 27.8,
+    "urban": 89.73,
+    "violent": 473.4,
+    "murder": 5.4
+   },
+   {
+    "state": "Colorado",
+    "hs_grad": 89.3,
+    "poverty": 12.9,
+    "single": 21.4,
+    "urban": 76.86,
+    "violent": 340.9,
+    "murder": 3.2
+   }
+  ]
+ },
+ "global-temperature": {
+  "rows": 146,
+  "columns": [
+   {
+    "name": "year",
+    "type": "number",
+    "missing": 0,
+    "min": 1880.0,
+    "median": 1952.5,
+    "max": 2025.0
+   },
+   {
+    "name": "anomaly_c",
+    "type": "number",
+    "missing": 0,
+    "min": -0.4817,
+    "median": -0.0291,
+    "max": 1.2817
+   }
+  ],
+  "bytes": 1800,
+  "sha256": "7ce4e6b41e197bfaea913d21fdb60a30a05364488bc8d58552748276531c1b74",
+  "preview": [
+   {
+    "year": 1880,
+    "anomaly_c": -0.1708
+   },
+   {
+    "year": 1881,
+    "anomaly_c": -0.0883
+   },
+   {
+    "year": 1882,
+    "anomaly_c": -0.1133
+   },
+   {
+    "year": 1883,
+    "anomaly_c": -0.1742
+   },
+   {
+    "year": 1884,
+    "anomaly_c": -0.285
+   },
+   {
+    "year": 1885,
+    "anomaly_c": -0.335
+   }
+  ]
+ },
+ "co2-mauna-loa": {
+  "rows": 67,
+  "columns": [
+   {
+    "name": "year",
+    "type": "number",
+    "missing": 0,
+    "min": 1959.0,
+    "median": 1992.0,
+    "max": 2025.0
+   },
+   {
+    "name": "co2_ppm",
+    "type": "number",
+    "missing": 0,
+    "min": 315.98,
+    "median": 356.54,
+    "max": 427.35
+   },
+   {
+    "name": "uncertainty_ppm",
+    "type": "number",
+    "missing": 0,
+    "min": 0.12,
+    "median": 0.12,
+    "max": 0.12
+   }
+  ],
+  "bytes": 1164,
+  "sha256": "7fae2fc535429cf617f2e16bf176ddd81a0a99be8bac5397e1ef896a0b4bf401",
+  "preview": [
+   {
+    "year": 1959,
+    "co2_ppm": 315.98,
+    "uncertainty_ppm": 0.12
+   },
+   {
+    "year": 1960,
+    "co2_ppm": 316.91,
+    "uncertainty_ppm": 0.12
+   },
+   {
+    "year": 1961,
+    "co2_ppm": 317.64,
+    "uncertainty_ppm": 0.12
+   },
+   {
+    "year": 1962,
+    "co2_ppm": 318.45,
+    "uncertainty_ppm": 0.12
+   },
+   {
+    "year": 1963,
+    "co2_ppm": 318.99,
+    "uncertainty_ppm": 0.12
+   },
+   {
+    "year": 1964,
+    "co2_ppm": 319.62,
+    "uncertainty_ppm": 0.12
+   }
+  ]
+ },
+ "countries-2022": {
+  "rows": 153,
+  "columns": [
+   {
+    "name": "iso_code",
+    "type": "text",
+    "missing": 0,
+    "distinct": 153
+   },
+   {
+    "name": "country",
+    "type": "text",
+    "missing": 0,
+    "distinct": 153
+   },
+   {
+    "name": "population",
+    "type": "number",
+    "missing": 0,
+    "min": 1137101.0,
+    "median": 12119338.0,
+    "max": 1425423209.0
+   },
+   {
+    "name": "gdp",
+    "type": "number",
+    "missing": 0,
+    "min": 3259313986.0,
+    "median": 138390156500.0,
+    "max": 26966016991166.0
+   },
+   {
+    "name": "co2",
+    "type": "number",
+    "missing": 0,
+    "min": 0.352,
+    "median": 30.68,
+    "max": 11695.013
+   },
+   {
+    "name": "gdp_per_capita",
+    "type": "number",
+    "missing": 0,
+    "min": 688.9,
+    "median": 12658.8,
+    "max": 131990.5
+   },
+   {
+    "name": "co2_per_capita",
+    "type": "number",
+    "missing": 0,
+    "min": 0.056,
+    "median": 2.734,
+    "max": 35.771
+   }
+  ],
+  "bytes": 8470,
+  "sha256": "05134efc22c0c7832fa09b135466eb5fc49022ded7d0951a3dd5f5ef968e90e9",
+  "preview": [
+   {
+    "iso_code": "AFG",
+    "country": "Afghanistan",
+    "population": 40578847,
+    "gdp": 53303471617,
+    "co2": 9.043,
+    "gdp_per_capita": 1313.6,
+    "co2_per_capita": 0.223
+   },
+   {
+    "iso_code": "AGO",
+    "country": "Angola",
+    "population": 35635028,
+    "gdp": 158346237030,
+    "co2": 21.719,
+    "gdp_per_capita": 4443.6,
+    "co2_per_capita": 0.609
+   },
+   {
+    "iso_code": "ALB",
+    "country": "Albania",
+    "population": 2827614,
+    "gdp": 36171005594,
+    "co2": 4.385,
+    "gdp_per_capita": 12792.1,
+    "co2_per_capita": 1.551
+   },
+   {
+    "iso_code": "ARE",
+    "country": "United Arab Emirates",
+    "population": 10242085,
+    "gdp": 779701520404,
+    "co2": 213.149,
+    "gdp_per_capita": 76127.2,
+    "co2_per_capita": 20.811
+   },
+   {
+    "iso_code": "ARG",
+    "country": "Argentina",
+    "population": 45407904,
+    "gdp": 854914363923,
+    "co2": 186.453,
+    "gdp_per_capita": 18827.4,
+    "co2_per_capita": 4.106
+   },
+   {
+    "iso_code": "ARM",
+    "country": "Armenia",
+    "population": 2880880,
+    "gdp": 39721734780,
+    "co2": 7.624,
+    "gdp_per_capita": 13788.1,
+    "co2_per_capita": 2.646
+   }
+  ]
+ },
+ "emissions-panel": {
+  "rows": 264,
+  "columns": [
+   {
+    "name": "iso_code",
+    "type": "text",
+    "missing": 0,
+    "distinct": 8
+   },
+   {
+    "name": "country",
+    "type": "text",
+    "missing": 0,
+    "distinct": 8
+   },
+   {
+    "name": "year",
+    "type": "number",
+    "missing": 0,
+    "min": 1990.0,
+    "median": 2006.0,
+    "max": 2022.0
+   },
+   {
+    "name": "population",
+    "type": "number",
+    "missing": 0,
+    "min": 40746274.0,
+    "median": 175109452.5,
+    "max": 1426437269.0
+   },
+   {
+    "name": "gdp",
+    "type": "number",
+    "missing": 0,
+    "min": 171278462601.0,
+    "median": 2563847892497.5,
+    "max": 26966016991166.0
+   },
+   {
+    "name": "co2",
+    "type": "number",
+    "missing": 0,
+    "min": 39.159,
+    "median": 605.679,
+    "max": 11695.013
+   }
+  ],
+  "bytes": 14456,
+  "sha256": "8595596de60cb0b99d6de6b73d56f0ef9689983e76d08bfd8b4be81a06c5c630",
+  "preview": [
+   {
+    "iso_code": "BRA",
+    "country": "Brazil",
+    "year": 1990,
+    "population": 149143223.0,
+    "gdp": 1185475140000.0,
+    "co2": 218.658
+   },
+   {
+    "iso_code": "BRA",
+    "country": "Brazil",
+    "year": 1991,
+    "population": 151724253.0,
+    "gdp": 1213090136106.0,
+    "co2": 229.394
+   },
+   {
+    "iso_code": "BRA",
+    "country": "Brazil",
+    "year": 1992,
+    "population": 154275077.0,
+    "gdp": 1221828516629.0,
+    "co2": 233.601
+   },
+   {
+    "iso_code": "BRA",
+    "country": "Brazil",
+    "year": 1993,
+    "population": 156794574.0,
+    "gdp": 1298220757545.0,
+    "co2": 244.306
+   },
+   {
+    "iso_code": "BRA",
+    "country": "Brazil",
+    "year": 1994,
+    "population": 159265011.0,
+    "gdp": 1391783970549.0,
+    "co2": 254.002
+   },
+   {
+    "iso_code": "BRA",
+    "country": "Brazil",
+    "year": 1995,
+    "population": 161735079.0,
+    "gdp": 1468835128486.0,
+    "co2": 268.678
+   }
+  ]
+ },
+ "electricity-2023": {
+  "rows": 204,
+  "columns": [
+   {
+    "name": "iso_code",
+    "type": "text",
+    "missing": 0,
+    "distinct": 204
+   },
+   {
+    "name": "country",
+    "type": "text",
+    "missing": 0,
+    "distinct": 204
+   },
+   {
+    "name": "electricity_generation",
+    "type": "number",
+    "missing": 0,
+    "min": 0.01,
+    "median": 12.105,
+    "max": 9456.45
+   },
+   {
+    "name": "renewables_share_elec",
+    "type": "number",
+    "missing": 0,
+    "min": 0.0,
+    "median": 26.3035,
+    "max": 100.0
+   },
+   {
+    "name": "fossil_share_elec",
+    "type": "number",
+    "missing": 0,
+    "min": 0.0,
+    "median": 67.309,
+    "max": 100.0
+   },
+   {
+    "name": "nuclear_share_elec",
+    "type": "number",
+    "missing": 0,
+    "min": 0.0,
+    "median": 0.0,
+    "max": 65.195
+   },
+   {
+    "name": "carbon_intensity_elec",
+    "type": "number",
+    "missing": 0,
+    "min": 0.0,
+    "median": 493.035,
+    "max": 1306.14
+   }
+  ],
+  "bytes": 8985,
+  "sha256": "957e0449b1674c186296de2aa5cfde4a78c2953787cb9babcc4e06cfc429b018",
+  "preview": [
+   {
+    "iso_code": "ABW",
+    "country": "Aruba",
+    "electricity_generation": 1.0,
+    "renewables_share_elec": 17.0,
+    "fossil_share_elec": 83.0,
+    "nuclear_share_elec": 0.0,
+    "carbon_intensity_elec": 550.0
+   },
+   {
+    "iso_code": "AFG",
+    "country": "Afghanistan",
+    "electricity_generation": 0.97,
+    "renewables_share_elec": 86.598,
+    "fossil_share_elec": 13.402,
+    "nuclear_share_elec": 0.0,
+    "carbon_intensity_elec": 123.71
+   },
+   {
+    "iso_code": "AGO",
+    "country": "Angola",
+    "electricity_generation": 15.75,
+    "renewables_share_elec": 74.032,
+    "fossil_share_elec": 25.968,
+    "nuclear_share_elec": 0.0,
+    "carbon_intensity_elec": 183.49
+   },
+   {
+    "iso_code": "ALB",
+    "country": "Albania",
+    "electricity_generation": 9.01,
+    "renewables_share_elec": 100.0,
+    "fossil_share_elec": 0.0,
+    "nuclear_share_elec": 0.0,
+    "carbon_intensity_elec": 24.42
+   },
+   {
+    "iso_code": "ARE",
+    "country": "United Arab Emirates",
+    "electricity_generation": 167.53,
+    "renewables_share_elec": 8.757,
+    "fossil_share_elec": 70.686,
+    "nuclear_share_elec": 20.558,
+    "carbon_intensity_elec": 483.79
+   },
+   {
+    "iso_code": "ARG",
+    "country": "Argentina",
+    "electricity_generation": 148.56,
+    "renewables_share_elec": 34.767,
+    "fossil_share_elec": 59.202,
+    "nuclear_share_elec": 6.031,
+    "carbon_intensity_elec": 350.9
+   }
+  ]
+ },
+ "cell-nuclei": {
+  "rows": 569,
+  "columns": [
+   {
+    "name": "mean_radius",
+    "type": "number",
+    "missing": 0,
+    "min": 6.981,
+    "median": 13.37,
+    "max": 28.11
+   },
+   {
+    "name": "mean_texture",
+    "type": "number",
+    "missing": 0,
+    "min": 9.71,
+    "median": 18.84,
+    "max": 39.28
+   },
+   {
+    "name": "mean_smoothness",
+    "type": "number",
+    "missing": 0,
+    "min": 0.0526,
+    "median": 0.0959,
+    "max": 0.1634
+   },
+   {
+    "name": "mean_concavity",
+    "type": "number",
+    "missing": 0,
+    "min": 0.0,
+    "median": 0.0615,
+    "max": 0.4268
+   },
+   {
+    "name": "mean_symmetry",
+    "type": "number",
+    "missing": 0,
+    "min": 0.106,
+    "median": 0.1792,
+    "max": 0.304
+   },
+   {
+    "name": "malignant",
+    "type": "number",
+    "missing": 0,
+    "min": 0.0,
+    "median": 0.0,
+    "max": 1.0
+   }
+  ],
+  "bytes": 20387,
+  "sha256": "8abfaca5673ac24cbd6484ebb62b5556f231b1680caeecc6041ea53945837e4a",
+  "preview": [
+   {
+    "mean_radius": 17.99,
+    "mean_texture": 10.38,
+    "mean_smoothness": 0.1184,
+    "mean_concavity": 0.3001,
+    "mean_symmetry": 0.2419,
+    "malignant": 1
+   },
+   {
+    "mean_radius": 20.57,
+    "mean_texture": 17.77,
+    "mean_smoothness": 0.08474,
+    "mean_concavity": 0.0869,
+    "mean_symmetry": 0.1812,
+    "malignant": 1
+   },
+   {
+    "mean_radius": 19.69,
+    "mean_texture": 21.25,
+    "mean_smoothness": 0.1096,
+    "mean_concavity": 0.1974,
+    "mean_symmetry": 0.2069,
+    "malignant": 1
+   },
+   {
+    "mean_radius": 11.42,
+    "mean_texture": 20.38,
+    "mean_smoothness": 0.1425,
+    "mean_concavity": 0.2414,
+    "mean_symmetry": 0.2597,
+    "malignant": 1
+   },
+   {
+    "mean_radius": 20.29,
+    "mean_texture": 14.34,
+    "mean_smoothness": 0.1003,
+    "mean_concavity": 0.198,
+    "mean_symmetry": 0.1809,
+    "malignant": 1
+   },
+   {
+    "mean_radius": 12.45,
+    "mean_texture": 15.7,
+    "mean_smoothness": 0.1278,
+    "mean_concavity": 0.1578,
+    "mean_symmetry": 0.2087,
+    "malignant": 1
+   }
+  ]
+ },
+ "wine-chemistry": {
+  "rows": 178,
+  "columns": [
+   {
+    "name": "alcohol",
+    "type": "number",
+    "missing": 0,
+    "min": 11.03,
+    "median": 13.05,
+    "max": 14.83
+   },
+   {
+    "name": "malic_acid",
+    "type": "number",
+    "missing": 0,
+    "min": 0.74,
+    "median": 1.865,
+    "max": 5.8
+   },
+   {
+    "name": "ash",
+    "type": "number",
+    "missing": 0,
+    "min": 1.36,
+    "median": 2.36,
+    "max": 3.23
+   },
+   {
+    "name": "alcalinity_of_ash",
+    "type": "number",
+    "missing": 0,
+    "min": 10.6,
+    "median": 19.5,
+    "max": 30.0
+   },
+   {
+    "name": "magnesium",
+    "type": "number",
+    "missing": 0,
+    "min": 70.0,
+    "median": 98.0,
+    "max": 162.0
+   },
+   {
+    "name": "total_phenols",
+    "type": "number",
+    "missing": 0,
+    "min": 0.98,
+    "median": 2.355,
+    "max": 3.88
+   },
+   {
+    "name": "flavanoids",
+    "type": "number",
+    "missing": 0,
+    "min": 0.34,
+    "median": 2.135,
+    "max": 5.08
+   },
+   {
+    "name": "nonflavanoid_phenols",
+    "type": "number",
+    "missing": 0,
+    "min": 0.13,
+    "median": 0.34,
+    "max": 0.66
+   },
+   {
+    "name": "proanthocyanins",
+    "type": "number",
+    "missing": 0,
+    "min": 0.41,
+    "median": 1.555,
+    "max": 3.58
+   },
+   {
+    "name": "color_intensity",
+    "type": "number",
+    "missing": 0,
+    "min": 1.28,
+    "median": 4.69,
+    "max": 13.0
+   },
+   {
+    "name": "hue",
+    "type": "number",
+    "missing": 0,
+    "min": 0.48,
+    "median": 0.965,
+    "max": 1.71
+   },
+   {
+    "name": "od280_od315",
+    "type": "number",
+    "missing": 0,
+    "min": 1.27,
+    "median": 2.78,
+    "max": 4.0
+   },
+   {
+    "name": "proline",
+    "type": "number",
+    "missing": 0,
+    "min": 278.0,
+    "median": 673.5,
+    "max": 1680.0
+   },
+   {
+    "name": "cultivar",
+    "type": "number",
+    "missing": 0,
+    "min": 1.0,
+    "median": 2.0,
+    "max": 3.0
+   }
+  ],
+  "bytes": 12246,
+  "sha256": "d6f9a5fad7b057908378f7d02e732a239cefd12aacb485bc53c280d70aa7c1e4",
+  "preview": [
+   {
+    "alcohol": 14.23,
+    "malic_acid": 1.71,
+    "ash": 2.43,
+    "alcalinity_of_ash": 15.6,
+    "magnesium": 127.0,
+    "total_phenols": 2.8,
+    "flavanoids": 3.06,
+    "nonflavanoid_phenols": 0.28,
+    "proanthocyanins": 2.29,
+    "color_intensity": 5.64,
+    "hue": 1.04,
+    "od280_od315": 3.92,
+    "proline": 1065.0,
+    "cultivar": 1
+   },
+   {
+    "alcohol": 13.2,
+    "malic_acid": 1.78,
+    "ash": 2.14,
+    "alcalinity_of_ash": 11.2,
+    "magnesium": 100.0,
+    "total_phenols": 2.65,
+    "flavanoids": 2.76,
+    "nonflavanoid_phenols": 0.26,
+    "proanthocyanins": 1.28,
+    "color_intensity": 4.38,
+    "hue": 1.05,
+    "od280_od315": 3.4,
+    "proline": 1050.0,
+    "cultivar": 1
+   },
+   {
+    "alcohol": 13.16,
+    "malic_acid": 2.36,
+    "ash": 2.67,
+    "alcalinity_of_ash": 18.6,
+    "magnesium": 101.0,
+    "total_phenols": 2.8,
+    "flavanoids": 3.24,
+    "nonflavanoid_phenols": 0.3,
+    "proanthocyanins": 2.81,
+    "color_intensity": 5.68,
+    "hue": 1.03,
+    "od280_od315": 3.17,
+    "proline": 1185.0,
+    "cultivar": 1
+   },
+   {
+    "alcohol": 14.37,
+    "malic_acid": 1.95,
+    "ash": 2.5,
+    "alcalinity_of_ash": 16.8,
+    "magnesium": 113.0,
+    "total_phenols": 3.85,
+    "flavanoids": 3.49,
+    "nonflavanoid_phenols": 0.24,
+    "proanthocyanins": 2.18,
+    "color_intensity": 7.8,
+    "hue": 0.86,
+    "od280_od315": 3.45,
+    "proline": 1480.0,
+    "cultivar": 1
+   },
+   {
+    "alcohol": 13.24,
+    "malic_acid": 2.59,
+    "ash": 2.87,
+    "alcalinity_of_ash": 21.0,
+    "magnesium": 118.0,
+    "total_phenols": 2.8,
+    "flavanoids": 2.69,
+    "nonflavanoid_phenols": 0.39,
+    "proanthocyanins": 1.82,
+    "color_intensity": 4.32,
+    "hue": 1.04,
+    "od280_od315": 2.93,
+    "proline": 735.0,
+    "cultivar": 1
+   },
+   {
+    "alcohol": 14.2,
+    "malic_acid": 1.76,
+    "ash": 2.45,
+    "alcalinity_of_ash": 15.2,
+    "magnesium": 112.0,
+    "total_phenols": 3.27,
+    "flavanoids": 3.39,
+    "nonflavanoid_phenols": 0.34,
+    "proanthocyanins": 1.97,
+    "color_intensity": 6.75,
+    "hue": 1.05,
+    "od280_od315": 2.85,
+    "proline": 1450.0,
+    "cultivar": 1
+   }
+  ]
+ },
+ "engel-food": {
+  "rows": 235,
+  "columns": [
+   {
+    "name": "income",
+    "type": "number",
+    "missing": 0,
+    "min": 377.06,
+    "median": 883.98,
+    "max": 4957.81
+   },
+   {
+    "name": "foodexp",
+    "type": "number",
+    "missing": 0,
+    "min": 242.32,
+    "median": 582.54,
+    "max": 2032.68
+   }
+  ],
+  "bytes": 3271,
+  "sha256": "a464b175dd31275c93c501fd406a25cd1021260ca586550f82d9e63d5260a5ee",
+  "preview": [
+   {
+    "income": 420.16,
+    "foodexp": 255.84
+   },
+   {
+    "income": 541.41,
+    "foodexp": 310.96
+   },
+   {
+    "income": 901.16,
+    "foodexp": 485.68
+   },
+   {
+    "income": 639.08,
+    "foodexp": 403.0
+   },
+   {
+    "income": 750.88,
+    "foodexp": 495.56
+   },
+   {
+    "income": 945.8,
+    "foodexp": 633.8
+   }
+  ]
+ },
+ "us-macro": {
+  "rows": 203,
+  "columns": [
+   {
+    "name": "year",
+    "type": "number",
+    "missing": 0,
+    "min": 1959.0,
+    "median": 1984.0,
+    "max": 2009.0
+   },
+   {
+    "name": "quarter",
+    "type": "number",
+    "missing": 0,
+    "min": 1.0,
+    "median": 2.0,
+    "max": 4.0
+   },
+   {
+    "name": "realgdp",
+    "type": "number",
+    "missing": 0,
+    "min": 2710.349,
+    "median": 6559.594,
+    "max": 13415.266
+   },
+   {
+    "name": "realcons",
+    "type": "number",
+    "missing": 0,
+    "min": 1707.4,
+    "median": 4299.9,
+    "max": 9363.6
+   },
+   {
+    "name": "unemp",
+    "type": "number",
+    "missing": 0,
+    "min": 3.4,
+    "median": 5.7,
+    "max": 10.7
+   },
+   {
+    "name": "infl",
+    "type": "number",
+    "missing": 0,
+    "min": -8.79,
+    "median": 3.24,
+    "max": 14.62
+   }
+  ],
+  "bytes": 6553,
+  "sha256": "0606a88618502ec21548546d248c642040bf70f285cbfbd62212a0aca15f8505",
+  "preview": [
+   {
+    "year": 1959,
+    "quarter": 1,
+    "realgdp": 2710.349,
+    "realcons": 1707.4,
+    "unemp": 5.8,
+    "infl": 0.0
+   },
+   {
+    "year": 1959,
+    "quarter": 2,
+    "realgdp": 2778.801,
+    "realcons": 1733.7,
+    "unemp": 5.1,
+    "infl": 2.34
+   },
+   {
+    "year": 1959,
+    "quarter": 3,
+    "realgdp": 2775.488,
+    "realcons": 1751.8,
+    "unemp": 5.3,
+    "infl": 2.74
+   },
+   {
+    "year": 1959,
+    "quarter": 4,
+    "realgdp": 2785.204,
+    "realcons": 1753.7,
+    "unemp": 5.6,
+    "infl": 0.27
+   },
+   {
+    "year": 1960,
+    "quarter": 1,
+    "realgdp": 2847.699,
+    "realcons": 1770.5,
+    "unemp": 5.2,
+    "infl": 2.31
+   },
+   {
+    "year": 1960,
+    "quarter": 2,
+    "realgdp": 2834.39,
+    "realcons": 1792.9,
+    "unemp": 5.2,
+    "infl": 0.14
+   }
+  ]
+ },
+ "nile-flow": {
+  "rows": 100,
+  "columns": [
+   {
+    "name": "year",
+    "type": "number",
+    "missing": 0,
+    "min": 1871.0,
+    "median": 1920.5,
+    "max": 1970.0
+   },
+   {
+    "name": "volume",
+    "type": "number",
+    "missing": 0,
+    "min": 456.0,
+    "median": 893.5,
+    "max": 1370.0
+   }
+  ],
+  "bytes": 942,
+  "sha256": "88e97bea7249e5832a85e41aec6ce4b8f7b1b14aae930c8363da7f193286b598",
+  "preview": [
+   {
+    "year": 1871,
+    "volume": 1120
+   },
+   {
+    "year": 1872,
+    "volume": 1160
+   },
+   {
+    "year": 1873,
+    "volume": 963
+   },
+   {
+    "year": 1874,
+    "volume": 1210
+   },
+   {
+    "year": 1875,
+    "volume": 1160
+   },
+   {
+    "year": 1876,
+    "volume": 1160
+   }
+  ]
+ }
+}

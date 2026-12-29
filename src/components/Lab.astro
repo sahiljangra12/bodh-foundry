@@ -1,0 +1,7 @@
+---
+import { labs as L } from '../labs/labs'; import { labs } from '../lib/content'; const { id, url } = Astro.props as { id: string; url?: boolean }; const d = L[id], m = labs[id];
+---
+<bodh-lab class="lab" data-id={id} data-url={url ? '' : undefined}><div class="lab-in"><div><canvas role="img" aria-label={m.goal}></canvas><p class="say soft small" aria-live="polite" style="margin:.7rem 0 0">Loading the laboratory. It needs JavaScript.</p></div>
+<div class="ctl" role="group" aria-label="Settings">{d.controls.map(c => <div><label for={`${id}-${c.id}`}>{c.label}{!c.options && <output data-for={c.id}>{c.value}</output>}</label>{c.options ? <select id={`${id}-${c.id}`} name={c.id}>{c.options.map((o, i) => <option value={i} selected={i === c.value}>{o}</option>)}</select> : <input id={`${id}-${c.id}`} name={c.id} type="range" min={c.min} max={c.max} step={c.step} value={c.value} />}</div>)}
+<div class="row" style="margin-top:.3rem">{d.seeded && <button type="button" class="btn sm solid" data-a="seed">New sample</button>}<button type="button" class="btn sm" data-a="reset">Reset</button><button type="button" class="btn sm" data-a="link">Copy settings</button></div>{d.seeded && <p class="small soft" style="margin:0">Seed <span class="seed">1</span>. The same seed gives the same result.</p>}</div></div><dl class="vals"></dl></bodh-lab>
+<script>import '../scripts/lab';</script>

@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro'; import { lesson, paths, u } from '../lib/content'; const hrs = (p: any) => Math.round(p.lessons.reduce((a: number, i: string) => a + lesson[i].minutes, 0) * 1.5 / 60);
+---
+<Base title="Learning paths" desc="Ten ordered paths through the curriculum, each ending in a project."><div class="wrap"><div class="head"><h1>Learning paths</h1><p class="lead">Each path puts lessons in an order in which nothing is needed before it has been taught, and ends in a project. None of them promises a job, an admission or a certificate from a university.</p></div>
+<div class="grid wide">{paths.map(p => <a class="tile" href={u(`path/${p.id}/`)}><span class="pad"><h3 style="font-size:1.35rem">{p.title}</h3><p>{p.who}</p><p><b style="color:var(--ink)">You will be able to</b> {p.out[0].replace(/^./, (c: string) => c.toLowerCase())}.</p><span class="foot">{p.lessons.length} lessons, roughly {hrs(p)} hours plus a project</span></span></a>)}</div>
+<p class="soft small" style="margin-top:2rem">Hours are our estimate: reading time plus half as much again for practice. They have not been measured on learners. Planned paths: professional data analyst, data engineer, machine learning engineer, business intelligence, research assistant, scientific author, computational scientist.</p></div></Base>

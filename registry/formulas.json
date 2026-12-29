@@ -1,0 +1,1478 @@
+[
+{
+"id": "slope-of-a-line",
+"name": "Slope of a line",
+"cat": "algebra",
+"lesson": "functions",
+"tex": "b = \\frac{y_2 - y_1}{x_2 - x_1}",
+"plain": "How much the output changes for each one-unit change in the input.",
+"symbols": "(x_1,y_1), (x_2,y_2): two different points on the line",
+"assume": "The two points have different x values.",
+"example": "From (1, 5) to (4, 17) the slope is 4.",
+"mistake": "It is constant only for straight lines. On a curve it is the average rate between the two points.",
+"derive": null,
+"inputs": [
+{
+"k": "x1",
+"v": 1.0
+},
+{
+"k": "y1",
+"v": 5.0
+},
+{
+"k": "x2",
+"v": 4.0
+},
+{
+"k": "y2",
+"v": 17.0
+}
+],
+"value": 4.0
+},
+{
+"id": "quadratic-formula",
+"name": "Quadratic formula",
+"cat": "algebra",
+"lesson": "derivatives",
+"tex": "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}",
+"plain": "The inputs at which a parabola crosses zero.",
+"symbols": "a, b, c: coefficients of ax² + bx + c",
+"assume": "a ≠ 0. Real solutions need b² − 4ac ≥ 0.",
+"example": "x² − 5x + 6 = 0 has solutions 3 and 2. The calculator gives the larger one when a > 0.",
+"mistake": "Dividing only the square root by 2a. The whole numerator is divided.",
+"derive": "Divide by a, move c/a to the right and add (b/2a)² to both sides. The left side becomes a perfect square, (x + b/2a)². Take the root and solve for x.",
+"inputs": [
+{
+"k": "a",
+"v": 1.0
+},
+{
+"k": "b",
+"v": -5.0
+},
+{
+"k": "c",
+"v": 6.0
+}
+],
+"value": 3.0
+},
+{
+"id": "logarithm-of-a-product",
+"name": "Logarithm of a product",
+"cat": "algebra",
+"lesson": "logarithms",
+"tex": "\\log_b(xy) = \\log_b x + \\log_b y",
+"plain": "Multiplying numbers adds their logarithms.",
+"symbols": "b: base; x, y: the numbers",
+"assume": "b > 0, b ≠ 1, x > 0, y > 0.",
+"example": "ln(2 × 8) = ln 2 + ln 8 = 2.773.",
+"mistake": "There is no such rule for a sum: log(x + y) does not split.",
+"derive": "Write x = b^m and y = b^n. Then xy = b^(m+n), so its logarithm is m + n.",
+"inputs": [
+{
+"k": "x",
+"v": 2.0
+},
+{
+"k": "y",
+"v": 8.0
+}
+],
+"value": 2.7726
+},
+{
+"id": "doubling-time",
+"name": "Doubling time",
+"cat": "algebra",
+"lesson": "logarithms",
+"tex": "t = \\frac{\\ln 2}{\\ln(1+g)}",
+"plain": "How many periods a quantity needs to double at a constant growth rate.",
+"symbols": "g: growth per period as a decimal",
+"assume": "The growth rate is constant and positive.",
+"example": "At 3% a year, doubling takes 23.4 years.",
+"mistake": "The \"rule of 70\" (70 divided by the percentage) is an approximation that works for small rates.",
+"derive": null,
+"inputs": [
+{
+"k": "g",
+"v": 0.03
+}
+],
+"value": 23.4498
+},
+{
+"id": "percentage-change-over-several-periods",
+"name": "Percentage change over several periods",
+"cat": "algebra",
+"lesson": "emissions-decomposition",
+"tex": "\\text{total} = \\prod_i (1+g_i) - 1",
+"plain": "Growth rates multiply. They do not add.",
+"symbols": "g_i: change in period i as a decimal",
+"assume": "Each rate applies to the value at the end of the previous period.",
+"example": "Up 50% and then down 50% leaves you 25% below the start.",
+"mistake": "Adding rates is a fair approximation only when they are small.",
+"derive": null,
+"inputs": [
+{
+"k": "g1",
+"v": 0.5
+},
+{
+"k": "g2",
+"v": -0.5
+}
+],
+"value": -0.25
+},
+{
+"id": "derivative-definition",
+"name": "Derivative (definition)",
+"cat": "calculus",
+"lesson": "derivatives",
+"tex": "f'(x) = \\lim_{h\\to 0}\\frac{f(x+h)-f(x)}{h}",
+"plain": "The slope of a curve at one point.",
+"symbols": "h: a small step; f: the function",
+"assume": "The limit exists and is the same from both sides.",
+"example": "For x² at x = 3 with h = 0.001 the ratio is 6.001. The limit is 6.",
+"mistake": "|x| has no derivative at 0, because the slopes from left and right differ.",
+"derive": null,
+"inputs": [
+{
+"k": "x",
+"v": 3.0
+},
+{
+"k": "h",
+"v": 0.001
+}
+],
+"value": 6.001
+},
+{
+"id": "power-rule",
+"name": "Power rule",
+"cat": "calculus",
+"lesson": "derivatives",
+"tex": "\\frac{d}{dx}x^n = n x^{n-1}",
+"plain": "Bring the power down in front and lower it by one.",
+"symbols": "n: a real number",
+"assume": "x > 0 for general real n. Any x for positive whole n.",
+"example": "The slope of x³ at x = 2 is 12.",
+"mistake": "It does not apply to 2^x, where the variable is in the exponent.",
+"derive": null,
+"inputs": [
+{
+"k": "x",
+"v": 2.0
+},
+{
+"k": "n",
+"v": 3.0
+}
+],
+"value": 12.0
+},
+{
+"id": "chain-rule",
+"name": "Chain rule",
+"cat": "calculus",
+"lesson": "neural-networks",
+"tex": "\\frac{d}{dx}f(g(x)) = f'(g(x))\\,g'(x)",
+"plain": "Rates multiply along a chain.",
+"symbols": "g: inner function; f: outer function",
+"assume": "g is differentiable at x, and f at g(x).",
+"example": "For (3x + 1)² at x = 1 the slope is 2 · 4 · 3 = 24.",
+"mistake": "Forgetting the inner derivative is the most common slip.",
+"derive": null,
+"inputs": [
+{
+"k": "x",
+"v": 1.0
+}
+],
+"value": 24.0
+},
+{
+"id": "euclidean-length",
+"name": "Euclidean length",
+"cat": "linear algebra",
+"lesson": "matrices",
+"tex": "\\lVert v\\rVert = \\sqrt{\\sum_i v_i^2}",
+"plain": "The straight-line length of a vector.",
+"symbols": "v_i: components",
+"assume": "Components are in comparable units.",
+"example": "The vector (3, 4) has length 5.",
+"mistake": "With mixed units (meters and kilograms) the number means little until you standardize.",
+"derive": null,
+"inputs": [
+{
+"k": "v1",
+"v": 3.0
+},
+{
+"k": "v2",
+"v": 4.0
+}
+],
+"value": 5.0
+},
+{
+"id": "determinant-of-a-2-2-matrix",
+"name": "Determinant of a 2 × 2 matrix",
+"cat": "linear algebra",
+"lesson": "matrices",
+"tex": "\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix} = ad-bc",
+"plain": "The factor by which signed area changes.",
+"symbols": "a, b, c, d: entries, read row by row",
+"assume": "Square matrix.",
+"example": "For the rows (2, 1) and (0, 3) it is 6.",
+"mistake": "det(A + B) is generally not det A + det B.",
+"derive": null,
+"inputs": [
+{
+"k": "a",
+"v": 2.0
+},
+{
+"k": "b",
+"v": 1.0
+},
+{
+"k": "c",
+"v": 0.0
+},
+{
+"k": "d",
+"v": 3.0
+}
+],
+"value": 6.0
+},
+{
+"id": "cosine-similarity",
+"name": "Cosine similarity",
+"cat": "linear algebra",
+"lesson": "matrices",
+"tex": "\\cos\\theta = \\frac{u\\cdot v}{\\lVert u\\rVert\\,\\lVert v\\rVert}",
+"plain": "How closely two vectors point in the same direction, ignoring length.",
+"symbols": "u · v: sum of products of components",
+"assume": "Neither vector is zero.",
+"example": "For (1, 0) and (1, 1) it is 0.707.",
+"mistake": "A value of 1 means the same direction, not the same vector.",
+"derive": null,
+"inputs": [
+{
+"k": "u1",
+"v": 1.0
+},
+{
+"k": "u2",
+"v": 0.0
+},
+{
+"k": "v1",
+"v": 1.0
+},
+{
+"k": "v2",
+"v": 1.0
+}
+],
+"value": 0.7071
+},
+{
+"id": "addition-rule",
+"name": "Addition rule",
+"cat": "probability",
+"lesson": "conditional-probability",
+"tex": "P(A\\cup B) = P(A)+P(B)-P(A\\cap B)",
+"plain": "The chance that at least one of two events happens.",
+"symbols": "∪: or (at least one); ∩: and (both)",
+"assume": "None beyond the rules of probability.",
+"example": "With 0.5, 0.4 and an overlap of 0.2 the answer is 0.7.",
+"mistake": "Leaving out the overlap counts the shared cases twice.",
+"derive": null,
+"inputs": [
+{
+"k": "pA",
+"v": 0.5
+},
+{
+"k": "pB",
+"v": 0.4
+},
+{
+"k": "pAB",
+"v": 0.2
+}
+],
+"value": 0.7
+},
+{
+"id": "conditional-probability",
+"name": "Conditional probability",
+"cat": "probability",
+"lesson": "conditional-probability",
+"tex": "P(A\\mid B) = \\frac{P(A\\cap B)}{P(B)}",
+"plain": "The share of B cases that are also A cases.",
+"symbols": "|: \"given\", or \"among\"",
+"assume": "P(B) > 0.",
+"example": "If 6 of 30 pupils do both and 12 of 30 do music, then P(sport | music) = 0.5.",
+"mistake": "P(A | B) and P(B | A) are usually different.",
+"derive": null,
+"inputs": [
+{
+"k": "pAB",
+"v": 0.2
+},
+{
+"k": "pB",
+"v": 0.4
+}
+],
+"value": 0.5
+},
+{
+"id": "bayes-rule",
+"name": "Bayes' rule",
+"cat": "probability",
+"lesson": "bayes-rule",
+"tex": "P(H\\mid E)=\\frac{P(E\\mid H)P(H)}{P(E\\mid H)P(H)+P(E\\mid\\neg H)P(\\neg H)}",
+"plain": "How likely a hypothesis is after seeing evidence.",
+"symbols": "P(H): base rate; P(E|H): hit rate; P(E|¬H): false-alarm rate",
+"assume": "The three inputs describe the population the case comes from.",
+"example": "Base rate 2%, hit rate 90%, false alarms 5%: the posterior is 0.269.",
+"mistake": "Ignoring the base rate and reporting the hit rate.",
+"derive": "Write P(H ∩ E) in two ways, P(E|H)P(H) and P(H|E)P(E), set them equal, divide by P(E), and expand P(E) over H and not H.",
+"inputs": [
+{
+"k": "base",
+"v": 0.02
+},
+{
+"k": "hit",
+"v": 0.9
+},
+{
+"k": "false_alarm",
+"v": 0.05
+}
+],
+"value": 0.2687
+},
+{
+"id": "expected-value",
+"name": "Expected value",
+"cat": "probability",
+"lesson": "expected-value",
+"tex": "E[X] = \\sum_i x_i\\,p_i",
+"plain": "The long-run average outcome.",
+"symbols": "x_i: possible values; p_i: their probabilities",
+"assume": "The probabilities sum to 1. For infinitely many values the sum must converge absolutely.",
+"example": "A 6% chance of losing 800 has an expected loss of 48.",
+"mistake": "It need not be a possible outcome.",
+"derive": null,
+"inputs": [
+{
+"k": "x",
+"v": 800.0
+},
+{
+"k": "p",
+"v": 0.06
+}
+],
+"value": 48.0
+},
+{
+"id": "variance",
+"name": "Variance",
+"cat": "probability",
+"lesson": "expected-value",
+"tex": "\\operatorname{Var}(X)=E[X^2]-(E[X])^2",
+"plain": "The average squared distance from the mean.",
+"symbols": "E[X²]: mean of the squares",
+"assume": "E[X²] is finite.",
+"example": "For a value of 10 with probability 0.3 and 0 otherwise it is 21.",
+"mistake": "Its units are squared. Take the root to get back to the original units.",
+"derive": "Expand E[(X − μ)²] = E[X²] − 2μE[X] + μ² and use E[X] = μ.",
+"inputs": [
+{
+"k": "x",
+"v": 10.0
+},
+{
+"k": "p",
+"v": 0.3
+}
+],
+"value": 21.0
+},
+{
+"id": "variance-of-a-sum",
+"name": "Variance of a sum",
+"cat": "probability",
+"lesson": "expected-value",
+"tex": "\\operatorname{Var}(X+Y)=\\operatorname{Var}X+\\operatorname{Var}Y+2\\operatorname{Cov}(X,Y)",
+"plain": "Spreads combine, plus a term for moving together.",
+"symbols": "Cov: covariance",
+"assume": "Finite variances.",
+"example": "Standard deviations 3 and 4 with correlation 0 give a standard deviation of 5 for the sum.",
+"mistake": "Adding standard deviations directly.",
+"derive": null,
+"inputs": [
+{
+"k": "sx",
+"v": 3.0
+},
+{
+"k": "sy",
+"v": 4.0
+},
+{
+"k": "r",
+"v": 0.0
+}
+],
+"value": 5.0
+},
+{
+"id": "at-least-one-in-n-tries",
+"name": "At least one in n tries",
+"cat": "probability",
+"lesson": "hypothesis-tests",
+"tex": "P(\\text{at least one}) = 1-(1-p)^n",
+"plain": "The chance that something happens at least once.",
+"symbols": "p: chance per try; n: number of tries",
+"assume": "Independent tries with the same p.",
+"example": "Twenty tests at 5% give at least one false alarm with probability 0.642.",
+"mistake": "n × p is not a probability. It can exceed 1.",
+"derive": null,
+"inputs": [
+{
+"k": "p",
+"v": 0.05
+},
+{
+"k": "n",
+"v": 20.0
+}
+],
+"value": 0.6415
+},
+{
+"id": "binomial-probability",
+"name": "Binomial probability",
+"cat": "distributions",
+"lesson": "distributions",
+"tex": "P(X=k)=\\binom nk p^k(1-p)^{n-k}",
+"plain": "The chance of exactly k successes in n independent tries.",
+"symbols": "n: tries; k: successes; p: chance of success",
+"assume": "Fixed n, constant p, independent tries.",
+"example": "Exactly 3 heads in 5 fair tosses: 0.3125.",
+"mistake": "Not for sampling without replacement from a small group. Use the hypergeometric distribution.",
+"derive": null,
+"inputs": [
+{
+"k": "n",
+"v": 5.0
+},
+{
+"k": "k",
+"v": 3.0
+},
+{
+"k": "p",
+"v": 0.5
+}
+],
+"value": 0.3125
+},
+{
+"id": "poisson-probability",
+"name": "Poisson probability",
+"cat": "distributions",
+"lesson": "distributions",
+"tex": "P(X=k)=\\frac{\\lambda^k e^{-\\lambda}}{k!}",
+"plain": "The chance of exactly k events when they arrive independently at a steady rate.",
+"symbols": "λ: average number of events in the interval",
+"assume": "Events are independent and the rate is constant.",
+"example": "With 2 events on average, none occurs with probability 0.135.",
+"mistake": "If the variance of the counts is much larger than the mean, events cluster and this model is wrong.",
+"derive": null,
+"inputs": [
+{
+"k": "lam",
+"v": 2.0
+},
+{
+"k": "k",
+"v": 0.0
+}
+],
+"value": 0.1353
+},
+{
+"id": "normal-density",
+"name": "Normal density",
+"cat": "distributions",
+"lesson": "distributions",
+"tex": "f(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}\\,e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}",
+"plain": "The height of the bell curve at x.",
+"symbols": "μ: mean; σ: standard deviation",
+"assume": "σ > 0.",
+"example": "At the center of a standard normal curve the height is 0.399.",
+"mistake": "Height is not probability. Area is.",
+"derive": null,
+"inputs": [
+{
+"k": "x",
+"v": 0.0
+},
+{
+"k": "mu",
+"v": 0.0
+},
+{
+"k": "sigma",
+"v": 1.0
+}
+],
+"value": 0.3989
+},
+{
+"id": "exponential-waiting-time",
+"name": "Exponential waiting time",
+"cat": "distributions",
+"lesson": "distributions",
+"tex": "P(T>t)=e^{-\\lambda t}",
+"plain": "The chance that you wait longer than t for the next event.",
+"symbols": "λ: events per unit of time; t: time",
+"assume": "Events follow a Poisson process with a constant rate.",
+"example": "At 3 calls an hour, waiting over half an hour has probability 0.223.",
+"mistake": "It has no memory: having waited does not shorten the remaining wait. Real buses are not like that.",
+"derive": null,
+"inputs": [
+{
+"k": "lam",
+"v": 3.0
+},
+{
+"k": "t",
+"v": 0.5
+}
+],
+"value": 0.2231
+},
+{
+"id": "geometric-distribution",
+"name": "Geometric distribution",
+"cat": "distributions",
+"lesson": "distributions",
+"tex": "P(X=k)=(1-p)^{k-1}p",
+"plain": "The chance that the first success comes on try k.",
+"symbols": "p: chance of success on each try",
+"assume": "Independent tries with constant p.",
+"example": "The first six on the third roll of a die: 0.116.",
+"mistake": "Some software counts failures before the first success instead. Check which one you have.",
+"derive": null,
+"inputs": [
+{
+"k": "p",
+"v": 0.1666667
+},
+{
+"k": "k",
+"v": 3.0
+}
+],
+"value": 0.1157
+},
+{
+"id": "sample-mean",
+"name": "Sample mean",
+"cat": "statistics",
+"lesson": "describing-data",
+"tex": "\\bar x=\\frac1n\\sum_{i=1}^n x_i",
+"plain": "The balance point of the data.",
+"symbols": "n: number of values",
+"assume": "Numerical data on a scale where differences make sense.",
+"example": "The mean of 2, 4 and 9 is 5.",
+"mistake": "One extreme value can move it far from every typical case.",
+"derive": null,
+"inputs": [
+{
+"k": "x1",
+"v": 2.0
+},
+{
+"k": "x2",
+"v": 4.0
+},
+{
+"k": "x3",
+"v": 9.0
+}
+],
+"value": 5.0
+},
+{
+"id": "sample-standard-deviation",
+"name": "Sample standard deviation",
+"cat": "statistics",
+"lesson": "describing-data",
+"tex": "s=\\sqrt{\\frac{1}{n-1}\\sum(x_i-\\bar x)^2}",
+"plain": "A typical distance of the values from their mean.",
+"symbols": "x̄: sample mean; n − 1: degrees of freedom",
+"assume": "At least two values. For s² to be unbiased the observations must be independent.",
+"example": "For 2, 4 and 9 it is 3.61.",
+"mistake": "Software differs: NumPy divides by n unless told otherwise, while pandas, R and most statistics packages divide by n − 1. The calculator assumes a mean of 5.",
+"derive": null,
+"inputs": [
+{
+"k": "x1",
+"v": 2.0
+},
+{
+"k": "x2",
+"v": 4.0
+},
+{
+"k": "x3",
+"v": 9.0
+}
+],
+"value": 3.6056
+},
+{
+"id": "z-score",
+"name": "z-score",
+"cat": "statistics",
+"lesson": "distributions",
+"tex": "z=\\frac{x-\\mu}{\\sigma}",
+"plain": "How many standard deviations a value lies from the mean.",
+"symbols": "x: the value; μ, σ: mean and standard deviation",
+"assume": "σ > 0. Turning z into a probability also needs a distribution.",
+"example": "A mark of 82 with mean 70 and standard deviation 8 has z = 1.5.",
+"mistake": "z = 2 is \"top 2.5%\" only for a normal distribution.",
+"derive": null,
+"inputs": [
+{
+"k": "x",
+"v": 82.0
+},
+{
+"k": "mu",
+"v": 70.0
+},
+{
+"k": "sigma",
+"v": 8.0
+}
+],
+"value": 1.5
+},
+{
+"id": "interquartile-range-fences",
+"name": "Interquartile range fences",
+"cat": "statistics",
+"lesson": "describing-data",
+"tex": "[\\,Q_1-1.5\\,\\mathrm{IQR},\\;Q_3+1.5\\,\\mathrm{IQR}\\,]",
+"plain": "A rule of thumb for flagging unusual values.",
+"symbols": "Q1, Q3: quartiles; IQR = Q3 − Q1",
+"assume": "None, but it is a convention and not a test.",
+"example": "With quartiles 10 and 18 the upper fence is 30.",
+"mistake": "A flagged value is a question, not an error.",
+"derive": null,
+"inputs": [
+{
+"k": "q1",
+"v": 10.0
+},
+{
+"k": "q3",
+"v": 18.0
+}
+],
+"value": 30.0
+},
+{
+"id": "correlation-coefficient",
+"name": "Correlation coefficient",
+"cat": "statistics",
+"lesson": "linear-regression",
+"tex": "r=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sqrt{\\sum(x_i-\\bar x)^2\\sum(y_i-\\bar y)^2}}",
+"plain": "The strength and direction of a straight-line relationship, from −1 to 1.",
+"symbols": "x̄, ȳ: sample means",
+"assume": "Both variables vary.",
+"example": "With sums 12, 10 and 20 the correlation is 0.849.",
+"mistake": "r = 0 does not mean \"no relationship\". A perfect U shape can have r = 0.",
+"derive": null,
+"inputs": [
+{
+"k": "sxy",
+"v": 12.0
+},
+{
+"k": "sxx",
+"v": 10.0
+},
+{
+"k": "syy",
+"v": 20.0
+}
+],
+"value": 0.8485
+},
+{
+"id": "standard-error-of-a-mean",
+"name": "Standard error of a mean",
+"cat": "inference",
+"lesson": "sampling-clt",
+"tex": "\\operatorname{SE}(\\bar x)=\\frac{s}{\\sqrt n}",
+"plain": "How much a sample mean would vary from sample to sample.",
+"symbols": "s: sample standard deviation; n: sample size",
+"assume": "Independent observations.",
+"example": "s = 12 and n = 36 give 2.",
+"mistake": "It shrinks with more data. The standard deviation does not.",
+"derive": "Var(x̄) = (1/n²) · n · σ² = σ²/n for independent observations. Take the root and estimate σ by s.",
+"inputs": [
+{
+"k": "s",
+"v": 12.0
+},
+{
+"k": "n",
+"v": 36.0
+}
+],
+"value": 2.0
+},
+{
+"id": "confidence-interval-for-a-mean",
+"name": "Confidence interval for a mean",
+"cat": "inference",
+"lesson": "confidence-intervals",
+"tex": "\\bar x\\pm t^*_{n-1}\\frac{s}{\\sqrt n}",
+"plain": "A range made by a method that captures the true mean in a stated share of samples.",
+"symbols": "t*: quantile of the t distribution with n − 1 degrees of freedom",
+"assume": "Independent observations, and a normal population or a reasonably large n.",
+"example": "Mean 50, s = 10, n = 25 and t* = 2.064: the upper end is 54.13.",
+"mistake": "It is not a range for individual values.",
+"derive": null,
+"inputs": [
+{
+"k": "mean",
+"v": 50.0
+},
+{
+"k": "s",
+"v": 10.0
+},
+{
+"k": "n",
+"v": 25.0
+},
+{
+"k": "tstar",
+"v": 2.064
+}
+],
+"value": 54.128
+},
+{
+"id": "margin-of-error-for-a-proportion",
+"name": "Margin of error for a proportion",
+"cat": "inference",
+"lesson": "confidence-intervals",
+"tex": "1.96\\sqrt{\\frac{\\hat p(1-\\hat p)}{n}}",
+"plain": "The \"plus or minus\" of a simple poll at 95% confidence.",
+"symbols": "p̂: sample proportion; n: sample size",
+"assume": "A simple random sample, with at least about 10 successes and 10 failures.",
+"example": "52% among 1,000 people gives 0.031, about 3 points.",
+"mistake": "This Wald interval is an approximation that covers poorly for small n or extreme p. The Wilson interval is safer.",
+"derive": null,
+"inputs": [
+{
+"k": "p",
+"v": 0.52
+},
+{
+"k": "n",
+"v": 1000.0
+}
+],
+"value": 0.031
+},
+{
+"id": "wilson-interval-upper-limit",
+"name": "Wilson interval, upper limit",
+"cat": "inference",
+"lesson": "confidence-intervals",
+"tex": "\\frac{\\hat p+\\frac{z^2}{2n}+z\\sqrt{\\frac{\\hat p(1-\\hat p)}{n}+\\frac{z^2}{4n^2}}}{1+\\frac{z^2}{n}}",
+"plain": "A better interval for a proportion, usable even when no successes were seen.",
+"symbols": "z = 1.96 for 95%",
+"assume": "A simple random sample.",
+"example": "0 successes in 20 tries: the upper limit is 0.161, not 0.",
+"mistake": "The simple formula would say \"0 plus or minus 0\" here.",
+"derive": null,
+"inputs": [
+{
+"k": "p",
+"v": 0.0
+},
+{
+"k": "n",
+"v": 20.0
+},
+{
+"k": "z",
+"v": 1.96
+}
+],
+"value": 0.1611
+},
+{
+"id": "one-sample-t-statistic",
+"name": "One-sample t statistic",
+"cat": "inference",
+"lesson": "hypothesis-tests",
+"tex": "t=\\frac{\\bar x-\\mu_0}{s/\\sqrt n}",
+"plain": "The distance between data and hypothesis, in standard errors.",
+"symbols": "μ0: mean under the null hypothesis",
+"assume": "Independent observations, and a normal population or a reasonably large n.",
+"example": "x̄ = 52, μ0 = 50, s = 6 and n = 36 give t = 2.",
+"mistake": "A large t may come from a large n and a trivial difference.",
+"derive": null,
+"inputs": [
+{
+"k": "mean",
+"v": 52.0
+},
+{
+"k": "mu0",
+"v": 50.0
+},
+{
+"k": "s",
+"v": 6.0
+},
+{
+"k": "n",
+"v": 36.0
+}
+],
+"value": 2.0
+},
+{
+"id": "welch-s-t-statistic",
+"name": "Welch's t statistic",
+"cat": "inference",
+"lesson": "hypothesis-tests",
+"tex": "t=\\frac{\\bar x_1-\\bar x_2}{\\sqrt{\\frac{s_1^2}{n_1}+\\frac{s_2^2}{n_2}}}",
+"plain": "The difference between two means in standard errors, without assuming equal spread.",
+"symbols": "s1, s2: standard deviations; n1, n2: group sizes",
+"assume": "Two independent samples. Uses Welch–Satterthwaite degrees of freedom.",
+"example": "Means 10 and 8, both s = 4 and n = 32 give t = 2.",
+"mistake": "Not for paired data. Analyze the differences instead.",
+"derive": null,
+"inputs": [
+{
+"k": "m1",
+"v": 10.0
+},
+{
+"k": "m2",
+"v": 8.0
+},
+{
+"k": "s1",
+"v": 4.0
+},
+{
+"k": "s2",
+"v": 4.0
+},
+{
+"k": "n1",
+"v": 32.0
+},
+{
+"k": "n2",
+"v": 32.0
+}
+],
+"value": 2.0
+},
+{
+"id": "cohen-s-d",
+"name": "Cohen's d",
+"cat": "inference",
+"lesson": "statistical-power",
+"tex": "d=\\frac{\\bar x_1-\\bar x_2}{s_{\\text{pooled}}}",
+"plain": "The difference between two groups in standard deviations.",
+"symbols": "s pooled: combined standard deviation",
+"assume": "Similar spread in both groups.",
+"example": "A difference of 5 with a pooled standard deviation of 10 is 0.5.",
+"mistake": "Labels such as \"medium\" are conventions. What matters depends on the subject.",
+"derive": null,
+"inputs": [
+{
+"k": "diff",
+"v": 5.0
+},
+{
+"k": "sp",
+"v": 10.0
+}
+],
+"value": 0.5
+},
+{
+"id": "sample-size-for-two-means",
+"name": "Sample size for two means",
+"cat": "inference",
+"lesson": "statistical-power",
+"tex": "n\\approx\\frac{2(z_{1-\\alpha/2}+z_{1-\\beta})^2}{d^2}",
+"plain": "Participants needed per group.",
+"symbols": "d: standardized difference; z values: 1.96 for α = 0.05 and 0.84 for 80% power",
+"assume": "Two independent groups of equal size and spread. This is a normal approximation, and the exact t-based answer is slightly larger.",
+"example": "For d = 0.5 it gives 62.7, so 63. The exact calculation gives 64.",
+"mistake": "Halving the effect multiplies the sample by four.",
+"derive": null,
+"inputs": [
+{
+"k": "d",
+"v": 0.5
+},
+{
+"k": "za",
+"v": 1.96
+},
+{
+"k": "zb",
+"v": 0.84
+}
+],
+"value": 62.72
+},
+{
+"id": "bonferroni-correction",
+"name": "Bonferroni correction",
+"cat": "inference",
+"lesson": "hypothesis-tests",
+"tex": "\\alpha_{\\text{each}}=\\frac{\\alpha}{m}",
+"plain": "A stricter threshold for each test when you run m of them.",
+"symbols": "m: number of tests; α: overall error rate wanted",
+"assume": "None. It works for any dependence between the tests.",
+"example": "Ten tests at an overall 5%: use 0.005 each.",
+"mistake": "It is conservative: it lowers power, sometimes a great deal.",
+"derive": null,
+"inputs": [
+{
+"k": "alpha",
+"v": 0.05
+},
+{
+"k": "m",
+"v": 10.0
+}
+],
+"value": 0.005
+},
+{
+"id": "least-squares-slope",
+"name": "Least-squares slope",
+"cat": "regression",
+"lesson": "linear-regression",
+"tex": "b=\\frac{\\sum(x_i-\\bar x)(y_i-\\bar y)}{\\sum(x_i-\\bar x)^2}=r\\frac{s_y}{s_x}",
+"plain": "The slope of the line with the smallest total squared vertical error.",
+"symbols": "r: correlation; s_x, s_y: standard deviations",
+"assume": "x varies. Interval estimates need further assumptions about the errors.",
+"example": "r = 0.6, s_y = 5 and s_x = 2 give 1.5.",
+"mistake": "Regressing x on y gives a different line, not this one turned around.",
+"derive": null,
+"inputs": [
+{
+"k": "r",
+"v": 0.6
+},
+{
+"k": "sy",
+"v": 5.0
+},
+{
+"k": "sx",
+"v": 2.0
+}
+],
+"value": 1.5
+},
+{
+"id": "coefficient-of-determination",
+"name": "Coefficient of determination",
+"cat": "regression",
+"lesson": "linear-regression",
+"tex": "R^2=1-\\frac{SS_{res}}{SS_{tot}}",
+"plain": "The share of the variation in y that the model accounts for in this sample.",
+"symbols": "SS res: residual sum of squares; SS tot: total sum of squares",
+"assume": "Least-squares fit with an intercept, for the \"share\" reading.",
+"example": "SS tot = 200 and SS res = 50 give 0.75.",
+"mistake": "It never falls when you add a predictor, useful or not.",
+"derive": null,
+"inputs": [
+{
+"k": "ssres",
+"v": 50.0
+},
+{
+"k": "sstot",
+"v": 200.0
+}
+],
+"value": 0.75
+},
+{
+"id": "adjusted-r2",
+"name": "Adjusted R²",
+"cat": "regression",
+"lesson": "linear-regression",
+"tex": "\\bar R^2=1-(1-R^2)\\frac{n-1}{n-p-1}",
+"plain": "R² with a penalty for each predictor.",
+"symbols": "n: observations; p: predictors, not counting the intercept",
+"assume": "n > p + 1.",
+"example": "R² = 0.5 with n = 21 and p = 5 becomes 0.333.",
+"mistake": "It is not an estimate of accuracy on new data. Use cross-validation for that.",
+"derive": null,
+"inputs": [
+{
+"k": "r2",
+"v": 0.5
+},
+{
+"k": "n",
+"v": 21.0
+},
+{
+"k": "p",
+"v": 5.0
+}
+],
+"value": 0.3333
+},
+{
+"id": "standard-error-of-the-slope",
+"name": "Standard error of the slope",
+"cat": "regression",
+"lesson": "linear-regression",
+"tex": "\\operatorname{SE}(b)=\\frac{s_e}{s_x\\sqrt{n-1}}",
+"plain": "How precisely the slope is known.",
+"symbols": "s_e: residual standard deviation; s_x: standard deviation of x",
+"assume": "Linear relationship, independent errors with constant variance.",
+"example": "s_e = 4, s_x = 2 and n = 26 give 0.4.",
+"mistake": "Spreading out the x values improves precision as much as adding data does.",
+"derive": null,
+"inputs": [
+{
+"k": "se",
+"v": 4.0
+},
+{
+"k": "sx",
+"v": 2.0
+},
+{
+"k": "n",
+"v": 26.0
+}
+],
+"value": 0.4
+},
+{
+"id": "logistic-function",
+"name": "Logistic function",
+"cat": "regression",
+"lesson": "classification-metrics",
+"tex": "p=\\frac{1}{1+e^{-(a+bx)}}",
+"plain": "Turns any number into a probability between 0 and 1.",
+"symbols": "a + bx: the log-odds",
+"assume": "The log-odds are linear in x.",
+"example": "a = −4, b = 0.5 and x = 10 give 0.731.",
+"mistake": "b is a change in log-odds, not in probability. e^b is an odds ratio.",
+"derive": null,
+"inputs": [
+{
+"k": "a",
+"v": -4.0
+},
+{
+"k": "b",
+"v": 0.5
+},
+{
+"k": "x",
+"v": 10.0
+}
+],
+"value": 0.7311
+},
+{
+"id": "omitted-variable-bias",
+"name": "Omitted-variable bias",
+"cat": "econometrics",
+"lesson": "confounding",
+"tex": "\\tilde\\beta=\\beta+\\gamma\\,\\frac{\\operatorname{Cov}(X,Z)}{\\operatorname{Var}(X)}",
+"plain": "What a slope becomes when a relevant variable Z is left out.",
+"symbols": "β: true slope of X; γ: effect of Z on Y",
+"assume": "Linear model whose error is uncorrelated with X and Z. A large-sample result.",
+"example": "β = 2, γ = 3 and a ratio of 0.5 give 3.5.",
+"mistake": "The bias can be upward or downward, and it can reverse the sign.",
+"derive": "Substitute Y = βX + γZ + ε into Cov(X, Y)/Var(X). The result is β + γ Cov(X, Z)/Var(X), because Cov(X, ε) = 0.",
+"inputs": [
+{
+"k": "beta",
+"v": 2.0
+},
+{
+"k": "gamma",
+"v": 3.0
+},
+{
+"k": "delta",
+"v": 0.5
+}
+],
+"value": 3.5
+},
+{
+"id": "difference-in-differences",
+"name": "Difference-in-differences",
+"cat": "econometrics",
+"lesson": "difference-in-differences",
+"tex": "(\\bar Y_{T,1}-\\bar Y_{T,0})-(\\bar Y_{C,1}-\\bar Y_{C,0})",
+"plain": "How much more the treated group changed than the comparison group.",
+"symbols": "T, C: treated and comparison; 0, 1: before and after",
+"assume": "Parallel trends without the treatment, and no spillover between groups.",
+"example": "100 to 112 against 80 to 85 gives 7.",
+"mistake": "The arithmetic always produces a number, whether or not the trends were parallel.",
+"derive": null,
+"inputs": [
+{
+"k": "t0",
+"v": 100.0
+},
+{
+"k": "t1",
+"v": 112.0
+},
+{
+"k": "c0",
+"v": 80.0
+},
+{
+"k": "c1",
+"v": 85.0
+}
+],
+"value": 7.0
+},
+{
+"id": "instrumental-variable-wald-estimator",
+"name": "Instrumental-variable (Wald) estimator",
+"cat": "econometrics",
+"lesson": "confounding",
+"tex": "\\beta_{IV}=\\frac{E[Y\\mid Z=1]-E[Y\\mid Z=0]}{E[X\\mid Z=1]-E[X\\mid Z=0]}",
+"plain": "The effect of Z on the outcome, scaled by its effect on the treatment.",
+"symbols": "Z: a binary instrument; X: treatment; Y: outcome",
+"assume": "Z is as good as random, changes X, and affects Y only through X. With varying effects it describes compliers and also needs no defiers.",
+"example": "An outcome difference of 2 and a treatment difference of 0.4 give 5.",
+"mistake": "If Z barely changes X, the estimate is unstable and can be badly biased.",
+"derive": null,
+"inputs": [
+{
+"k": "dy",
+"v": 2.0
+},
+{
+"k": "dx",
+"v": 0.4
+}
+],
+"value": 5.0
+},
+{
+"id": "autocorrelation-correction",
+"name": "Autocorrelation correction",
+"cat": "econometrics",
+"lesson": "temperature-trend",
+"tex": "\\operatorname{SE}_{adj}\\approx\\operatorname{SE}\\sqrt{\\frac{1+\\rho}{1-\\rho}}",
+"plain": "Widens the uncertainty of a trend when neighboring errors are alike.",
+"symbols": "ρ: correlation between neighboring errors",
+"assume": "Long series with AR(1) errors. An approximation.",
+"example": "ρ = 0.6 doubles the standard error.",
+"mistake": "In short series ρ is usually underestimated, so the correction is too small.",
+"derive": null,
+"inputs": [
+{
+"k": "se",
+"v": 1.0
+},
+{
+"k": "rho",
+"v": 0.6
+}
+],
+"value": 2.0
+},
+{
+"id": "mean-squared-error",
+"name": "Mean squared error",
+"cat": "machine learning",
+"lesson": "overfitting",
+"tex": "\\mathrm{MSE}=\\frac1n\\sum(y_i-\\hat y_i)^2",
+"plain": "The average squared miss.",
+"symbols": "ŷ: predicted value",
+"assume": "Missing by a lot is worse than in proportion.",
+"example": "Errors of 1, 2 and 2 give 3.",
+"mistake": "Its units are squared. Report the square root (RMSE) to readers.",
+"derive": null,
+"inputs": [
+{
+"k": "e1",
+"v": 1.0
+},
+{
+"k": "e2",
+"v": 2.0
+},
+{
+"k": "e3",
+"v": 2.0
+}
+],
+"value": 3.0
+},
+{
+"id": "bias-variance-decomposition",
+"name": "Bias-variance decomposition",
+"cat": "machine learning",
+"lesson": "overfitting",
+"tex": "E[(Y-\\hat f)^2]=\\text{bias}^2+\\text{variance}+\\sigma^2",
+"plain": "Expected error on new data splits into three parts.",
+"symbols": "σ²: noise that no model can remove",
+"assume": "Squared error, and noise with mean zero that is independent of the fitted model.",
+"example": "Bias 0.2, variance 0.05 and noise 0.1 give 0.19.",
+"mistake": "It describes averages over training sets. A single fit does not reveal its own bias.",
+"derive": null,
+"inputs": [
+{
+"k": "bias",
+"v": 0.2
+},
+{
+"k": "variance",
+"v": 0.05
+},
+{
+"k": "noise",
+"v": 0.1
+}
+],
+"value": 0.19
+},
+{
+"id": "ridge-penalty-for-one-predictor",
+"name": "Ridge penalty for one predictor",
+"cat": "machine learning",
+"lesson": "overfitting",
+"tex": "\\hat\\beta_{ridge}=\\frac{\\sum x_iy_i}{\\sum x_i^2+\\lambda}",
+"plain": "Shrinks a coefficient towards zero to reduce variance.",
+"symbols": "λ ≥ 0: strength of the penalty",
+"assume": "One centerd predictor and a centerd outcome. The loss is the residual sum of squares plus λβ².",
+"example": "Sums 12 and 10 with λ = 5 give 0.8 instead of 1.2.",
+"mistake": "Some software divides the loss by n or 2n, so the same λ means different things.",
+"derive": null,
+"inputs": [
+{
+"k": "sxy",
+"v": 12.0
+},
+{
+"k": "sxx",
+"v": 10.0
+},
+{
+"k": "lam",
+"v": 5.0
+}
+],
+"value": 0.8
+},
+{
+"id": "softmax-for-two-options",
+"name": "Softmax for two options",
+"cat": "machine learning",
+"lesson": "language-models",
+"tex": "p_i=\\frac{e^{z_i}}{\\sum_j e^{z_j}}",
+"plain": "Turns scores into probabilities that sum to 1.",
+"symbols": "z: scores (logits)",
+"assume": "None.",
+"example": "Scores 2 and 1 give the first option 0.731.",
+"mistake": "A high softmax value is not proof of a calibrated probability.",
+"derive": null,
+"inputs": [
+{
+"k": "z1",
+"v": 2.0
+},
+{
+"k": "z2",
+"v": 1.0
+}
+],
+"value": 0.7311
+},
+{
+"id": "perplexity",
+"name": "Perplexity",
+"cat": "machine learning",
+"lesson": "language-models",
+"tex": "\\mathrm{PP}=\\exp\\Big(-\\frac1n\\sum\\ln p_i\\Big)",
+"plain": "The effective number of equally likely choices per token.",
+"symbols": "p_i: probability the model gave to the token that occurred",
+"assume": "Natural logarithms, and every p_i > 0.",
+"example": "Two tokens with probabilities 0.5 and 0.125 give 4.",
+"mistake": "Comparable only for the same text and the same tokens.",
+"derive": null,
+"inputs": [
+{
+"k": "p1",
+"v": 0.5
+},
+{
+"k": "p2",
+"v": 0.125
+}
+],
+"value": 4.0
+},
+{
+"id": "gradient-descent-update",
+"name": "Gradient descent update",
+"cat": "optimization",
+"lesson": "gradient-descent",
+"tex": "x_{t+1}=x_t-\\eta\\nabla f(x_t)",
+"plain": "Take a step downhill, in proportion to the steepness.",
+"symbols": "η: learning rate; ∇f: gradient",
+"assume": "f is differentiable. Convergence also depends on η and on the shape of f.",
+"example": "For x² from x = 5 with η = 0.1, the next point is 4.",
+"mistake": "Too large a step diverges.",
+"derive": null,
+"inputs": [
+{
+"k": "x",
+"v": 5.0
+},
+{
+"k": "eta",
+"v": 0.1
+}
+],
+"value": 4.0
+},
+{
+"id": "largest-stable-step-quadratic",
+"name": "Largest stable step (quadratic)",
+"cat": "optimization",
+"lesson": "gradient-descent",
+"tex": "0<\\eta<\\frac{2}{k}",
+"plain": "Step sizes that converge on a parabola with curvature k.",
+"symbols": "k: second derivative",
+"assume": "f(x) = kx²/2 with k > 0. In several dimensions use the largest eigenvalue of the Hessian.",
+"example": "For k = 8 the limit is 0.25.",
+"mistake": "Exact for quadratics only.",
+"derive": null,
+"inputs": [
+{
+"k": "k",
+"v": 8.0
+}
+],
+"value": 0.25
+},
+{
+"id": "precision",
+"name": "Precision",
+"cat": "model evaluation",
+"lesson": "classification-metrics",
+"tex": "\\frac{TP}{TP+FP}",
+"plain": "Of the alarms, how many were real?",
+"symbols": "TP: true alarms; FP: false alarms",
+"assume": "At least one alarm.",
+"example": "40 true and 10 false alarms give 0.8.",
+"mistake": "It changes with how common the cases are.",
+"derive": null,
+"inputs": [
+{
+"k": "TP",
+"v": 40.0
+},
+{
+"k": "FP",
+"v": 10.0
+}
+],
+"value": 0.8
+},
+{
+"id": "recall-sensitivity",
+"name": "Recall (sensitivity)",
+"cat": "model evaluation",
+"lesson": "classification-metrics",
+"tex": "\\frac{TP}{TP+FN}",
+"plain": "Of the real cases, how many were found?",
+"symbols": "FN: missed cases",
+"assume": "At least one real case.",
+"example": "40 found and 20 missed give 0.667.",
+"mistake": "Raising an alarm for everybody gives a recall of 1.",
+"derive": null,
+"inputs": [
+{
+"k": "TP",
+"v": 40.0
+},
+{
+"k": "FN",
+"v": 20.0
+}
+],
+"value": 0.6667
+},
+{
+"id": "f1-score",
+"name": "F1 score",
+"cat": "model evaluation",
+"lesson": "classification-metrics",
+"tex": "F_1=\\frac{2\\,P\\,R}{P+R}",
+"plain": "The harmonic mean of precision and recall.",
+"symbols": "P: precision; R: recall",
+"assume": "P + R > 0.",
+"example": "Precision 0.8 and recall 0.667 give 0.727.",
+"mistake": "It weighs both errors equally and ignores true negatives. Your costs may differ.",
+"derive": null,
+"inputs": [
+{
+"k": "P",
+"v": 0.8
+},
+{
+"k": "R",
+"v": 0.6667
+}
+],
+"value": 0.7273
+}
+]

@@ -1,0 +1,454 @@
+@ Slope of a line | algebra | functions
+T: b = \frac{y_2 - y_1}{x_2 - x_1}
+P: How much the output changes for each one-unit change in the input.
+S: (x_1,y_1), (x_2,y_2): two different points on the line
+A: The two points have different x values.
+E: From (1, 5) to (4, 17) the slope is 4.
+K: x1=1,y1=5,x2=4,y2=17 => (y2-y1)/(x2-x1) = 4
+X: It is constant only for straight lines. On a curve it is the average rate between the two points.
+@ Quadratic formula | algebra | derivatives
+T: x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+P: The inputs at which a parabola crosses zero.
+S: a, b, c: coefficients of ax² + bx + c
+A: a ≠ 0. Real solutions need b² − 4ac ≥ 0.
+E: x² − 5x + 6 = 0 has solutions 3 and 2. The calculator gives the larger one when a > 0.
+K: a=1,b=-5,c=6 => (-b+sqrt(b**2-4*a*c))/(2*a) = 3
+X: Dividing only the square root by 2a. The whole numerator is divided.
+D: Divide by a, move c/a to the right and add (b/2a)² to both sides. The left side becomes a perfect square, (x + b/2a)². Take the root and solve for x.
+@ Logarithm of a product | algebra | logarithms
+T: \log_b(xy) = \log_b x + \log_b y
+P: Multiplying numbers adds their logarithms.
+S: b: base; x, y: the numbers
+A: b > 0, b ≠ 1, x > 0, y > 0.
+E: ln(2 × 8) = ln 2 + ln 8 = 2.773.
+K: x=2,y=8 => log(x)+log(y) = 2.7726
+X: There is no such rule for a sum: log(x + y) does not split.
+D: Write x = b^m and y = b^n. Then xy = b^(m+n), so its logarithm is m + n.
+@ Doubling time | algebra | logarithms
+T: t = \frac{\ln 2}{\ln(1+g)}
+P: How many periods a quantity needs to double at a constant growth rate.
+S: g: growth per period as a decimal
+A: The growth rate is constant and positive.
+E: At 3% a year, doubling takes 23.4 years.
+K: g=0.03 => log(2)/log(1+g) = 23.4498
+X: The "rule of 70" (70 divided by the percentage) is an approximation that works for small rates.
+@ Percentage change over several periods | algebra | emissions-decomposition
+T: \text{total} = \prod_i (1+g_i) - 1
+P: Growth rates multiply. They do not add.
+S: g_i: change in period i as a decimal
+A: Each rate applies to the value at the end of the previous period.
+E: Up 50% and then down 50% leaves you 25% below the start.
+K: g1=0.5,g2=-0.5 => (1+g1)*(1+g2)-1 = -0.25
+X: Adding rates is a fair approximation only when they are small.
+@ Derivative (definition) | calculus | derivatives
+T: f'(x) = \lim_{h\to 0}\frac{f(x+h)-f(x)}{h}
+P: The slope of a curve at one point.
+S: h: a small step; f: the function
+A: The limit exists and is the same from both sides.
+E: For x² at x = 3 with h = 0.001 the ratio is 6.001. The limit is 6.
+K: x=3,h=0.001 => ((x+h)**2-x**2)/h = 6.001
+X: |x| has no derivative at 0, because the slopes from left and right differ.
+@ Power rule | calculus | derivatives
+T: \frac{d}{dx}x^n = n x^{n-1}
+P: Bring the power down in front and lower it by one.
+S: n: a real number
+A: x > 0 for general real n. Any x for positive whole n.
+E: The slope of x³ at x = 2 is 12.
+K: x=2,n=3 => n*x**(n-1) = 12
+X: It does not apply to 2^x, where the variable is in the exponent.
+@ Chain rule | calculus | neural-networks
+T: \frac{d}{dx}f(g(x)) = f'(g(x))\,g'(x)
+P: Rates multiply along a chain.
+S: g: inner function; f: outer function
+A: g is differentiable at x, and f at g(x).
+E: For (3x + 1)² at x = 1 the slope is 2 · 4 · 3 = 24.
+K: x=1 => 2*(3*x+1)*3 = 24
+X: Forgetting the inner derivative is the most common slip.
+@ Euclidean length | linear algebra | matrices
+T: \lVert v\rVert = \sqrt{\sum_i v_i^2}
+P: The straight-line length of a vector.
+S: v_i: components
+A: Components are in comparable units.
+E: The vector (3, 4) has length 5.
+K: v1=3,v2=4 => sqrt(v1**2+v2**2) = 5
+X: With mixed units (meters and kilograms) the number means little until you standardize.
+@ Determinant of a 2 × 2 matrix | linear algebra | matrices
+T: \det\begin{pmatrix}a&b\\c&d\end{pmatrix} = ad-bc
+P: The factor by which signed area changes.
+S: a, b, c, d: entries, read row by row
+A: Square matrix.
+E: For the rows (2, 1) and (0, 3) it is 6.
+K: a=2,b=1,c=0,d=3 => a*d-b*c = 6
+X: det(A + B) is generally not det A + det B.
+@ Cosine similarity | linear algebra | matrices
+T: \cos\theta = \frac{u\cdot v}{\lVert u\rVert\,\lVert v\rVert}
+P: How closely two vectors point in the same direction, ignoring length.
+S: u · v: sum of products of components
+A: Neither vector is zero.
+E: For (1, 0) and (1, 1) it is 0.707.
+K: u1=1,u2=0,v1=1,v2=1 => (u1*v1+u2*v2)/(sqrt(u1**2+u2**2)*sqrt(v1**2+v2**2)) = 0.7071
+X: A value of 1 means the same direction, not the same vector.
+@ Addition rule | probability | conditional-probability
+T: P(A\cup B) = P(A)+P(B)-P(A\cap B)
+P: The chance that at least one of two events happens.
+S: ∪: or (at least one); ∩: and (both)
+A: None beyond the rules of probability.
+E: With 0.5, 0.4 and an overlap of 0.2 the answer is 0.7.
+K: pA=0.5,pB=0.4,pAB=0.2 => pA+pB-pAB = 0.7
+X: Leaving out the overlap counts the shared cases twice.
+@ Conditional probability | probability | conditional-probability
+T: P(A\mid B) = \frac{P(A\cap B)}{P(B)}
+P: The share of B cases that are also A cases.
+S: |: "given", or "among"
+A: P(B) > 0.
+E: If 6 of 30 pupils do both and 12 of 30 do music, then P(sport | music) = 0.5.
+K: pAB=0.2,pB=0.4 => pAB/pB = 0.5
+X: P(A | B) and P(B | A) are usually different.
+@ Bayes' rule | probability | bayes-rule
+T: P(H\mid E)=\frac{P(E\mid H)P(H)}{P(E\mid H)P(H)+P(E\mid\neg H)P(\neg H)}
+P: How likely a hypothesis is after seeing evidence.
+S: P(H): base rate; P(E|H): hit rate; P(E|¬H): false-alarm rate
+A: The three inputs describe the population the case comes from.
+E: Base rate 2%, hit rate 90%, false alarms 5%: the posterior is 0.269.
+K: base=0.02,hit=0.9,false_alarm=0.05 => hit*base/(hit*base+false_alarm*(1-base)) = 0.2687
+X: Ignoring the base rate and reporting the hit rate.
+D: Write P(H ∩ E) in two ways, P(E|H)P(H) and P(H|E)P(E), set them equal, divide by P(E), and expand P(E) over H and not H.
+@ Expected value | probability | expected-value
+T: E[X] = \sum_i x_i\,p_i
+P: The long-run average outcome.
+S: x_i: possible values; p_i: their probabilities
+A: The probabilities sum to 1. For infinitely many values the sum must converge absolutely.
+E: A 6% chance of losing 800 has an expected loss of 48.
+K: x=800,p=0.06 => x*p = 48
+X: It need not be a possible outcome.
+@ Variance | probability | expected-value
+T: \operatorname{Var}(X)=E[X^2]-(E[X])^2
+P: The average squared distance from the mean.
+S: E[X²]: mean of the squares
+A: E[X²] is finite.
+E: For a value of 10 with probability 0.3 and 0 otherwise it is 21.
+K: x=10,p=0.3 => x**2*p-(x*p)**2 = 21
+X: Its units are squared. Take the root to get back to the original units.
+D: Expand E[(X − μ)²] = E[X²] − 2μE[X] + μ² and use E[X] = μ.
+@ Variance of a sum | probability | expected-value
+T: \operatorname{Var}(X+Y)=\operatorname{Var}X+\operatorname{Var}Y+2\operatorname{Cov}(X,Y)
+P: Spreads combine, plus a term for moving together.
+S: Cov: covariance
+A: Finite variances.
+E: Standard deviations 3 and 4 with correlation 0 give a standard deviation of 5 for the sum.
+K: sx=3,sy=4,r=0 => sqrt(sx**2+sy**2+2*r*sx*sy) = 5
+X: Adding standard deviations directly.
+@ At least one in n tries | probability | hypothesis-tests
+T: P(\text{at least one}) = 1-(1-p)^n
+P: The chance that something happens at least once.
+S: p: chance per try; n: number of tries
+A: Independent tries with the same p.
+E: Twenty tests at 5% give at least one false alarm with probability 0.642.
+K: p=0.05,n=20 => 1-(1-p)**n = 0.6415
+X: n × p is not a probability. It can exceed 1.
+@ Binomial probability | distributions | distributions
+T: P(X=k)=\binom nk p^k(1-p)^{n-k}
+P: The chance of exactly k successes in n independent tries.
+S: n: tries; k: successes; p: chance of success
+A: Fixed n, constant p, independent tries.
+E: Exactly 3 heads in 5 fair tosses: 0.3125.
+K: n=5,k=3,p=0.5 => comb(n,k)*p**k*(1-p)**(n-k) = 0.3125
+X: Not for sampling without replacement from a small group. Use the hypergeometric distribution.
+@ Poisson probability | distributions | distributions
+T: P(X=k)=\frac{\lambda^k e^{-\lambda}}{k!}
+P: The chance of exactly k events when they arrive independently at a steady rate.
+S: λ: average number of events in the interval
+A: Events are independent and the rate is constant.
+E: With 2 events on average, none occurs with probability 0.135.
+K: lam=2,k=0 => lam**k*exp(-lam)/factorial(k) = 0.1353
+X: If the variance of the counts is much larger than the mean, events cluster and this model is wrong.
+@ Normal density | distributions | distributions
+T: f(x)=\frac{1}{\sigma\sqrt{2\pi}}\,e^{-\frac{(x-\mu)^2}{2\sigma^2}}
+P: The height of the bell curve at x.
+S: μ: mean; σ: standard deviation
+A: σ > 0.
+E: At the center of a standard normal curve the height is 0.399.
+K: x=0,mu=0,sigma=1 => exp(-((x-mu)**2)/(2*sigma**2))/(sigma*sqrt(2*pi)) = 0.3989
+X: Height is not probability. Area is.
+@ Exponential waiting time | distributions | distributions
+T: P(T>t)=e^{-\lambda t}
+P: The chance that you wait longer than t for the next event.
+S: λ: events per unit of time; t: time
+A: Events follow a Poisson process with a constant rate.
+E: At 3 calls an hour, waiting over half an hour has probability 0.223.
+K: lam=3,t=0.5 => exp(-lam*t) = 0.2231
+X: It has no memory: having waited does not shorten the remaining wait. Real buses are not like that.
+@ Geometric distribution | distributions | distributions
+T: P(X=k)=(1-p)^{k-1}p
+P: The chance that the first success comes on try k.
+S: p: chance of success on each try
+A: Independent tries with constant p.
+E: The first six on the third roll of a die: 0.116.
+K: p=0.1666667,k=3 => (1-p)**(k-1)*p = 0.1157
+X: Some software counts failures before the first success instead. Check which one you have.
+@ Sample mean | statistics | describing-data
+T: \bar x=\frac1n\sum_{i=1}^n x_i
+P: The balance point of the data.
+S: n: number of values
+A: Numerical data on a scale where differences make sense.
+E: The mean of 2, 4 and 9 is 5.
+K: x1=2,x2=4,x3=9 => (x1+x2+x3)/3 = 5
+X: One extreme value can move it far from every typical case.
+@ Sample standard deviation | statistics | describing-data
+T: s=\sqrt{\frac{1}{n-1}\sum(x_i-\bar x)^2}
+P: A typical distance of the values from their mean.
+S: x̄: sample mean; n − 1: degrees of freedom
+A: At least two values. For s² to be unbiased the observations must be independent.
+E: For 2, 4 and 9 it is 3.61.
+K: x1=2,x2=4,x3=9 => sqrt(((x1-5)**2+(x2-5)**2+(x3-5)**2)/2) = 3.6056
+X: Software differs: NumPy divides by n unless told otherwise, while pandas, R and most statistics packages divide by n − 1. The calculator assumes a mean of 5.
+@ z-score | statistics | distributions
+T: z=\frac{x-\mu}{\sigma}
+P: How many standard deviations a value lies from the mean.
+S: x: the value; μ, σ: mean and standard deviation
+A: σ > 0. Turning z into a probability also needs a distribution.
+E: A mark of 82 with mean 70 and standard deviation 8 has z = 1.5.
+K: x=82,mu=70,sigma=8 => (x-mu)/sigma = 1.5
+X: z = 2 is "top 2.5%" only for a normal distribution.
+@ Interquartile range fences | statistics | describing-data
+T: [\,Q_1-1.5\,\mathrm{IQR},\;Q_3+1.5\,\mathrm{IQR}\,]
+P: A rule of thumb for flagging unusual values.
+S: Q1, Q3: quartiles; IQR = Q3 − Q1
+A: None, but it is a convention and not a test.
+E: With quartiles 10 and 18 the upper fence is 30.
+K: q1=10,q3=18 => q3+1.5*(q3-q1) = 30
+X: A flagged value is a question, not an error.
+@ Correlation coefficient | statistics | linear-regression
+T: r=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sqrt{\sum(x_i-\bar x)^2\sum(y_i-\bar y)^2}}
+P: The strength and direction of a straight-line relationship, from −1 to 1.
+S: x̄, ȳ: sample means
+A: Both variables vary.
+E: With sums 12, 10 and 20 the correlation is 0.849.
+K: sxy=12,sxx=10,syy=20 => sxy/sqrt(sxx*syy) = 0.8485
+X: r = 0 does not mean "no relationship". A perfect U shape can have r = 0.
+@ Standard error of a mean | inference | sampling-clt
+T: \operatorname{SE}(\bar x)=\frac{s}{\sqrt n}
+P: How much a sample mean would vary from sample to sample.
+S: s: sample standard deviation; n: sample size
+A: Independent observations.
+E: s = 12 and n = 36 give 2.
+K: s=12,n=36 => s/sqrt(n) = 2
+X: It shrinks with more data. The standard deviation does not.
+D: Var(x̄) = (1/n²) · n · σ² = σ²/n for independent observations. Take the root and estimate σ by s.
+@ Confidence interval for a mean | inference | confidence-intervals
+T: \bar x\pm t^*_{n-1}\frac{s}{\sqrt n}
+P: A range made by a method that captures the true mean in a stated share of samples.
+S: t*: quantile of the t distribution with n − 1 degrees of freedom
+A: Independent observations, and a normal population or a reasonably large n.
+E: Mean 50, s = 10, n = 25 and t* = 2.064: the upper end is 54.13.
+K: mean=50,s=10,n=25,tstar=2.064 => mean+tstar*s/sqrt(n) = 54.128
+X: It is not a range for individual values.
+@ Margin of error for a proportion | inference | confidence-intervals
+T: 1.96\sqrt{\frac{\hat p(1-\hat p)}{n}}
+P: The "plus or minus" of a simple poll at 95% confidence.
+S: p̂: sample proportion; n: sample size
+A: A simple random sample, with at least about 10 successes and 10 failures.
+E: 52% among 1,000 people gives 0.031, about 3 points.
+K: p=0.52,n=1000 => 1.96*sqrt(p*(1-p)/n) = 0.031
+X: This Wald interval is an approximation that covers poorly for small n or extreme p. The Wilson interval is safer.
+@ Wilson interval, upper limit | inference | confidence-intervals
+T: \frac{\hat p+\frac{z^2}{2n}+z\sqrt{\frac{\hat p(1-\hat p)}{n}+\frac{z^2}{4n^2}}}{1+\frac{z^2}{n}}
+P: A better interval for a proportion, usable even when no successes were seen.
+S: z = 1.96 for 95%
+A: A simple random sample.
+E: 0 successes in 20 tries: the upper limit is 0.161, not 0.
+K: p=0,n=20,z=1.96 => (p+z**2/(2*n)+z*sqrt(p*(1-p)/n+z**2/(4*n**2)))/(1+z**2/n) = 0.1611
+X: The simple formula would say "0 plus or minus 0" here.
+@ One-sample t statistic | inference | hypothesis-tests
+T: t=\frac{\bar x-\mu_0}{s/\sqrt n}
+P: The distance between data and hypothesis, in standard errors.
+S: μ0: mean under the null hypothesis
+A: Independent observations, and a normal population or a reasonably large n.
+E: x̄ = 52, μ0 = 50, s = 6 and n = 36 give t = 2.
+K: mean=52,mu0=50,s=6,n=36 => (mean-mu0)/(s/sqrt(n)) = 2
+X: A large t may come from a large n and a trivial difference.
+@ Welch's t statistic | inference | hypothesis-tests
+T: t=\frac{\bar x_1-\bar x_2}{\sqrt{\frac{s_1^2}{n_1}+\frac{s_2^2}{n_2}}}
+P: The difference between two means in standard errors, without assuming equal spread.
+S: s1, s2: standard deviations; n1, n2: group sizes
+A: Two independent samples. Uses Welch–Satterthwaite degrees of freedom.
+E: Means 10 and 8, both s = 4 and n = 32 give t = 2.
+K: m1=10,m2=8,s1=4,s2=4,n1=32,n2=32 => (m1-m2)/sqrt(s1**2/n1+s2**2/n2) = 2
+X: Not for paired data. Analyze the differences instead.
+@ Cohen's d | inference | statistical-power
+T: d=\frac{\bar x_1-\bar x_2}{s_{\text{pooled}}}
+P: The difference between two groups in standard deviations.
+S: s pooled: combined standard deviation
+A: Similar spread in both groups.
+E: A difference of 5 with a pooled standard deviation of 10 is 0.5.
+K: diff=5,sp=10 => diff/sp = 0.5
+X: Labels such as "medium" are conventions. What matters depends on the subject.
+@ Sample size for two means | inference | statistical-power
+T: n\approx\frac{2(z_{1-\alpha/2}+z_{1-\beta})^2}{d^2}
+P: Participants needed per group.
+S: d: standardized difference; z values: 1.96 for α = 0.05 and 0.84 for 80% power
+A: Two independent groups of equal size and spread. This is a normal approximation, and the exact t-based answer is slightly larger.
+E: For d = 0.5 it gives 62.7, so 63. The exact calculation gives 64.
+K: d=0.5,za=1.96,zb=0.84 => 2*(za+zb)**2/d**2 = 62.72
+X: Halving the effect multiplies the sample by four.
+@ Bonferroni correction | inference | hypothesis-tests
+T: \alpha_{\text{each}}=\frac{\alpha}{m}
+P: A stricter threshold for each test when you run m of them.
+S: m: number of tests; α: overall error rate wanted
+A: None. It works for any dependence between the tests.
+E: Ten tests at an overall 5%: use 0.005 each.
+K: alpha=0.05,m=10 => alpha/m = 0.005
+X: It is conservative: it lowers power, sometimes a great deal.
+@ Least-squares slope | regression | linear-regression
+T: b=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2}=r\frac{s_y}{s_x}
+P: The slope of the line with the smallest total squared vertical error.
+S: r: correlation; s_x, s_y: standard deviations
+A: x varies. Interval estimates need further assumptions about the errors.
+E: r = 0.6, s_y = 5 and s_x = 2 give 1.5.
+K: r=0.6,sy=5,sx=2 => r*sy/sx = 1.5
+X: Regressing x on y gives a different line, not this one turned around.
+@ Coefficient of determination | regression | linear-regression
+T: R^2=1-\frac{SS_{res}}{SS_{tot}}
+P: The share of the variation in y that the model accounts for in this sample.
+S: SS res: residual sum of squares; SS tot: total sum of squares
+A: Least-squares fit with an intercept, for the "share" reading.
+E: SS tot = 200 and SS res = 50 give 0.75.
+K: ssres=50,sstot=200 => 1-ssres/sstot = 0.75
+X: It never falls when you add a predictor, useful or not.
+@ Adjusted R² | regression | linear-regression
+T: \bar R^2=1-(1-R^2)\frac{n-1}{n-p-1}
+P: R² with a penalty for each predictor.
+S: n: observations; p: predictors, not counting the intercept
+A: n > p + 1.
+E: R² = 0.5 with n = 21 and p = 5 becomes 0.333.
+K: r2=0.5,n=21,p=5 => 1-(1-r2)*(n-1)/(n-p-1) = 0.3333
+X: It is not an estimate of accuracy on new data. Use cross-validation for that.
+@ Standard error of the slope | regression | linear-regression
+T: \operatorname{SE}(b)=\frac{s_e}{s_x\sqrt{n-1}}
+P: How precisely the slope is known.
+S: s_e: residual standard deviation; s_x: standard deviation of x
+A: Linear relationship, independent errors with constant variance.
+E: s_e = 4, s_x = 2 and n = 26 give 0.4.
+K: se=4,sx=2,n=26 => se/(sx*sqrt(n-1)) = 0.4
+X: Spreading out the x values improves precision as much as adding data does.
+@ Logistic function | regression | classification-metrics
+T: p=\frac{1}{1+e^{-(a+bx)}}
+P: Turns any number into a probability between 0 and 1.
+S: a + bx: the log-odds
+A: The log-odds are linear in x.
+E: a = −4, b = 0.5 and x = 10 give 0.731.
+K: a=-4,b=0.5,x=10 => 1/(1+exp(-(a+b*x))) = 0.7311
+X: b is a change in log-odds, not in probability. e^b is an odds ratio.
+@ Omitted-variable bias | econometrics | confounding
+T: \tilde\beta=\beta+\gamma\,\frac{\operatorname{Cov}(X,Z)}{\operatorname{Var}(X)}
+P: What a slope becomes when a relevant variable Z is left out.
+S: β: true slope of X; γ: effect of Z on Y
+A: Linear model whose error is uncorrelated with X and Z. A large-sample result.
+E: β = 2, γ = 3 and a ratio of 0.5 give 3.5.
+K: beta=2,gamma=3,delta=0.5 => beta+gamma*delta = 3.5
+X: The bias can be upward or downward, and it can reverse the sign.
+D: Substitute Y = βX + γZ + ε into Cov(X, Y)/Var(X). The result is β + γ Cov(X, Z)/Var(X), because Cov(X, ε) = 0.
+@ Difference-in-differences | econometrics | difference-in-differences
+T: (\bar Y_{T,1}-\bar Y_{T,0})-(\bar Y_{C,1}-\bar Y_{C,0})
+P: How much more the treated group changed than the comparison group.
+S: T, C: treated and comparison; 0, 1: before and after
+A: Parallel trends without the treatment, and no spillover between groups.
+E: 100 to 112 against 80 to 85 gives 7.
+K: t0=100,t1=112,c0=80,c1=85 => (t1-t0)-(c1-c0) = 7
+X: The arithmetic always produces a number, whether or not the trends were parallel.
+@ Instrumental-variable (Wald) estimator | econometrics | confounding
+T: \beta_{IV}=\frac{E[Y\mid Z=1]-E[Y\mid Z=0]}{E[X\mid Z=1]-E[X\mid Z=0]}
+P: The effect of Z on the outcome, scaled by its effect on the treatment.
+S: Z: a binary instrument; X: treatment; Y: outcome
+A: Z is as good as random, changes X, and affects Y only through X. With varying effects it describes compliers and also needs no defiers.
+E: An outcome difference of 2 and a treatment difference of 0.4 give 5.
+K: dy=2,dx=0.4 => dy/dx = 5
+X: If Z barely changes X, the estimate is unstable and can be badly biased.
+@ Autocorrelation correction | econometrics | temperature-trend
+T: \operatorname{SE}_{adj}\approx\operatorname{SE}\sqrt{\frac{1+\rho}{1-\rho}}
+P: Widens the uncertainty of a trend when neighboring errors are alike.
+S: ρ: correlation between neighboring errors
+A: Long series with AR(1) errors. An approximation.
+E: ρ = 0.6 doubles the standard error.
+K: se=1,rho=0.6 => se*sqrt((1+rho)/(1-rho)) = 2
+X: In short series ρ is usually underestimated, so the correction is too small.
+@ Mean squared error | machine learning | overfitting
+T: \mathrm{MSE}=\frac1n\sum(y_i-\hat y_i)^2
+P: The average squared miss.
+S: ŷ: predicted value
+A: Missing by a lot is worse than in proportion.
+E: Errors of 1, 2 and 2 give 3.
+K: e1=1,e2=2,e3=2 => (e1**2+e2**2+e3**2)/3 = 3
+X: Its units are squared. Report the square root (RMSE) to readers.
+@ Bias-variance decomposition | machine learning | overfitting
+T: E[(Y-\hat f)^2]=\text{bias}^2+\text{variance}+\sigma^2
+P: Expected error on new data splits into three parts.
+S: σ²: noise that no model can remove
+A: Squared error, and noise with mean zero that is independent of the fitted model.
+E: Bias 0.2, variance 0.05 and noise 0.1 give 0.19.
+K: bias=0.2,variance=0.05,noise=0.1 => bias**2+variance+noise = 0.19
+X: It describes averages over training sets. A single fit does not reveal its own bias.
+@ Ridge penalty for one predictor | machine learning | overfitting
+T: \hat\beta_{ridge}=\frac{\sum x_iy_i}{\sum x_i^2+\lambda}
+P: Shrinks a coefficient towards zero to reduce variance.
+S: λ ≥ 0: strength of the penalty
+A: One centerd predictor and a centerd outcome. The loss is the residual sum of squares plus λβ².
+E: Sums 12 and 10 with λ = 5 give 0.8 instead of 1.2.
+K: sxy=12,sxx=10,lam=5 => sxy/(sxx+lam) = 0.8
+X: Some software divides the loss by n or 2n, so the same λ means different things.
+@ Softmax for two options | machine learning | language-models
+T: p_i=\frac{e^{z_i}}{\sum_j e^{z_j}}
+P: Turns scores into probabilities that sum to 1.
+S: z: scores (logits)
+A: None.
+E: Scores 2 and 1 give the first option 0.731.
+K: z1=2,z2=1 => exp(z1)/(exp(z1)+exp(z2)) = 0.7311
+X: A high softmax value is not proof of a calibrated probability.
+@ Perplexity | machine learning | language-models
+T: \mathrm{PP}=\exp\Big(-\frac1n\sum\ln p_i\Big)
+P: The effective number of equally likely choices per token.
+S: p_i: probability the model gave to the token that occurred
+A: Natural logarithms, and every p_i > 0.
+E: Two tokens with probabilities 0.5 and 0.125 give 4.
+K: p1=0.5,p2=0.125 => exp(-(log(p1)+log(p2))/2) = 4
+X: Comparable only for the same text and the same tokens.
+@ Gradient descent update | optimization | gradient-descent
+T: x_{t+1}=x_t-\eta\nabla f(x_t)
+P: Take a step downhill, in proportion to the steepness.
+S: η: learning rate; ∇f: gradient
+A: f is differentiable. Convergence also depends on η and on the shape of f.
+E: For x² from x = 5 with η = 0.1, the next point is 4.
+K: x=5,eta=0.1 => x-eta*2*x = 4
+X: Too large a step diverges.
+@ Largest stable step (quadratic) | optimization | gradient-descent
+T: 0<\eta<\frac{2}{k}
+P: Step sizes that converge on a parabola with curvature k.
+S: k: second derivative
+A: f(x) = kx²/2 with k > 0. In several dimensions use the largest eigenvalue of the Hessian.
+E: For k = 8 the limit is 0.25.
+K: k=8 => 2/k = 0.25
+X: Exact for quadratics only.
+@ Precision | model evaluation | classification-metrics
+T: \frac{TP}{TP+FP}
+P: Of the alarms, how many were real?
+S: TP: true alarms; FP: false alarms
+A: At least one alarm.
+E: 40 true and 10 false alarms give 0.8.
+K: TP=40,FP=10 => TP/(TP+FP) = 0.8
+X: It changes with how common the cases are.
+@ Recall (sensitivity) | model evaluation | classification-metrics
+T: \frac{TP}{TP+FN}
+P: Of the real cases, how many were found?
+S: FN: missed cases
+A: At least one real case.
+E: 40 found and 20 missed give 0.667.
+K: TP=40,FN=20 => TP/(TP+FN) = 0.6667
+X: Raising an alarm for everybody gives a recall of 1.
+@ F1 score | model evaluation | classification-metrics
+T: F_1=\frac{2\,P\,R}{P+R}
+P: The harmonic mean of precision and recall.
+S: P: precision; R: recall
+A: P + R > 0.
+E: Precision 0.8 and recall 0.667 give 0.727.
+K: P=0.8,R=0.6667 => 2*P*R/(P+R) = 0.7273
+X: It weighs both errors equally and ignores true negatives. Your costs may differ.

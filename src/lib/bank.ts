@@ -1,0 +1,2 @@
+import { lesson, questions } from './content'; const pick = (s: string[]) => questions.filter(q => q.pool === 'practice' && s.includes(lesson[q.lesson].school)).map(q => ({ id: q.id, lesson: q.lesson, minutes: Math.min(6, Math.ceil(q.minutes)) }));
+export const bankCode = pick(['programming', 'data-engineering']), bankResearch = pick(['research-methodology', 'econometrics', 'scientific-writing', 'data-visualization']);

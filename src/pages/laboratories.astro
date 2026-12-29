@@ -1,0 +1,5 @@
+---
+import Base from '../layouts/Base.astro'; import LabTile from '../components/LabTile.astro'; import { labs, schools } from '../lib/content';
+---
+<Base title="Laboratories" desc={`${Object.keys(labs).length} interactive laboratories that calculate everything live in your browser.`}><div class="wrap"><div class="head"><h1>Laboratories</h1><p class="lead">{Object.keys(labs).length} places to change something and see what happens. Every number is calculated in your browser at that moment, and every setting can be shared as a link.</p></div>
+{schools.filter(s => Object.values(labs).some(m => m.school === s.id)).map(s => <section style="margin-bottom:3rem"><h2 style="margin-bottom:1.2rem">{s.name}</h2><div class="grid">{Object.keys(labs).filter(k => labs[k].school === s.id).map(k => <LabTile id={k} />)}</div></section>)}<p class="soft">Planned: a causal graph builder, cross-validation by hand, and a data visualization studio for your own small tables.</p></div></Base>

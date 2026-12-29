@@ -1,0 +1,11 @@
+import { expect, test } from 'vitest'; import * as S from '../../src/lib/stats'; import ref from './reference.json';
+const near = (a: number, b: number, t = 1e-8) => expect(Math.abs(a - b), `${a} vs ${b}`).toBeLessThan(t);
+test('normal distribution matches SciPy', () => { ref.normCdf.forEach(([z, p]) => near(S.normCdf(z), p, 1e-10)); ref.normInv.forEach(([q, z]) => near(S.normInv(q), z, 1e-7)); });
+test('t distribution matches SciPy', () => { ref.tCdf.forEach(([t, d, p]) => near(S.tCdf(t, d), p, 1e-9)); ref.tInv.forEach(([q, d, t]) => near(S.tInv(q, d), t, 1e-6)); });
+test('binomial and Poisson match SciPy', () => { ref.binom.forEach(([k, n, p, v]) => near(S.binomPmf(k, n, p), v)); ref.pois.forEach(([k, l, v]) => near(S.poisPmf(k, l), v)); });
+test('exact t-test power matches statsmodels', () => ref.power.forEach(([n, d, a, v]) => near(S.tPower(n, d, a), v, 1e-4)));
+test('Wilson interval matches statsmodels', () => ref.wilson.forEach(([k, n, lo, hi]) => { const w = S.wilson(k, n); near(w[0], lo, 1e-6); near(w[1], hi, 1e-6); }));
+test('ridge regression matches scikit-learn', () => { const r = ref.ridge, w = S.lstsq(r.x.map(v => S.legendre(v, 6)), r.y, r.lambda); w.forEach((v, i) => near(v, r.coef[i], 1e-8)); });
+test('quantiles use the same definition as NumPy', () => ref.quantile.forEach(([q, v]) => near(S.quantile(ref.poverty, q), v, 1e-10)));
+test('the random generator is reproducible and uniform', () => { const a = S.rng(5), b = S.rng(5); expect(S.range(50).map(a)).toEqual(S.range(50).map(b)); const g = S.rng(9), x = S.range(40000).map(g); near(S.mean(x), .5, .008); near(S.sd(x), Math.sqrt(1 / 12), .004); const z = S.range(40000).map(() => S.gauss(g)); near(S.mean(z), 0, .02); near(S.sd(z), 1, .015); });
+test('neighboring seeds give unrelated samples', () => { const m = S.range(400).map(s => S.rng(s + 1)()); near(S.mean(m), .5, .06); expect(Math.abs(S.corr(m.slice(1), m.slice(0, -1)))).toBeLessThan(.16); });

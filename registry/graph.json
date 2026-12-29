@@ -1,0 +1,145 @@
+{
+"order": [
+"functions",
+"derivatives",
+"gradient-descent",
+"logarithms",
+"matrices",
+"conditional-probability",
+"bayes-rule",
+"expected-value",
+"distributions",
+"describing-data",
+"sampling-clt",
+"confidence-intervals",
+"bootstrap",
+"hypothesis-tests",
+"linear-regression",
+"statistical-power",
+"missing-data",
+"overfitting",
+"classification-metrics",
+"clustering",
+"language-models",
+"neural-networks",
+"python-first-analysis",
+"reproducible-work",
+"sql-questions",
+"joins-and-keys",
+"confounding",
+"difference-in-differences",
+"reading-papers",
+"research-questions",
+"study-design",
+"honest-charts",
+"reporting-results",
+"emissions-decomposition",
+"temperature-trend",
+"research-portfolio"
+],
+"prereqs": {
+"functions": [],
+"derivatives": [
+"functions"
+],
+"gradient-descent": [
+"derivatives"
+],
+"logarithms": [
+"functions"
+],
+"matrices": [
+"functions"
+],
+"conditional-probability": [],
+"bayes-rule": [
+"conditional-probability"
+],
+"expected-value": [
+"conditional-probability"
+],
+"distributions": [
+"expected-value",
+"functions"
+],
+"describing-data": [],
+"sampling-clt": [
+"distributions",
+"describing-data"
+],
+"confidence-intervals": [
+"sampling-clt"
+],
+"bootstrap": [
+"confidence-intervals"
+],
+"hypothesis-tests": [
+"sampling-clt"
+],
+"linear-regression": [
+"describing-data",
+"functions"
+],
+"statistical-power": [
+"hypothesis-tests"
+],
+"missing-data": [
+"describing-data"
+],
+"overfitting": [
+"linear-regression"
+],
+"classification-metrics": [
+"conditional-probability",
+"overfitting"
+],
+"clustering": [
+"describing-data"
+],
+"language-models": [
+"conditional-probability"
+],
+"neural-networks": [
+"gradient-descent",
+"matrices",
+"overfitting"
+],
+"python-first-analysis": [],
+"reproducible-work": [
+"python-first-analysis"
+],
+"sql-questions": [],
+"joins-and-keys": [
+"sql-questions"
+],
+"confounding": [
+"linear-regression"
+],
+"difference-in-differences": [
+"confounding"
+],
+"reading-papers": [
+"confidence-intervals",
+"hypothesis-tests"
+],
+"research-questions": [],
+"study-design": [
+"research-questions"
+],
+"honest-charts": [
+"describing-data"
+],
+"reporting-results": [
+"confidence-intervals"
+],
+"emissions-decomposition": [
+"logarithms"
+],
+"temperature-trend": [
+"linear-regression"
+],
+"research-portfolio": [
+"reproducible-work"
+]
+}
+}

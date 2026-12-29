@@ -1,0 +1,5 @@
+---
+import Base from '../layouts/Base.astro'; import { datasets, dstats, u } from '../lib/content';
+---
+<Base title="Datasets" desc="Twelve real datasets with licenses, data dictionaries, missing-value reports and questions to ask."><div class="wrap"><div class="head"><h1>Datasets</h1><p class="lead">{datasets.length} real datasets, each with its license, its gaps and the conclusions it cannot support. All of them are small enough to run in your browser.</p></div>
+<ul class="rows">{datasets.map(d => <li><a class="r" href={u(`dataset/${d.id}/`)}><b>{d.title}</b><span>{d.about}</span><span>{d.subject}, {dstats[d.id].rows} rows</span></a></li>)}</ul></div></Base>

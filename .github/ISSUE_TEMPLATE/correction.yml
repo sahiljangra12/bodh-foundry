@@ -1,0 +1,7 @@
+name: Correction
+description: Something in a lesson, question, formula or laboratory is wrong
+labels: [correction]
+body:
+  - { type: input, attributes: { label: Page address }, validations: { required: true } }
+  - { type: textarea, attributes: { label: What does it say, and what should it say? }, validations: { required: true } }
+  - { type: textarea, attributes: { label: How do you know? A calculation or a source helps. } }

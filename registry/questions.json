@@ -1,0 +1,2890 @@
+[
+{
+"id": "functions-1",
+"lesson": "functions",
+"area": "functions",
+"type": "num",
+"level": "Foundation",
+"pool": "practice",
+"minutes": 3,
+"q": "A courier charges \\$6 plus \\$1.25 per kilometer. What does a 14 km delivery cost, in dollars?",
+"answer": 23.5,
+"tol": 0.005,
+"solution": "$f(14) = 6 + 1.25\\times 14 = 6 + 17.5 = 23.5$.",
+"misconception": "Multiplying the starting charge by the distance too: $(6+1.25)\\times 14$.",
+"objective": "Decide whether a rule is a function",
+"verified": "numerically verified",
+"check": "6+1.25*14"
+},
+{
+"id": "functions-2",
+"lesson": "functions",
+"area": "functions",
+"type": "mc",
+"level": "Beginner",
+"pool": "practice",
+"minutes": 1.5,
+"q": "A line predicts mass in grams from flipper length in millimeters with slope 50. You convert mass to kilograms. What is the new slope?",
+"solution": "Slope is output units per input unit. $50$ g/mm $= 0.05$ kg/mm.",
+"misconception": "Treating the slope as a pure number without units.",
+"options": [
+{
+"t": "0.05",
+"ok": true,
+"why": "Every output is divided by 1,000, so the change in output per millimeter is too."
+},
+{
+"t": "50",
+"ok": false,
+"why": "The slope carries the units of the output. Those units changed."
+},
+{
+"t": "50,000",
+"ok": false,
+"why": "This multiplies where it should divide. A number of kilograms is smaller than the same mass in grams."
+},
+{
+"t": "It cannot be known",
+"ok": false,
+"why": "It can. Rescaling the output rescales the slope by the same factor."
+}
+],
+"objective": "Read slope and intercept as statements with units",
+"verified": "numerically verified",
+"check": "50/1000 == 0.05"
+},
+{
+"id": "functions-3",
+"lesson": "functions",
+"area": "functions",
+"type": "tf",
+"level": "Beginner",
+"pool": "assessment",
+"minutes": 2,
+"q": "\"If two different inputs give the same output, the rule is not a function.\"",
+"answer": false,
+"solution": "A function needs exactly one output for each input. Several inputs may share an output, as with $f(x)=x^2$, where $f(2)=f(-2)=4$.",
+"misconception": "Swapping the roles of input and output in the definition.",
+"objective": "Say where a formula stops applying",
+"verified": "author-checked"
+},
+{
+"id": "logarithms-1",
+"lesson": "logarithms",
+"area": "logarithms",
+"type": "num",
+"level": "Beginner",
+"pool": "practice",
+"minutes": 3,
+"q": "What is $\\log_{10}(1000) + \\log_{10}(0.01)$?",
+"answer": 1.0,
+"tol": 0.0001,
+"solution": "$3 + (-2) = 1$. The product rule agrees: $\\log_{10}(1000\\times 0.01) = \\log_{10} 10 = 1$.",
+"misconception": "Believing that logarithms of numbers below 1 are undefined. They are negative.",
+"objective": "Use the product rule for logarithms and derive it from exponents",
+"verified": "numerically verified",
+"check": "math.log10(1000)+math.log10(0.01)"
+},
+{
+"id": "logarithms-2",
+"lesson": "logarithms",
+"area": "logarithms",
+"type": "mc",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 1.5,
+"q": "Across countries, $\\ln(\\text{emissions}) = a + 0.8\\ln(\\text{income})$. Comparing two countries whose incomes differ by 10%, emissions differ by about",
+"solution": "$1.10^{0.8} = 1.079$, so about 8%.",
+"misconception": "Reading a log-log slope in the original units.",
+"options": [
+{
+"t": "8%",
+"ok": true,
+"why": "The slope of a log-log line is an elasticity: 0.8% for each 1%."
+},
+{
+"t": "0.8 tonnes",
+"ok": false,
+"why": "The slope compares percentages, not tonnes."
+},
+{
+"t": "80%",
+"ok": false,
+"why": "This forgets that the income difference is only 10%."
+},
+{
+"t": "10.8%",
+"ok": false,
+"why": "Percentages here multiply, they are not added."
+}
+],
+"objective": "Read a logarithmic axis",
+"verified": "numerically verified",
+"check": "abs((1.1**0.8-1)-0.08) < 0.003"
+},
+{
+"id": "logarithms-3",
+"lesson": "logarithms",
+"area": "logarithms",
+"type": "num",
+"level": "Intermediate",
+"pool": "assessment",
+"minutes": 3,
+"q": "A quantity grows by 7% every year. After how many years has it doubled? Give one decimal.",
+"answer": 10.2,
+"tol": 0.06,
+"solution": "Solve $1.07^t = 2$: $t = \\ln 2/\\ln 1.07 = 0.6931/0.0677 = 10.2$ years.",
+"misconception": "Dividing 100 by 7, which ignores growth on earlier growth.",
+"objective": "Interpret the slope of a log-log line as an elasticity",
+"verified": "numerically verified",
+"check": "math.log(2)/math.log(1.07)"
+},
+{
+"id": "derivatives-1",
+"lesson": "derivatives",
+"area": "derivatives",
+"type": "num",
+"level": "Beginner",
+"pool": "practice",
+"minutes": 3,
+"q": "For $f(x) = 3x^2 - 12x + 5$, at which $x$ is the slope zero?",
+"answer": 2.0,
+"tol": 0.0001,
+"solution": "$f'(x) = 6x - 12 = 0$ gives $x = 2$. Since $f''(x) = 6 > 0$, it is a minimum.",
+"misconception": "Solving $f(x)=0$ instead of $f'(x)=0$.",
+"objective": "Build the derivative as a limit of secant slopes",
+"verified": "numerically verified",
+"check": "12/(2*3)"
+},
+{
+"id": "derivatives-2",
+"lesson": "derivatives",
+"area": "derivatives",
+"type": "mc",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 1.5,
+"q": "At $x=0$ the derivative of $f(x) = x^3$ is zero. What is there?",
+"solution": "Zero slope is necessary for a smooth interior extremum, not sufficient.",
+"misconception": "\"Zero derivative means a turning point.\"",
+"options": [
+{
+"t": "Neither a minimum nor a maximum",
+"ok": true,
+"why": "$x^3$ is negative to the left and positive to the right, so it passes straight through."
+},
+{
+"t": "A minimum",
+"ok": false,
+"why": "Values just to the left of 0 are smaller than $f(0)$."
+},
+{
+"t": "A maximum",
+"ok": false,
+"why": "Values just to the right of 0 are larger than $f(0)$."
+},
+{
+"t": "No derivative exists",
+"ok": false,
+"why": "It exists and equals $3\\cdot 0^2 = 0$."
+}
+],
+"objective": "Differentiate a quadratic from the definition",
+"verified": "author-checked"
+},
+{
+"id": "derivatives-3",
+"lesson": "derivatives",
+"area": "derivatives",
+"type": "num",
+"level": "Intermediate",
+"pool": "assessment",
+"minutes": 3,
+"q": "For $f(x)=x^2$, what is the slope of the secant between $x=4$ and $x=4.2$?",
+"answer": 8.2,
+"tol": 0.0005,
+"solution": "$(17.64-16)/0.2 = 8.2$. The general form is $2x+h = 8+0.2$.",
+"misconception": "Giving the tangent slope, 8, when a secant was asked for.",
+"objective": "Use a zero derivative to find a minimum and check that it is one",
+"verified": "numerically verified",
+"check": "(4.2**2-4**2)/0.2"
+},
+{
+"id": "matrices-1",
+"lesson": "matrices",
+"area": "matrices",
+"type": "num",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 3,
+"q": "A shape has area 5. It is transformed by $\\begin{pmatrix}2 & 1\\\\ 0 & 3\\end{pmatrix}$. What is the new area?",
+"answer": 30.0,
+"tol": 0.0001,
+"solution": "$\\det = 2\\cdot 3 - 1\\cdot 0 = 6$, and $5\\times 6 = 30$.",
+"misconception": "Adding the entries of the matrix instead of taking the determinant.",
+"objective": "Read the columns of a 2 by 2 matrix as the images of the axes",
+"verified": "numerically verified",
+"check": "5*abs(2*3-1*0)"
+},
+{
+"id": "matrices-2",
+"lesson": "matrices",
+"area": "matrices",
+"type": "mc",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 1.5,
+"q": "Where does $\\begin{pmatrix}0 & -1\\\\ 1 & 0\\end{pmatrix}$ send the point $(1,0)$?",
+"solution": "Multiply: $1\\cdot(0,1) + 0\\cdot(-1,0) = (0,1)$. The matrix is a quarter-turn anticlockwise.",
+"misconception": "Reading rows as landing points.",
+"options": [
+{
+"t": "$(0,1)$",
+"ok": true,
+"why": "It is the first column of the matrix."
+},
+{
+"t": "$(0,-1)$",
+"ok": false,
+"why": "That is the first row, not the first column."
+},
+{
+"t": "$(-1,0)$",
+"ok": false,
+"why": "That is where $(0,1)$ lands."
+},
+{
+"t": "$(1,0)$",
+"ok": false,
+"why": "Only the identity on that axis would leave it there."
+}
+],
+"objective": "Interpret the determinant, including zero and negative values",
+"verified": "numerically verified",
+"check": "(np.array([[0,-1],[1,0]])@np.array([1,0])).tolist() == [0,1]"
+},
+{
+"id": "matrices-3",
+"lesson": "matrices",
+"area": "matrices",
+"type": "tf",
+"level": "Intermediate",
+"pool": "assessment",
+"minutes": 2,
+"q": "\"If $\\det A = 0$, some different inputs are sent to the same output.\"",
+"answer": true,
+"solution": "A zero determinant flattens the plane onto a line or a point, so $Av = 0$ for some $v\\neq 0$. Then $A(x+v) = Ax$ for every $x$. That is why no inverse exists.",
+"misconception": "Thinking a zero determinant means every entry is zero.",
+"objective": "Connect eigenvectors with directions of greatest variance",
+"verified": "author-checked"
+},
+{
+"id": "gradient-descent-1",
+"lesson": "gradient-descent",
+"area": "gradient-descent",
+"type": "num",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 3,
+"q": "Minimize $f(x)=x^2$ by gradient descent from $x_0=10$ with learning rate 0.25. What is $x_2$?",
+"answer": 2.5,
+"tol": 0.0001,
+"solution": "$f'(x)=2x$, so $x_{t+1} = x_t - 0.25\\cdot 2x_t = 0.5x_t$. That gives $10 \\to 5 \\to 2.5$.",
+"misconception": "Subtracting $0.25\\,x$ and forgetting the 2 in the derivative.",
+"objective": "State and carry out the update rule by hand",
+"verified": "numerically verified",
+"check": "10*(1-2*0.25)**2"
+},
+{
+"id": "gradient-descent-2",
+"lesson": "gradient-descent",
+"area": "gradient-descent",
+"type": "mc",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 1.5,
+"q": "The training loss goes 4, 9, 31, 140. What is the most likely cause?",
+"solution": "Growth by a factor at every step is the signature of $|1-\\eta k|>1$.",
+"misconception": "Letting it run longer in the hope that it will settle.",
+"options": [
+{
+"t": "The learning rate is too large",
+"ok": true,
+"why": "Each step overshoots the valley and lands higher on the other side."
+},
+{
+"t": "The learning rate is too small",
+"ok": false,
+"why": "Then the loss would fall slowly, not explode."
+},
+{
+"t": "The model has converged",
+"ok": false,
+"why": "A converged loss is roughly constant."
+},
+{
+"t": "There is too little data",
+"ok": false,
+"why": "That affects performance on new data, not divergence of the training loss."
+}
+],
+"objective": "Derive the range of step sizes that converge on a quadratic",
+"verified": "author-checked"
+},
+{
+"id": "gradient-descent-3",
+"lesson": "gradient-descent",
+"area": "gradient-descent",
+"type": "num",
+"level": "Advanced",
+"pool": "assessment",
+"minutes": 3,
+"q": "For $f(x)=\\frac{k}{2}x^2$ with $k=8$, below which learning rate does gradient descent converge?",
+"answer": 0.25,
+"tol": 0.0001,
+"solution": "Convergence needs $|1-8\\eta|<1$, that is $0<\\eta<2/8 = 0.25$.",
+"misconception": "Using $1/k$. That is the fastest rate for this function, not the limit.",
+"objective": "Recognize divergence and slow convergence from a loss curve",
+"verified": "numerically verified",
+"check": "2/8"
+},
+{
+"id": "conditional-probability-1",
+"lesson": "conditional-probability",
+"area": "conditional-probability",
+"type": "num",
+"level": "Foundation",
+"pool": "practice",
+"minutes": 3,
+"q": "In a class of 30, 18 play sport, 12 play music and 6 do both. Among those who play music, what share play sport?",
+"answer": 0.5,
+"tol": 0.005,
+"solution": "$P(\\text{sport}\\mid\\text{music}) = 6/12 = 0.5$. The 12 musicians are the new total.",
+"misconception": "Dividing by the whole class, $6/30$, which gives the joint probability.",
+"objective": "Compute conditional probabilities from a table of counts",
+"verified": "numerically verified",
+"check": "6/12"
+},
+{
+"id": "conditional-probability-2",
+"lesson": "conditional-probability",
+"area": "conditional-probability",
+"type": "multi",
+"level": "Beginner",
+"pool": "practice",
+"minutes": 2,
+"q": "A fair coin is tossed repeatedly with independent tosses. Which statements are true?",
+"solution": "Every specific sequence of $n$ tosses has probability $2^{-n}$.",
+"misconception": "Confusing \"a mixed-looking result\" (many sequences) with one particular mixed sequence.",
+"options": [
+{
+"t": "After five heads, the chance of tails next is 0.5",
+"ok": true,
+"why": "Independence means the past does not change the next toss."
+},
+{
+"t": "After five heads, tails is more likely",
+"ok": false,
+"why": "This is the gambler's fallacy."
+},
+{
+"t": "The sequence HHHHHT is as likely as HTHHTT",
+"ok": true,
+"why": "Each particular sequence of six has probability $1/64$."
+},
+{
+"t": "Six heads in a row is impossible",
+"ok": false,
+"why": "It has probability $1/64$, small but not zero."
+}
+],
+"objective": "Tell $P(A\\mid B)$ from $P(B\\mid A)$",
+"verified": "author-checked"
+},
+{
+"id": "conditional-probability-3",
+"lesson": "conditional-probability",
+"area": "conditional-probability",
+"type": "tf",
+"level": "Beginner",
+"pool": "assessment",
+"minutes": 2,
+"q": "\"If two events with positive probability cannot both happen, they are independent.\"",
+"answer": false,
+"solution": "If $A$ and $B$ are mutually exclusive then $P(A\\cap B)=0$, but $P(A)P(B)>0$. Learning that $A$ happened tells you that $B$ did not, which is strong dependence.",
+"misconception": "Hearing \"independent\" as \"separate\".",
+"objective": "Test independence with numbers",
+"verified": "author-checked"
+},
+{
+"id": "bayes-rule-1",
+"lesson": "bayes-rule",
+"area": "bayes-rule",
+"type": "num",
+"level": "Beginner",
+"pool": "practice",
+"minutes": 3,
+"q": "1% of parts are faulty. A scanner flags 95% of faulty parts and 10% of good ones. What is the probability that a flagged part is faulty? Give three decimals.",
+"answer": 0.088,
+"tol": 0.001,
+"solution": "Of 10,000 parts, 100 are faulty (95 flagged) and 9,900 are good (990 flagged). $95/1085 = 0.088$.",
+"misconception": "Answering 0.95, which is $P(\\text{flagged}\\mid\\text{faulty})$.",
+"objective": "Compute a posterior probability with natural frequencies and with the formula",
+"verified": "numerically verified",
+"check": ".95*.01/(.95*.01+.10*.99)"
+},
+{
+"id": "bayes-rule-2",
+"lesson": "bayes-rule",
+"area": "bayes-rule",
+"type": "mc",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 1.5,
+"q": "The same scanner is moved to an older factory where 20% of parts are faulty. The probability that a flagged part is faulty will",
+"solution": "$0.95\\cdot 0.2/(0.95\\cdot 0.2+0.10\\cdot 0.8) = 0.19/0.27 = 0.70$.",
+"misconception": "Treating predictive value as a fixed property of a test.",
+"options": [
+{
+"t": "rise",
+"ok": true,
+"why": "A higher base rate means more true cases behind each alarm. Here it becomes about 0.70."
+},
+{
+"t": "fall",
+"ok": false,
+"why": "More faulty parts produce more true alarms, not fewer."
+},
+{
+"t": "stay the same, because the scanner is the same",
+"ok": false,
+"why": "Sensitivity and false-alarm rate stay the same. The posterior also depends on the base rate."
+},
+{
+"t": "become 95%",
+"ok": false,
+"why": "That is the sensitivity."
+}
+],
+"objective": "Explain the effect of the base rate",
+"verified": "numerically verified",
+"check": "abs(.95*.2/(.95*.2+.10*.8)-0.70) < 0.01"
+},
+{
+"id": "bayes-rule-3",
+"lesson": "bayes-rule",
+"area": "bayes-rule",
+"type": "num",
+"level": "Intermediate",
+"pool": "assessment",
+"minutes": 3,
+"q": "Prior odds are 1:9 and the likelihood ratio of the evidence is 27. What is the posterior probability?",
+"answer": 0.75,
+"tol": 0.002,
+"solution": "Posterior odds $= 27:9 = 3:1$, and the probability is $3/4$.",
+"misconception": "Reporting the odds (3) as if they were a probability.",
+"objective": "Update odds with a likelihood ratio",
+"verified": "numerically verified",
+"check": "27/(27+9)"
+},
+{
+"id": "expected-value-1",
+"lesson": "expected-value",
+"area": "expected-value",
+"type": "num",
+"level": "Beginner",
+"pool": "practice",
+"minutes": 3,
+"q": "A raffle sells 500 tickets at \\$2. One ticket wins \\$400 and two win \\$50. What is the expected net gain per ticket, in dollars?",
+"answer": -1.0,
+"tol": 0.001,
+"solution": "Expected prize $= 500/500 = \\$1$. Subtract the price: $1-2 = -\\$1$.",
+"misconception": "Forgetting to subtract the cost of the ticket.",
+"objective": "Compute the expected value and variance of a discrete random variable",
+"verified": "numerically verified",
+"check": "(400+2*50)/500-2"
+},
+{
+"id": "expected-value-2",
+"lesson": "expected-value",
+"area": "expected-value",
+"type": "mc",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 1.5,
+"q": "$X$ and $Y$ are strongly correlated. Which statement is always true?",
+"solution": "The variance of a sum contains $2\\operatorname{Cov}(X,Y)$. The expectation of a sum contains no such term.",
+"misconception": "Requiring independence for expectations to add.",
+"options": [
+{
+"t": "$E[X+Y]=E[X]+E[Y]$",
+"ok": true,
+"why": "Linearity of expectation needs no independence."
+},
+{
+"t": "$\\operatorname{Var}(X+Y)=\\operatorname{Var}(X)+\\operatorname{Var}(Y)$",
+"ok": false,
+"why": "Only if the covariance is zero."
+},
+{
+"t": "$E[XY]=E[X]E[Y]$",
+"ok": false,
+"why": "Only if they are uncorrelated."
+},
+{
+"t": "$\\operatorname{sd}(X+Y)=\\operatorname{sd}(X)+\\operatorname{sd}(Y)$",
+"ok": false,
+"why": "Only for perfect positive correlation or a constant."
+}
+],
+"objective": "Use linearity of expectation, including when variables are dependent",
+"verified": "author-checked"
+},
+{
+"id": "expected-value-3",
+"lesson": "expected-value",
+"area": "expected-value",
+"type": "num",
+"level": "Intermediate",
+"pool": "assessment",
+"minutes": 3,
+"q": "$X$ is 0 with probability 0.7 and 10 with probability 0.3. What is $\\operatorname{Var}(X)$?",
+"answer": 21.0,
+"tol": 0.001,
+"solution": "$E[X]=3$, $E[X^2]=30$, so $\\operatorname{Var}(X)=30-9=21$.",
+"misconception": "Reporting $E[X^2]$ and forgetting to subtract $E[X]^2$.",
+"objective": "Explain why variance needs a covariance term",
+"verified": "numerically verified",
+"check": "100*.3-(10*.3)**2"
+},
+{
+"id": "distributions-1",
+"lesson": "distributions",
+"area": "distributions",
+"type": "num",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 3,
+"q": "A page averages 2 typing errors and errors follow a Poisson distribution. What is the probability of a page with none? Give three decimals.",
+"answer": 0.135,
+"tol": 0.001,
+"solution": "$P(X=0)=e^{-2}=0.135$.",
+"misconception": "Thinking \"average of 2\" makes zero nearly impossible.",
+"objective": "Choose a distribution from the process that produced the data",
+"verified": "numerically verified",
+"check": "math.exp(-2)"
+},
+{
+"id": "distributions-2",
+"lesson": "distributions",
+"area": "distributions",
+"type": "mc",
+"level": "Beginner",
+"pool": "practice",
+"minutes": 1.5,
+"q": "Which count fits a binomial distribution best?",
+"solution": "Check the three parts of the story: fixed $n$, constant $p$, independence.",
+"misconception": "Using a binomial for any count.",
+"options": [
+{
+"t": "Correct guesses in a 20-question quiz answered by coin tosses",
+"ok": true,
+"why": "Fixed number of independent tries with the same probability."
+},
+{
+"t": "Cars passing in an hour",
+"ok": false,
+"why": "There is no fixed number of tries. Poisson is closer."
+},
+{
+"t": "Rainy days in a month",
+"ok": false,
+"why": "Wet days cluster, so the tries are not independent."
+},
+{
+"t": "The height of a tree",
+"ok": false,
+"why": "Height is continuous, not a count."
+}
+],
+"objective": "Read a density as area, not height",
+"verified": "author-checked"
+},
+{
+"id": "distributions-3",
+"lesson": "distributions",
+"area": "distributions",
+"type": "tf",
+"level": "Intermediate",
+"pool": "assessment",
+"minutes": 2,
+"q": "\"A probability density can never be greater than 1.\"",
+"answer": false,
+"solution": "Only areas must not exceed 1. A uniform density on $[0, 0.5]$ has height 2, and its area is $2\\times 0.5 = 1$.",
+"misconception": "Reading height as probability.",
+"objective": "Compare a model with data and spot misfit",
+"verified": "author-checked"
+},
+{
+"id": "sampling-clt-1",
+"lesson": "sampling-clt",
+"area": "sampling-clt",
+"type": "num",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 3,
+"q": "A population has standard deviation 12. What is the standard error of the mean of 36 independent observations?",
+"answer": 2.0,
+"tol": 0.001,
+"solution": "$12/\\sqrt{36} = 2$.",
+"misconception": "Dividing by 36 instead of its square root.",
+"objective": "Distinguish the distribution of data from the distribution of a sample mean",
+"verified": "numerically verified",
+"check": "12/math.sqrt(36)"
+},
+{
+"id": "sampling-clt-2",
+"lesson": "sampling-clt",
+"area": "sampling-clt",
+"type": "mc",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 1.5,
+"q": "You raise the sample size from 100 to 400. The standard error of the mean",
+"solution": "$\\operatorname{SE}=\\sigma/\\sqrt n$, so four times the data halves it.",
+"misconception": "Expecting precision to grow in proportion to the data.",
+"options": [
+{
+"t": "halves",
+"ok": true,
+"why": "$\\sqrt{400/100} = 2$."
+},
+{
+"t": "falls to a quarter",
+"ok": false,
+"why": "The variance of the mean falls to a quarter. The standard error is its root."
+},
+{
+"t": "stays the same",
+"ok": false,
+"why": "It depends on $n$."
+},
+{
+"t": "doubles",
+"ok": false,
+"why": "More data means less error."
+}
+],
+"objective": "Use the standard error",
+"verified": "numerically verified",
+"check": "math.sqrt(100/400) == 0.5"
+},
+{
+"id": "sampling-clt-3",
+"lesson": "sampling-clt",
+"area": "sampling-clt",
+"type": "tf",
+"level": "Intermediate",
+"pool": "assessment",
+"minutes": 2,
+"q": "\"By the central limit theorem, if I collect enough incomes, the histogram of incomes will look normal.\"",
+"answer": false,
+"solution": "The theorem is about the distribution of the *average* over repeated samples. The histogram of incomes approaches the shape of the population, which is skewed.",
+"misconception": "Confusing the data with the sampling distribution.",
+"objective": "State the conditions of the central limit theorem",
+"verified": "author-checked"
+},
+{
+"id": "describing-data-1",
+"lesson": "describing-data",
+"area": "describing-data",
+"type": "num",
+"level": "Foundation",
+"pool": "practice",
+"minutes": 3,
+"q": "Five delivery times in minutes: 12, 15, 14, 90, 14. What is the median?",
+"answer": 14.0,
+"tol": 0.001,
+"solution": "Sorted: 12, 14, 14, 15, 90. The middle value is 14. The mean is 29, longer than four of the five deliveries.",
+"misconception": "Taking the middle of the list before sorting it.",
+"objective": "Choose between mean and median and defend the choice",
+"verified": "numerically verified",
+"check": "float(np.median([12,15,14,90,14]))"
+},
+{
+"id": "describing-data-2",
+"lesson": "describing-data",
+"area": "describing-data",
+"type": "num",
+"level": "Beginner",
+"pool": "practice",
+"minutes": 3,
+"q": "What is the sample standard deviation (divide by $n-1$) of 3, 7, 8? Give two decimals.",
+"answer": 2.65,
+"tol": 0.006,
+"solution": "Mean 6, deviations $-3, 1, 2$, squares $9+1+4 = 14$, $\\sqrt{14/2} = 2.65$.",
+"misconception": "Dividing by 3, which gives 2.16.",
+"objective": "Compute a standard deviation by hand for a small list",
+"verified": "numerically verified",
+"check": "float(np.std([3,7,8],ddof=1))"
+},
+{
+"id": "describing-data-3",
+"lesson": "describing-data",
+"area": "describing-data",
+"type": "mc",
+"level": "Beginner",
+"pool": "assessment",
+"minutes": 1.5,
+"q": "House prices in a town are strongly skewed to the right. The town needs to predict its total income from a tax of 1% of the price. Which summary helps?",
+"solution": "Use the median for \"a typical house\" and the mean when the total matters.",
+"misconception": "\"Skewed data always needs the median.\"",
+"options": [
+{
+"t": "The mean price",
+"ok": true,
+"why": "Total tax is 1% of (mean × number of houses)."
+},
+{
+"t": "The median price",
+"ok": false,
+"why": "It describes a typical house but does not give the total."
+},
+{
+"t": "The mode",
+"ok": false,
+"why": "The most common price does not give a total."
+},
+{
+"t": "The interquartile range",
+"ok": false,
+"why": "It measures spread."
+}
+],
+"objective": "Explain which summaries resist outliers",
+"verified": "author-checked"
+},
+{
+"id": "confidence-intervals-1",
+"lesson": "confidence-intervals",
+"area": "confidence-intervals",
+"type": "num",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 3,
+"q": "$n=25$, $\\bar x=50$, $s=10$, and $t^*_{24}=2.064$. What is the upper end of the 95% interval for the mean? Give two decimals.",
+"answer": 54.13,
+"tol": 0.006,
+"solution": "$50 + 2.064\\times 10/5 = 50+4.128 = 54.13$.",
+"misconception": "Forgetting to divide $s$ by $\\sqrt n$.",
+"objective": "Build a t interval for a mean",
+"verified": "numerically verified",
+"check": "50+2.064*10/math.sqrt(25)"
+},
+{
+"id": "confidence-intervals-2",
+"lesson": "confidence-intervals",
+"area": "confidence-intervals",
+"type": "mc",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 1.5,
+"q": "A 95% confidence interval for a mean is 4.1 to 5.3. Which reading is correct?",
+"solution": "Before the data the probability belongs to the procedure. Afterwards this one interval either contains the mean or does not.",
+"misconception": "Attaching the 95% to the parameter.",
+"options": [
+{
+"t": "The method that produced it captures the true mean in 95% of repeated samples",
+"ok": true,
+"why": "Coverage describes the procedure."
+},
+{
+"t": "95% of the data lie between 4.1 and 5.3",
+"ok": false,
+"why": "The interval is for the mean, not for individual values."
+},
+{
+"t": "There is a 95% probability that this particular interval contains the mean",
+"ok": false,
+"why": "In this framework the mean is fixed and the interval is already drawn."
+},
+{
+"t": "95% of future sample means will lie between 4.1 and 5.3",
+"ok": false,
+"why": "Future means scatter around the true mean, not around this sample's."
+}
+],
+"objective": "Interpret coverage correctly",
+"verified": "author-checked"
+},
+{
+"id": "confidence-intervals-3",
+"lesson": "confidence-intervals",
+"area": "confidence-intervals",
+"type": "num",
+"level": "Advanced",
+"pool": "assessment",
+"minutes": 3,
+"q": "You simulate 400 intervals from a correct 95% method. About how many do you expect to miss the true value?",
+"answer": 20.0,
+"tol": 0.5,
+"solution": "$400\\times 0.05 = 20$, with a standard deviation of $\\sqrt{400\\cdot0.05\\cdot0.95}\\approx 4.4$, so 14 or 27 misses would not be alarming.",
+"misconception": "Expecting exactly 20 every time.",
+"objective": "Check coverage by simulation, allowing for simulation error",
+"verified": "numerically verified",
+"check": "400*0.05"
+},
+{
+"id": "hypothesis-tests-1",
+"lesson": "hypothesis-tests",
+"area": "hypothesis-tests",
+"type": "mc",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 1.5,
+"q": "A study reports $p=0.03$. This means",
+"solution": "$p$ is a probability about data given a hypothesis.",
+"misconception": "Swapping the two sides of the conditional bar.",
+"options": [
+{
+"t": "if the null model were true, data at least this extreme would occur about 3% of the time",
+"ok": true,
+"why": "This is the definition."
+},
+{
+"t": "there is a 3% chance that the null hypothesis is true",
+"ok": false,
+"why": "The p-value is calculated assuming the null."
+},
+{
+"t": "there is a 97% chance that the effect is real",
+"ok": false,
+"why": "Same mistake, turned around."
+},
+{
+"t": "the effect is large",
+"ok": false,
+"why": "A p-value mixes effect size and sample size."
+}
+],
+"objective": "Define a p-value without misstating it",
+"verified": "author-checked"
+},
+{
+"id": "hypothesis-tests-2",
+"lesson": "hypothesis-tests",
+"area": "hypothesis-tests",
+"type": "num",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 3,
+"q": "You run 10 independent tests and every null hypothesis is true. With $\\alpha=0.05$, what is the probability of at least one \"significant\" result? Give two decimals.",
+"answer": 0.4,
+"tol": 0.006,
+"solution": "$1-0.95^{10} = 0.40$.",
+"misconception": "Answering 0.05, the rate for a single test.",
+"objective": "Run a permutation test and explain its assumption",
+"verified": "numerically verified",
+"check": "1-0.95**10"
+},
+{
+"id": "hypothesis-tests-3",
+"lesson": "hypothesis-tests",
+"area": "hypothesis-tests",
+"type": "tf",
+"level": "Intermediate",
+"pool": "assessment",
+"minutes": 2,
+"q": "\"A result of $p=0.40$ shows that the treatment has no effect.\"",
+"answer": false,
+"solution": "It shows only that the data are compatible with no effect. They may be equally compatible with a useful one. The confidence interval shows which effects remain plausible.",
+"misconception": "Treating absence of evidence as evidence of absence.",
+"objective": "Separate statistical significance from importance",
+"verified": "author-checked"
+},
+{
+"id": "statistical-power-1",
+"lesson": "statistical-power",
+"area": "statistical-power",
+"type": "num",
+"level": "Advanced",
+"pool": "practice",
+"minutes": 3,
+"q": "With $n \\approx 15.7/d^2$ per group (80% power, $\\alpha = 0.05$), how many per group are needed for $d=0.2$? Round to a whole number.",
+"answer": 392.0,
+"tol": 2.5,
+"solution": "$15.7/0.04 = 392.5$. Round up to 393 in practice.",
+"misconception": "Dividing by $d$ instead of $d^2$.",
+"objective": "Define type I error, type II error and power",
+"verified": "numerically verified",
+"check": "15.7/0.2**2"
+},
+{
+"id": "statistical-power-2",
+"lesson": "statistical-power",
+"area": "statistical-power",
+"type": "mc",
+"level": "Advanced",
+"pool": "practice",
+"minutes": 1.5,
+"q": "Among small studies of a real but modest effect, the ones that reach significance tend to",
+"solution": "Selecting on significance selects on luck in the direction of the effect.",
+"misconception": "\"It was significant even in a small sample, so it must be big.\"",
+"options": [
+{
+"t": "overestimate the effect",
+"ok": true,
+"why": "Only samples with an exaggerated difference clear the bar."
+},
+{
+"t": "underestimate it",
+"ok": false,
+"why": "Underestimates are the ones that fail to reach significance."
+},
+{
+"t": "estimate it correctly on average",
+"ok": false,
+"why": "*All* studies together do. The significant ones are a biased selection."
+},
+{
+"t": "have more participants",
+"ok": false,
+"why": "Not implied by anything here."
+}
+],
+"objective": "Calculate an approximate sample size for two groups",
+"verified": "author-checked"
+},
+{
+"id": "statistical-power-3",
+"lesson": "statistical-power",
+"area": "statistical-power",
+"type": "num",
+"level": "Intermediate",
+"pool": "assessment",
+"minutes": 3,
+"q": "A test has a type II error rate of 0.35 for a given effect. What is its power?",
+"answer": 0.65,
+"tol": 0.0001,
+"solution": "Power $=1-\\beta = 0.65$.",
+"misconception": "Computing $1-\\alpha$, the chance of correctly finding nothing.",
+"objective": "Explain why significant results from low-power studies overestimate effects",
+"verified": "numerically verified",
+"check": "1-0.35"
+},
+{
+"id": "linear-regression-1",
+"lesson": "linear-regression",
+"area": "linear-regression",
+"type": "num",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 3,
+"q": "$r=0.6$, $s_x=2$, $s_y=5$. What is the least-squares slope of $y$ on $x$?",
+"answer": 1.5,
+"tol": 0.0001,
+"solution": "$b=r\\,s_y/s_x = 0.6\\times 5/2 = 1.5$.",
+"misconception": "Inverting the ratio of standard deviations.",
+"objective": "Derive the least-squares slope",
+"verified": "numerically verified",
+"check": ".6*5/2"
+},
+{
+"id": "linear-regression-2",
+"lesson": "linear-regression",
+"area": "linear-regression",
+"type": "mc",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 1.5,
+"q": "Across cities, $\\widehat{\\text{asthma}} = 3 + 0.2\\times\\text{traffic}$ from observational data. Which sentence is defensible?",
+"solution": "Match the verb and the unit to the design.",
+"misconception": "Reading a slope as the effect of an intervention.",
+"options": [
+{
+"t": "Cities with one more unit of traffic had 0.2 more asthma cases on average",
+"ok": true,
+"why": "It describes a comparison between cities."
+},
+{
+"t": "Cutting traffic by one unit would prevent 0.2 cases",
+"ok": false,
+"why": "That is a causal prediction. The design does not support it."
+},
+{
+"t": "Traffic explains asthma",
+"ok": false,
+"why": "\"Explains\" suggests a mechanism that was not tested."
+},
+{
+"t": "People near traffic get more asthma",
+"ok": false,
+"why": "This moves from cities to individuals (the ecological fallacy)."
+}
+],
+"objective": "Interpret slope, intercept and $R^2$ with units",
+"verified": "author-checked"
+},
+{
+"id": "linear-regression-3",
+"lesson": "linear-regression",
+"area": "linear-regression",
+"type": "num",
+"level": "Advanced",
+"pool": "assessment",
+"minutes": 3,
+"q": "The total sum of squares is 200 and the residual sum of squares is 50. What is $R^2$?",
+"answer": 0.75,
+"tol": 0.0001,
+"solution": "$1-50/200 = 0.75$.",
+"misconception": "Reporting the unexplained share, 0.25.",
+"objective": "State what a regression on observational data does not establish",
+"verified": "numerically verified",
+"check": "1-50/200"
+},
+{
+"id": "bootstrap-1",
+"lesson": "bootstrap",
+"area": "bootstrap",
+"type": "mc",
+"level": "Advanced",
+"pool": "practice",
+"minutes": 1.5,
+"q": "Why does the bootstrap sample *with replacement*?",
+"solution": "The variation between resamples imitates the variation between samples.",
+"misconception": "Seeing the bootstrap as a way to get more data.",
+"options": [
+{
+"t": "Without it, every resample of size $n$ would contain exactly the same values",
+"ok": true,
+"why": "The statistic would never vary."
+},
+{
+"t": "To make the sample larger",
+"ok": false,
+"why": "The resample has the same size as the data."
+},
+{
+"t": "To remove outliers",
+"ok": false,
+"why": "Outliers can appear once, several times or not at all."
+},
+{
+"t": "Because computers are faster that way",
+"ok": false,
+"why": "Speed is not the reason."
+}
+],
+"objective": "Explain why we resample with replacement",
+"verified": "author-checked"
+},
+{
+"id": "bootstrap-2",
+"lesson": "bootstrap",
+"area": "bootstrap",
+"type": "num",
+"level": "Advanced",
+"pool": "practice",
+"minutes": 3,
+"q": "Three observations are resampled with replacement, $n=3$. What is the probability that a given observation is left out? Give three decimals.",
+"answer": 0.296,
+"tol": 0.001,
+"solution": "$(1-\\tfrac13)^3 = 8/27 = 0.296$. As $n$ grows this approaches $e^{-1}=0.368$.",
+"misconception": "Answering $1/3$.",
+"objective": "Build a percentile interval for a median",
+"verified": "numerically verified",
+"check": "(2/3)**3"
+},
+{
+"id": "bootstrap-3",
+"lesson": "bootstrap",
+"area": "bootstrap",
+"type": "tf",
+"level": "Advanced",
+"pool": "assessment",
+"minutes": 2,
+"q": "\"Using 100,000 resamples instead of 1,000 makes a small original sample more informative.\"",
+"answer": false,
+"solution": "More resamples reduce the simulation noise in the bootstrap estimate. The uncertainty that comes from having few observations stays.",
+"misconception": "Confusing the number of resamples with the sample size.",
+"objective": "Name two situations where the simple bootstrap fails",
+"verified": "author-checked"
+},
+{
+"id": "missing-data-1",
+"lesson": "missing-data",
+"area": "missing-data",
+"type": "mc",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 1.5,
+"q": "A clinic's scale fails for anyone above 150 kg and records nothing. The weights are",
+"solution": "The average of the recorded weights is too low, and collecting more data with the same scale does not help.",
+"misconception": "Calling anything unplanned \"random\".",
+"options": [
+{
+"t": "missing not at random",
+"ok": true,
+"why": "Whether a value is missing depends on the value itself."
+},
+{
+"t": "missing completely at random",
+"ok": false,
+"why": "Then heavy and light people would be equally likely to be missing."
+},
+{
+"t": "missing at random given height",
+"ok": false,
+"why": "Even among people of the same height, the heavier ones go missing."
+},
+{
+"t": "not missing, because they are above 150",
+"ok": false,
+"why": "You know a bound, not the value."
+}
+],
+"objective": "Distinguish MCAR, MAR and MNAR with examples",
+"verified": "author-checked"
+},
+{
+"id": "missing-data-2",
+"lesson": "missing-data",
+"area": "missing-data",
+"type": "tf",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 2,
+"q": "\"Replacing missing values with the mean leaves the average unchanged, so it is harmless.\"",
+"answer": false,
+"solution": "The average is unchanged, but the standard deviation shrinks, standard errors become too small and correlations are pulled towards zero.",
+"misconception": "Checking only one summary.",
+"objective": "Show why mean imputation shrinks the spread",
+"verified": "author-checked"
+},
+{
+"id": "missing-data-3",
+"lesson": "missing-data",
+"area": "missing-data",
+"type": "num",
+"level": "Intermediate",
+"pool": "assessment",
+"minutes": 3,
+"q": "Eight values have mean 10 and sample variance 7 (dividing by $n-1$). Two missing values are filled with 10. What is the new sample variance? Give two decimals.",
+"answer": 5.44,
+"tol": 0.006,
+"solution": "The sum of squares stays $7\\times 7=49$. Now $n-1=9$, so $49/9=5.44$.",
+"misconception": "Thinking the variance does not change because the mean does not.",
+"objective": "Write an honest sentence about missing values",
+"verified": "numerically verified",
+"check": "7*7/9"
+},
+{
+"id": "overfitting-1",
+"lesson": "overfitting",
+"area": "overfitting",
+"type": "mc",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 1.5,
+"q": "Training error is 0.01 and error on new data is 0.90. The first thing to suspect is",
+"solution": "A large gap between the two errors is the signature of high variance or of leakage.",
+"misconception": "Celebrating a low training error.",
+"options": [
+{
+"t": "overfitting",
+"ok": true,
+"why": "The model has learned the training data, noise included."
+},
+{
+"t": "underfitting",
+"ok": false,
+"why": "Then the training error would be high as well."
+},
+{
+"t": "too much data",
+"ok": false,
+"why": "More data usually helps against this problem."
+},
+{
+"t": "a perfect model",
+"ok": false,
+"why": "It fails on new data."
+}
+],
+"objective": "Explain training error versus test error",
+"verified": "author-checked"
+},
+{
+"id": "overfitting-2",
+"lesson": "overfitting",
+"area": "overfitting",
+"type": "multi",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 2,
+"q": "Which of these leak information from the test set?",
+"solution": "Anything learned from data must be learned inside the training part.",
+"misconception": "Thinking that only the final model fit counts as \"training\".",
+"options": [
+{
+"t": "Standardizing with the mean of all the data before splitting",
+"ok": true,
+"why": "The test rows influenced the mean."
+},
+{
+"t": "Choosing the ten best features on all the data, then cross-validating",
+"ok": true,
+"why": "The choice already used the held-out rows."
+},
+{
+"t": "Fitting the scaler inside each training fold",
+"ok": false,
+"why": "This is the correct procedure."
+},
+{
+"t": "Trying 50 models and reporting the best test score",
+"ok": true,
+"why": "The test set became part of the selection."
+}
+],
+"objective": "Derive the bias-variance decomposition",
+"verified": "author-checked"
+},
+{
+"id": "overfitting-3",
+"lesson": "overfitting",
+"area": "overfitting",
+"type": "num",
+"level": "Intermediate",
+"pool": "assessment",
+"minutes": 3,
+"q": "You run 5-fold cross-validation on 200 rows. How many rows does each model train on?",
+"answer": 160.0,
+"tol": 0.1,
+"solution": "Four of the five folds: $200\\times 4/5=160$.",
+"misconception": "Answering 40, the size of the held-out fold.",
+"objective": "Run k-fold cross-validation without leaking information",
+"verified": "numerically verified",
+"check": "200*4/5"
+},
+{
+"id": "classification-metrics-1",
+"lesson": "classification-metrics",
+"area": "classification-metrics",
+"type": "num",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 3,
+"q": "$TP=40$, $FP=10$, $FN=20$, $TN=930$. What is the recall? Give three decimals.",
+"answer": 0.667,
+"tol": 0.001,
+"solution": "$40/(40+20) = 0.667$. Accuracy is 0.97, although a third of the cases are missed.",
+"misconception": "Dividing by the alarms, which gives precision (0.8).",
+"objective": "Fill in a confusion matrix and compute precision, recall and specificity",
+"verified": "numerically verified",
+"check": "40/(40+20)"
+},
+{
+"id": "classification-metrics-2",
+"lesson": "classification-metrics",
+"area": "classification-metrics",
+"type": "mc",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 1.5,
+"q": "You lower the alarm threshold of a detector. Which of these can *not* happen?",
+"solution": "The set of alarms can only grow, so $TP$ cannot fall while $TP+FN$ is fixed.",
+"misconception": "Assuming that every metric moves together.",
+"options": [
+{
+"t": "Recall goes down",
+"ok": true,
+"why": "A lower threshold keeps every old alarm, so no found case is lost."
+},
+{
+"t": "Precision goes down",
+"ok": false,
+"why": "Common, since more false alarms join."
+},
+{
+"t": "The number of false alarms goes up",
+"ok": false,
+"why": "Common."
+},
+{
+"t": "Accuracy goes up",
+"ok": false,
+"why": "Possible if many missed cases are now found."
+}
+],
+"objective": "Explain the trade-off made by moving a threshold",
+"verified": "author-checked"
+},
+{
+"id": "classification-metrics-3",
+"lesson": "classification-metrics",
+"area": "classification-metrics",
+"type": "num",
+"level": "Advanced",
+"pool": "assessment",
+"minutes": 3,
+"q": "Recall is 0.90 and specificity is 0.95. In a population where 1% are cases, what is the precision? Give three decimals.",
+"answer": 0.154,
+"tol": 0.001,
+"solution": "$0.009/(0.009+0.0495) = 0.154$. This is Bayes' rule again.",
+"misconception": "Carrying over the precision measured on a balanced sample.",
+"objective": "Interpret the area under the ROC curve",
+"verified": "numerically verified",
+"check": ".9*.01/(.9*.01+.05*.99)"
+},
+{
+"id": "clustering-1",
+"lesson": "clustering",
+"area": "clustering",
+"type": "num",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 3,
+"q": "Points 2, 4, 12, 14 are clustered with starting centers 2 and 4. After one assign step and one update step, where is the second center?",
+"answer": 10.0,
+"tol": 0.001,
+"solution": "Point 2 joins the first center. Points 4, 12 and 14 are nearer to 4. Their mean is $30/3 = 10$.",
+"misconception": "Jumping to the final answer, 13.",
+"objective": "Carry out one round of k-means by hand",
+"verified": "numerically verified",
+"check": "(4+12+14)/3"
+},
+{
+"id": "clustering-2",
+"lesson": "clustering",
+"area": "clustering",
+"type": "mc",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 1.5,
+"q": "You run k-means with $k=5$ and get five clusters. This shows that",
+"solution": "Evidence for real groups must come from outside: stability in new data, or differences on unused variables.",
+"misconception": "Reading output as discovery.",
+"options": [
+{
+"t": "you asked for five clusters",
+"ok": true,
+"why": "The algorithm always returns the number requested."
+},
+{
+"t": "the data contain five natural groups",
+"ok": false,
+"why": "It would return five from uniform noise as well."
+},
+{
+"t": "the algorithm has converged to the best solution",
+"ok": false,
+"why": "It may have stopped at a local one."
+},
+{
+"t": "the variables were on the same scale",
+"ok": false,
+"why": "It gives no such guarantee."
+}
+],
+"objective": "Explain the role of scaling and of the starting points",
+"verified": "author-checked"
+},
+{
+"id": "clustering-3",
+"lesson": "clustering",
+"area": "clustering",
+"type": "tf",
+"level": "Intermediate",
+"pool": "assessment",
+"minutes": 2,
+"q": "\"Because total within-cluster distance falls when $k$ rises, the best $k$ is the one with the lowest total.\"",
+"answer": false,
+"solution": "With $k=n$ every point is its own cluster and the total is zero, which summarizes nothing. Look for an elbow, for stability or for outside usefulness.",
+"misconception": "Minimizing a quantity that always falls with complexity.",
+"objective": "Give evidence for or against a chosen number of clusters",
+"verified": "author-checked"
+},
+{
+"id": "neural-networks-1",
+"lesson": "neural-networks",
+"area": "neural-networks",
+"type": "num",
+"level": "Advanced",
+"pool": "practice",
+"minutes": 3,
+"q": "Using $\\hat y=\\max(0,x_1+x_2)-2\\max(0,x_1+x_2-1)$, what is the output for $(1,1)$?",
+"answer": 0.0,
+"tol": 0.0001,
+"solution": "$\\max(0,2)-2\\max(0,1) = 2-2 = 0$, as XOR requires.",
+"misconception": "Applying the activation after the final sum rather than to each hidden neuron.",
+"objective": "Compute the output of a small network by hand",
+"verified": "numerically verified",
+"check": "max(0,2)-2*max(0,1)"
+},
+{
+"id": "neural-networks-2",
+"lesson": "neural-networks",
+"area": "neural-networks",
+"type": "mc",
+"level": "Advanced",
+"pool": "practice",
+"minutes": 1.5,
+"q": "You remove every activation function from a 50-layer network. It now",
+"solution": "$W_{50}\\cdots W_2W_1x = Wx$ for a single matrix $W$.",
+"misconception": "Believing depth alone creates flexibility.",
+"options": [
+{
+"t": "can represent only linear (affine) functions",
+"ok": true,
+"why": "A product of matrices is one matrix."
+},
+{
+"t": "becomes 50 times as powerful",
+"ok": false,
+"why": "Depth adds nothing without the bends."
+},
+{
+"t": "cannot be trained",
+"ok": false,
+"why": "It can, but only as a linear model."
+},
+{
+"t": "behaves the same but slower",
+"ok": false,
+"why": "It loses all its curved shapes."
+}
+],
+"objective": "Prove that a single linear threshold cannot represent XOR",
+"verified": "author-checked"
+},
+{
+"id": "neural-networks-3",
+"lesson": "neural-networks",
+"area": "neural-networks",
+"type": "tf",
+"level": "Advanced",
+"pool": "assessment",
+"minutes": 2,
+"q": "\"Starting all weights of a hidden layer at the same value is fine because training will separate them.\"",
+"answer": false,
+"solution": "Neurons with identical weights compute the same output and receive the same gradient, so they change identically and never separate. Random starting values break the symmetry.",
+"misconception": "Expecting gradient descent to create differences by itself.",
+"objective": "Derive one backpropagation step with the chain rule",
+"verified": "author-checked"
+},
+{
+"id": "language-models-1",
+"lesson": "language-models",
+"area": "language-models",
+"type": "num",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 3,
+"q": "In a text, \"data\" occurs 40 times and is followed by \"are\" 10 times. What does a bigram model give for $P(\\text{are}\\mid\\text{data})$?",
+"answer": 0.25,
+"tol": 0.0001,
+"solution": "$10/40 = 0.25$ (assuming \"data\" is never the last word).",
+"misconception": "Dividing by the number of words in the whole text.",
+"objective": "Estimate next-word probabilities from counts",
+"verified": "numerically verified",
+"check": "10/40"
+},
+{
+"id": "language-models-2",
+"lesson": "language-models",
+"area": "language-models",
+"type": "mc",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 1.5,
+"q": "A model invents a convincing reference. The best explanation is that",
+"solution": "Check that the DOI opens and that the paper says what is claimed.",
+"misconception": "Equating fluency with knowledge.",
+"options": [
+{
+"t": "it was trained to produce likely text, and a likely reference need not exist",
+"ok": true,
+"why": "The objective rewards plausibility."
+},
+{
+"t": "it is trying to deceive you",
+"ok": false,
+"why": "Nothing in next-token prediction requires intent."
+},
+{
+"t": "the paper was deleted from the internet",
+"ok": false,
+"why": "Possible, but it is not the usual explanation."
+},
+{
+"t": "its perplexity was too high",
+"ok": false,
+"why": "Fluent inventions often have low perplexity."
+}
+],
+"objective": "Compute perplexity for a short sequence",
+"verified": "author-checked"
+},
+{
+"id": "language-models-3",
+"lesson": "language-models",
+"area": "language-models",
+"type": "num",
+"level": "Advanced",
+"pool": "assessment",
+"minutes": 3,
+"q": "A model gives each of four tokens probability 0.2. What is its perplexity on that sequence?",
+"answer": 5.0,
+"tol": 0.001,
+"solution": "$\\exp(-\\ln 0.2) = 1/0.2 = 5$: as unsure as a choice among five equal options.",
+"misconception": "Multiplying the probabilities and stopping there.",
+"objective": "Design a check for a claim made by an AI system",
+"verified": "numerically verified",
+"check": "math.exp(-math.log(.2))"
+},
+{
+"id": "python-first-analysis-1",
+"lesson": "python-first-analysis",
+"area": "python-first-analysis",
+"type": "mc",
+"level": "Foundation",
+"pool": "practice",
+"minutes": 1.5,
+"q": "Which line keeps only the Gentoo rows of `birds`?",
+"solution": "Filtering is a comparison placed inside brackets.",
+"misconception": "Using one equals sign to compare.",
+"options": [
+{
+"t": "`birds[birds[\"species\"] == \"Gentoo\"]`",
+"ok": true,
+"why": "The comparison gives True or False per row, and the brackets keep the True ones."
+},
+{
+"t": "`birds[\"species\"] = \"Gentoo\"`",
+"ok": false,
+"why": "This overwrites the whole column."
+},
+{
+"t": "`birds[\"Gentoo\"]`",
+"ok": false,
+"why": "This looks for a *column* called Gentoo."
+},
+{
+"t": "`birds.species(\"Gentoo\")`",
+"ok": false,
+"why": "A column is not a function."
+}
+],
+"objective": "Load a CSV file and inspect its shape, types and missing values",
+"verified": "author-checked"
+},
+{
+"id": "python-first-analysis-2",
+"lesson": "python-first-analysis",
+"area": "python-first-analysis",
+"type": "code",
+"level": "Beginner",
+"pool": "practice",
+"minutes": 1,
+"q": "Complete the line so that it gives the average body mass for each species: `birds.____(\"species\")[\"body_mass_g\"].mean()`",
+"answer": "groupby",
+"solution": "`groupby` splits the rows by species. `mean` is then applied to each group.",
+"misconception": "Using `sort_values`, which only changes the order.",
+"objective": "Filter, group and summarize with pandas",
+"verified": "author-checked"
+},
+{
+"id": "python-first-analysis-3",
+"lesson": "python-first-analysis",
+"area": "python-first-analysis",
+"type": "tf",
+"level": "Foundation",
+"pool": "assessment",
+"minutes": 2,
+"q": "\"If pandas computes a column mean without an error, the column has no missing values.\"",
+"answer": false,
+"solution": "pandas skips missing values in `mean()` by default. Check with `isna().sum()`.",
+"misconception": "Taking the absence of an error as proof of complete data.",
+"objective": "Write a sentence that answers the question you started with",
+"verified": "author-checked"
+},
+{
+"id": "sql-questions-1",
+"lesson": "sql-questions",
+"area": "sql-questions",
+"type": "mc",
+"level": "Beginner",
+"pool": "practice",
+"minutes": 1.5,
+"q": "You want regions whose *average* sale is above 100. Where does the condition go?",
+"solution": "WHERE keeps rows and HAVING keeps groups.",
+"misconception": "Writing clauses in the order you think of them.",
+"options": [
+{
+"t": "`HAVING AVG(sale) > 100`",
+"ok": true,
+"why": "HAVING filters groups after they are formed."
+},
+{
+"t": "`WHERE AVG(sale) > 100`",
+"ok": false,
+"why": "WHERE runs before the groups exist."
+},
+{
+"t": "`ORDER BY AVG(sale) > 100`",
+"ok": false,
+"why": "That sorts and removes nothing."
+},
+{
+"t": "`SELECT AVG(sale) > 100`",
+"ok": false,
+"why": "That adds a true/false column and removes nothing."
+}
+],
+"objective": "Translate an English question into a grouped query",
+"verified": "author-checked"
+},
+{
+"id": "sql-questions-2",
+"lesson": "sql-questions",
+"area": "sql-questions",
+"type": "code",
+"level": "Beginner",
+"pool": "practice",
+"minutes": 1,
+"q": "Complete the condition that finds rows where `sex` is missing: `WHERE sex ____`",
+"answer": "is null",
+"solution": "`IS NULL` is the only correct test. `= NULL` is never true.",
+"misconception": "Comparing with `= NULL`.",
+"objective": "Predict the order in which the clauses are applied",
+"verified": "author-checked"
+},
+{
+"id": "sql-questions-3",
+"lesson": "sql-questions",
+"area": "sql-questions",
+"type": "num",
+"level": "Intermediate",
+"pool": "assessment",
+"minutes": 3,
+"q": "A table has 10 rows. In 3 of them `x` is NULL, in 4 it is 1 and in 3 it is 2. How many rows does `WHERE x <> 1` return?",
+"answer": 3.0,
+"tol": 0.01,
+"solution": "Only the rows where $x=2$. For the NULL rows the comparison is unknown, so they are left out.",
+"misconception": "Answering 6 by counting the missing rows as \"not 1\".",
+"objective": "Handle NULL correctly",
+"verified": "numerically verified",
+"check": "sqlite3.connect(\":memory:\").execute(\"with t(x) as (values (null),(null),(null),(1),(1),(1),(1),(2),(2),(2)) select count(*) from t where x<>1\").fetchone()[0]"
+},
+{
+"id": "reproducible-work-1",
+"lesson": "reproducible-work",
+"area": "reproducible-work",
+"type": "mc",
+"level": "Beginner",
+"pool": "practice",
+"minutes": 1.5,
+"q": "Your result appears with seed 42 but not with seeds 1 to 20. The right conclusion is",
+"solution": "A seed makes a run repeatable. Stability across seeds is evidence.",
+"misconception": "Confusing \"reproducible\" with \"true\".",
+"options": [
+{
+"t": "the result depends on random luck and should not be trusted",
+"ok": true,
+"why": "A real pattern survives a change of seed."
+},
+{
+"t": "seed 42 is the correct seed",
+"ok": false,
+"why": "No seed is more correct than another."
+},
+{
+"t": "report seed 42 for reproducibility",
+"ok": false,
+"why": "It would be reproducible and misleading."
+},
+{
+"t": "remove the seed",
+"ok": false,
+"why": "Then nobody could check the run."
+}
+],
+"objective": "Organize a project so that raw data are never edited",
+"verified": "author-checked"
+},
+{
+"id": "reproducible-work-2",
+"lesson": "reproducible-work",
+"area": "reproducible-work",
+"type": "tf",
+"level": "Beginner",
+"pool": "practice",
+"minutes": 2,
+"q": "\"If I delete a password from my code and commit again, it is gone from the repository.\"",
+"answer": false,
+"solution": "The old version stays in the history. Treat the password as exposed: change it first, then clean the history.",
+"misconception": "Thinking a commit replaces the previous one.",
+"objective": "Use a seed correctly and know what it does not fix",
+"verified": "author-checked"
+},
+{
+"id": "reproducible-work-3",
+"lesson": "reproducible-work",
+"area": "reproducible-work",
+"type": "mc",
+"level": "Beginner",
+"pool": "assessment",
+"minutes": 1.5,
+"q": "Another team repeats your study with *new* participants and finds a similar effect. Your work has been",
+"solution": "Reproduce: same data. Replicate: new data.",
+"misconception": "Using the two words as synonyms.",
+"options": [
+{
+"t": "replicated",
+"ok": true,
+"why": "New data, consistent finding."
+},
+{
+"t": "reproduced",
+"ok": false,
+"why": "That means the same data and code giving the same numbers."
+},
+{
+"t": "peer-reviewed",
+"ok": false,
+"why": "That is an assessment by readers."
+},
+{
+"t": "validated by a seed",
+"ok": false,
+"why": "Seeds control random numbers."
+}
+],
+"objective": "Record versions and write a useful commit message",
+"verified": "author-checked"
+},
+{
+"id": "joins-and-keys-1",
+"lesson": "joins-and-keys",
+"area": "joins-and-keys",
+"type": "num",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 3,
+"q": "The left table has key A twice and B once. The right table has A three times and C once. How many rows does an inner join on the key return?",
+"answer": 6.0,
+"tol": 0.01,
+"solution": "A matches $2\\times 3=6$ times. B and C have no partner.",
+"misconception": "Expecting at most as many rows as the larger table.",
+"objective": "Identify a table's key and test that it is unique",
+"verified": "numerically verified",
+"check": "2*3+1*0+0*1"
+},
+{
+"id": "joins-and-keys-2",
+"lesson": "joins-and-keys",
+"area": "joins-and-keys",
+"type": "mc",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 1.5,
+"q": "After a left join, the total of a left-table column has grown. The most likely reason is",
+"solution": "Test that the right-hand key is unique before joining.",
+"misconception": "Assuming a left join never changes the left table.",
+"options": [
+{
+"t": "some keys appear more than once on the right",
+"ok": true,
+"why": "Their left rows were repeated."
+},
+{
+"t": "some keys are missing on the right",
+"ok": false,
+"why": "A left join keeps such rows once, so the total does not change."
+},
+{
+"t": "the join was too slow",
+"ok": false,
+"why": "Speed does not change results."
+},
+{
+"t": "NULL values were added to the total",
+"ok": false,
+"why": "SUM ignores NULL."
+}
+],
+"objective": "Predict the number of rows after a join",
+"verified": "author-checked"
+},
+{
+"id": "joins-and-keys-3",
+"lesson": "joins-and-keys",
+"area": "joins-and-keys",
+"type": "num",
+"level": "Intermediate",
+"pool": "assessment",
+"minutes": 3,
+"q": "The left table has 50 rows with unique keys. The right table has unique keys, and 8 of the left keys are missing there. How many rows does a LEFT JOIN return?",
+"answer": 50.0,
+"tol": 0.01,
+"solution": "Every left row appears exactly once. The 8 unmatched rows carry NULL on the right.",
+"misconception": "Answering 42, the inner-join count.",
+"objective": "Find unmatched records on both sides",
+"verified": "numerically verified",
+"check": "42+8"
+},
+{
+"id": "confounding-1",
+"lesson": "confounding",
+"area": "confounding",
+"type": "mc",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 1.5,
+"q": "Coffee drinkers have more heart disease in a survey. Coffee drinkers also smoke more, and smoking raises the risk of heart disease. Smoking is a",
+"solution": "Compare drinkers and non-drinkers *among people with the same smoking habits*.",
+"misconception": "Calling every third variable a confounder.",
+"options": [
+{
+"t": "confounder",
+"ok": true,
+"why": "It is a common cause of the exposure (here through habit) and the outcome."
+},
+{
+"t": "mediator",
+"ok": false,
+"why": "That would need coffee to cause smoking."
+},
+{
+"t": "collider",
+"ok": false,
+"why": "That would need smoking to be an *effect* of both."
+},
+{
+"t": "random error",
+"ok": false,
+"why": "Its influence is systematic."
+}
+],
+"objective": "Draw a causal graph and find a confounder",
+"verified": "author-checked"
+},
+{
+"id": "confounding-2",
+"lesson": "confounding",
+"area": "confounding",
+"type": "num",
+"level": "Advanced",
+"pool": "practice",
+"minutes": 3,
+"q": "The true model is $Y=2X+3Z$ and $\\delta = \\operatorname{Cov}(X,Z)/\\operatorname{Var}(X) = 0.5$. If $Z$ is left out, what slope on $X$ does a large sample give?",
+"answer": 3.5,
+"tol": 0.0001,
+"solution": "$\\tilde\\beta = \\beta+\\gamma\\delta = 2 + 3\\times 0.5 = 3.5$.",
+"misconception": "Expecting 2 because \"regression finds the true slope\".",
+"objective": "Calculate omitted-variable bias",
+"verified": "numerically verified",
+"check": "2+3*.5"
+},
+{
+"id": "confounding-3",
+"lesson": "confounding",
+"area": "confounding",
+"type": "multi",
+"level": "Advanced",
+"pool": "assessment",
+"minutes": 2,
+"q": "You want the *total* effect of $X$ on $Y$. Which variables should you leave out of the adjustment?",
+"solution": "Adjust for common causes. Leave mediators and colliders alone.",
+"misconception": "\"More controls are always better.\"",
+"options": [
+{
+"t": "A mediator on the path $X\\to M\\to Y$",
+"ok": true,
+"why": "Adjusting removes part of the effect."
+},
+{
+"t": "A common cause of $X$ and $Y$",
+"ok": false,
+"why": "This is what you must adjust for."
+},
+{
+"t": "A common effect of $X$ and $Y$",
+"ok": true,
+"why": "Conditioning on a collider creates an association."
+},
+{
+"t": "A confounder that was measured before treatment",
+"ok": false,
+"why": "Adjust for it."
+}
+],
+"objective": "Recognize a collider and leave it alone",
+"verified": "author-checked"
+},
+{
+"id": "difference-in-differences-1",
+"lesson": "difference-in-differences",
+"area": "difference-in-differences",
+"type": "num",
+"level": "Advanced",
+"pool": "practice",
+"minutes": 3,
+"q": "Treated group: 20 before, 29 after. Comparison group: 15 before, 19 after. What is the difference-in-differences estimate?",
+"answer": 5.0,
+"tol": 0.0001,
+"solution": "$(29-20)-(19-15) = 9-4 = 5$.",
+"misconception": "Comparing the after values only, $29-19=10$.",
+"objective": "Compute a two-by-two difference-in-differences estimate",
+"verified": "numerically verified",
+"check": "(29-20)-(19-15)"
+},
+{
+"id": "difference-in-differences-2",
+"lesson": "difference-in-differences",
+"area": "difference-in-differences",
+"type": "mc",
+"level": "Advanced",
+"pool": "practice",
+"minutes": 1.5,
+"q": "Which assumption does difference-in-differences need most?",
+"solution": "The comparison group's change stands in for the treated group's missing counterfactual change.",
+"misconception": "Checking for equal levels instead of equal trends.",
+"options": [
+{
+"t": "Without the policy, both groups' averages would have changed by the same amount",
+"ok": true,
+"why": "This is parallel trends."
+},
+{
+"t": "Both groups start at the same level",
+"ok": false,
+"why": "Different levels are allowed."
+},
+{
+"t": "The groups are the same size",
+"ok": false,
+"why": "Not needed."
+},
+{
+"t": "The policy was assigned by lottery",
+"ok": false,
+"why": "That would help, but the method exists for cases where it was not."
+}
+],
+"objective": "State the parallel-trends assumption precisely",
+"verified": "author-checked"
+},
+{
+"id": "difference-in-differences-3",
+"lesson": "difference-in-differences",
+"area": "difference-in-differences",
+"type": "tf",
+"level": "Advanced",
+"pool": "assessment",
+"minutes": 2,
+"q": "\"Parallel lines in the years before the policy prove the parallel-trends assumption.\"",
+"answer": false,
+"solution": "The assumption concerns what would have happened *after* the policy without it, which is never observed. Parallel earlier trends make it more believable, not certain.",
+"misconception": "Treating a supporting check as a proof.",
+"objective": "Describe evidence that would weaken it",
+"verified": "author-checked"
+},
+{
+"id": "research-questions-1",
+"lesson": "research-questions",
+"area": "research-questions",
+"type": "mc",
+"level": "Foundation",
+"pool": "practice",
+"minutes": 1.5,
+"q": "\"How accurately can we guess next month's electricity use from this month's weather?\" is mainly",
+"solution": "Look for the promise in the question. Here the promise is accuracy.",
+"misconception": "Calling every question with two variables causal.",
+"options": [
+{
+"t": "predictive",
+"ok": true,
+"why": "It asks about accuracy on cases not yet seen."
+},
+{
+"t": "causal",
+"ok": false,
+"why": "It does not ask what would happen if someone changed the weather."
+},
+{
+"t": "descriptive",
+"ok": false,
+"why": "It goes beyond describing existing data."
+},
+{
+"t": "explanatory",
+"ok": false,
+"why": "It does not ask through which steps the two are linked."
+}
+],
+"objective": "Name the unit, population, variables, place and period in a question",
+"verified": "author-checked"
+},
+{
+"id": "research-questions-2",
+"lesson": "research-questions",
+"area": "research-questions",
+"type": "open",
+"level": "Foundation",
+"pool": "practice",
+"minutes": 6,
+"q": "Rewrite \"Is social media bad for students?\" as an answerable question. Name the unit, population, measures, place and period.",
+"answer": "rubric",
+"solution": "One example: \"Among first-year students at one named university in autumn 2027, how is daily time on social media (from phone logs) associated with hours of sleep (from a diary)?\" Unit: a student. The question is associational and claims nothing about cause.",
+"misconception": "Keeping a judgment word such as \"bad\" that no column can measure.",
+"rubric": [
+"Names one unit (what is a row?)",
+"Limits the population",
+"Turns each idea into something measurable",
+"Gives place and period",
+"The verb matches what the data could show"
+],
+"objective": "Classify a question as descriptive, comparative, associational, predictive, explanatory or causal",
+"verified": "author-checked"
+},
+{
+"id": "research-questions-3",
+"lesson": "research-questions",
+"area": "research-questions",
+"type": "tf",
+"level": "Beginner",
+"pool": "assessment",
+"minutes": 2,
+"q": "\"A question is well formed if some result would make you say your expectation was wrong.\"",
+"answer": true,
+"solution": "If no possible result could count against your expectation, the data cannot answer the question. This is necessary, though a testable question may still be vague or unimportant.",
+"misconception": "Preferring questions that every result will confirm.",
+"objective": "Rewrite a vague question so that data could answer it",
+"verified": "author-checked"
+},
+{
+"id": "study-design-1",
+"lesson": "study-design",
+"area": "study-design",
+"type": "mc",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 1.5,
+"q": "Volunteers are assigned to two diets by coin toss. The results can support",
+"solution": "Assignment gives \"because\". Sampling gives \"for whom\".",
+"misconception": "Mixing up random sampling and random assignment.",
+"options": [
+{
+"t": "a causal statement about people like these volunteers",
+"ok": true,
+"why": "Assignment was random, sampling was not."
+},
+{
+"t": "a causal statement about all adults",
+"ok": false,
+"why": "The volunteers were not a random sample of adults."
+},
+{
+"t": "only an association",
+"ok": false,
+"why": "Random assignment supports more than that."
+},
+{
+"t": "nothing, because they volunteered",
+"ok": false,
+"why": "Volunteering limits generalizing. It does not break the comparison."
+}
+],
+"objective": "Explain what random assignment balances and what it does not",
+"verified": "author-checked"
+},
+{
+"id": "study-design-2",
+"lesson": "study-design",
+"area": "study-design",
+"type": "tf",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 2,
+"q": "\"Random assignment guarantees that the two groups have the same average age.\"",
+"answer": false,
+"solution": "It makes them equal *on average over many randomizations*. One trial can be unbalanced by chance, and the statistical uncertainty takes account of that.",
+"misconception": "Reading \"balanced in expectation\" as \"identical\".",
+"objective": "Tell random sampling from random assignment",
+"verified": "author-checked"
+},
+{
+"id": "study-design-3",
+"lesson": "study-design",
+"area": "study-design",
+"type": "open",
+"level": "Intermediate",
+"pool": "assessment",
+"minutes": 6,
+"q": "A gym says members who bought personal training lost more weight than others, so training works. Propose a study that would test this, and name one weakness it still has.",
+"answer": "rubric",
+"solution": "Randomly offer free personal training to half of a list of members who all said they want it, weigh everyone at the start and after 12 weeks with staff who do not know the groups, and compare the groups as assigned. It still speaks only for motivated members of one gym, and people cannot be blinded to having a trainer.",
+"misconception": "Comparing buyers with non-buyers in a bigger sample. Size does not remove self-selection.",
+"rubric": [
+"Uses random assignment",
+"Defines the outcome and when it is measured",
+"Compares groups as assigned",
+"Names a real remaining weakness and its likely direction"
+],
+"objective": "Write a one-page analysis plan",
+"verified": "author-checked"
+},
+{
+"id": "reading-papers-1",
+"lesson": "reading-papers",
+"area": "reading-papers",
+"type": "mc",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 1.5,
+"q": "An abstract says: \"The drug halved the risk (from 2 in 10,000 to 1 in 10,000).\" The most useful reading is",
+"solution": "Always ask: half of what?",
+"misconception": "Being impressed by a relative change without the baseline.",
+"options": [
+{
+"t": "the absolute reduction is 1 in 10,000",
+"ok": true,
+"why": "Relative figures hide how rare the outcome is."
+},
+{
+"t": "the drug helps half of the patients",
+"ok": false,
+"why": "About 1 in 10,000 benefits."
+},
+{
+"t": "the risk falls by 50 percentage points",
+"ok": false,
+"why": "The fall is 0.01 percentage points."
+},
+{
+"t": "the result must be significant",
+"ok": false,
+"why": "Nothing about uncertainty is reported."
+}
+],
+"objective": "Read a paper in three passes with a purpose for each",
+"verified": "numerically verified",
+"check": "abs((2-1)/10000-0.0001) < 1e-12"
+},
+{
+"id": "reading-papers-2",
+"lesson": "reading-papers",
+"area": "reading-papers",
+"type": "mc",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 1.5,
+"q": "A paper lists 24 outcomes and highlights the one with $p=0.04$. What should you look for first?",
+"solution": "A registered plan or an earlier protocol answers this.",
+"misconception": "Judging the highlighted result as if it were the only one.",
+"options": [
+{
+"t": "Whether that outcome was named as primary before the data were seen",
+"ok": true,
+"why": "With 24 tests at 5%, about one false alarm is expected when nothing is going on."
+},
+{
+"t": "Whether the journal is famous",
+"ok": false,
+"why": "Prestige does not fix multiple testing."
+},
+{
+"t": "Whether $p$ rounds to 0.05",
+"ok": false,
+"why": "Rounding is not the problem."
+},
+{
+"t": "Whether the authors agree with each other",
+"ok": false,
+"why": "Not relevant."
+}
+],
+"objective": "Extract the design, estimate and uncertainty",
+"verified": "numerically verified",
+"check": "abs(24*0.05-1.2) < 1e-9"
+},
+{
+"id": "reading-papers-3",
+"lesson": "reading-papers",
+"area": "reading-papers",
+"type": "open",
+"level": "Intermediate",
+"pool": "assessment",
+"minutes": 6,
+"q": "\"Children in homes with more books have larger vocabularies (r = 0.45). Parents should buy more books.\" In three or four sentences, separate the result from the claim.",
+"answer": "rubric",
+"solution": "The result is an association between the number of books and vocabulary among the children studied. The advice assumes that books cause the difference. Homes with many books may also differ in parents' education, income or reading habits, and any of these could influence vocabulary. A study that gave books to randomly chosen families would test the advice.",
+"misconception": "Rejecting the correlation itself. The number may be right even when the advice does not follow.",
+"rubric": [
+"States the result without causal words",
+"Identifies the causal claim",
+"Names at least one plausible confounder",
+"Suggests evidence that would test the claim"
+],
+"objective": "Separate results from interpretation",
+"verified": "author-checked"
+},
+{
+"id": "honest-charts-1",
+"lesson": "honest-charts",
+"area": "honest-charts",
+"type": "num",
+"level": "Beginner",
+"pool": "practice",
+"minutes": 3,
+"q": "A bar chart's axis starts at 90. Bars show 95 and 100. How many times as tall does the second bar look?",
+"answer": 2.0,
+"tol": 0.001,
+"solution": "$(100-90)/(95-90) = 2$. The true ratio is 1.05.",
+"misconception": "Believing that labeled axes cancel the visual effect.",
+"objective": "Choose an encoding that suits the comparison",
+"verified": "numerically verified",
+"check": "(100-90)/(95-90)"
+},
+{
+"id": "honest-charts-2",
+"lesson": "honest-charts",
+"area": "honest-charts",
+"type": "mc",
+"level": "Beginner",
+"pool": "practice",
+"minutes": 1.5,
+"q": "You want readers to compare 12 countries on one number. Which chart is easiest to read accurately?",
+"solution": "Encode the main comparison by position.",
+"misconception": "Choosing the chart that looks most interesting.",
+"options": [
+{
+"t": "Dots or bars on one common scale, sorted",
+"ok": true,
+"why": "Position along a common scale is judged best."
+},
+{
+"t": "A pie with 12 slices",
+"ok": false,
+"why": "Angles are hard to compare, and the numbers may not be parts of a whole."
+},
+{
+"t": "Circles whose area shows the value",
+"ok": false,
+"why": "Areas are judged poorly."
+},
+{
+"t": "A map colored by value",
+"ok": false,
+"why": "Good for *where*, weak for *how much*."
+}
+],
+"objective": "Explain when an axis must start at zero",
+"verified": "author-checked"
+},
+{
+"id": "honest-charts-3",
+"lesson": "honest-charts",
+"area": "honest-charts",
+"type": "tf",
+"level": "Beginner",
+"pool": "assessment",
+"minutes": 2,
+"q": "\"Every chart axis must start at zero.\"",
+"answer": false,
+"solution": "Bars must, because length encodes the value. Line charts and dot plots encode by position, so they may use a range that fits the data, clearly labeled.",
+"misconception": "Turning a rule about bars into a rule about everything.",
+"objective": "Make a chart readable without color",
+"verified": "author-checked"
+},
+{
+"id": "reporting-results-1",
+"lesson": "reporting-results",
+"area": "reporting-results",
+"type": "mc",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 1.5,
+"q": "Which sentence reports a result best?",
+"solution": "Direction, size with units, uncertainty, and who.",
+"misconception": "Letting the p-value stand in for the finding.",
+"options": [
+{
+"t": "Trained staff made 1.8 fewer errors a week (95% CI 0.6 to 3.0)",
+"ok": true,
+"why": "Direction, size, units and uncertainty."
+},
+{
+"t": "Training was highly significant (p < 0.01)",
+"ok": false,
+"why": "It gives neither size nor units."
+},
+{
+"t": "Training had a huge impact on errors",
+"ok": false,
+"why": "It gives an opinion and no number."
+},
+{
+"t": "Errors differed between groups",
+"ok": false,
+"why": "It omits direction and size."
+}
+],
+"objective": "Write a results sentence with direction, size, uncertainty and units",
+"verified": "author-checked"
+},
+{
+"id": "reporting-results-2",
+"lesson": "reporting-results",
+"area": "reporting-results",
+"type": "mc",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 1.5,
+"q": "An estimate is 12.3847 with a 95% interval from 9.1 to 15.7. How should it be reported?",
+"solution": "Digits are claims about precision.",
+"misconception": "Copying every digit the software prints.",
+"options": [
+{
+"t": "12.4 (95% CI 9.1 to 15.7)",
+"ok": true,
+"why": "The digits match the uncertainty."
+},
+{
+"t": "12.3847",
+"ok": false,
+"why": "It suggests a precision the interval contradicts."
+},
+{
+"t": "12 ± 3.3847",
+"ok": false,
+"why": "Mixed precision, and unclear whether that is a standard error or a half-width."
+},
+{
+"t": "Between 9 and 16, so nothing is known",
+"ok": false,
+"why": "The interval rules out a great deal."
+}
+],
+"objective": "Match verbs to the strength of the design",
+"verified": "author-checked"
+},
+{
+"id": "reporting-results-3",
+"lesson": "reporting-results",
+"area": "reporting-results",
+"type": "open",
+"level": "Intermediate",
+"pool": "assessment",
+"minutes": 6,
+"q": "Rewrite as a limitation that helps the reader: \"A limitation of our study is that we used an online survey.\"",
+"answer": "rubric",
+"solution": "One example: \"We recruited online, so people without regular internet access, who tend to be older and poorer, are missing. Because they probably use the service less, our estimate of average use is likely to be too high.\"",
+"misconception": "Listing a weakness without saying what it does to the answer.",
+"rubric": [
+"Says who or what is affected",
+"Says in which direction the result may be wrong",
+"Says how much it matters for the conclusion"
+],
+"objective": "Separate results, discussion and limitations",
+"verified": "author-checked"
+},
+{
+"id": "emissions-decomposition-1",
+"lesson": "emissions-decomposition",
+"area": "emissions-decomposition",
+"type": "num",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 3,
+"q": "Population grows by 10%, income per person by 20%, and CO₂ per unit of GDP falls by 25%. By what percentage do emissions change? (Use a minus sign for a fall.)",
+"answer": -1.0,
+"tol": 0.05,
+"solution": "$1.10\\times 1.20\\times 0.75 = 0.99$, a fall of 1%.",
+"misconception": "Adding the percentages: $10+20-25 = +5$.",
+"objective": "Write emissions as a product of meaningful factors",
+"verified": "numerically verified",
+"check": "(1.1*1.2*.75-1)*100"
+},
+{
+"id": "emissions-decomposition-2",
+"lesson": "emissions-decomposition",
+"area": "emissions-decomposition",
+"type": "mc",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 1.5,
+"q": "The identity $C = P\\times\\frac GP\\times\\frac CG$ is true by definition. Therefore it",
+"solution": "Causal claims need evidence from outside the identity.",
+"misconception": "Reading a share of a change as an effect.",
+"options": [
+{
+"t": "shows where a change sits but not why it happened",
+"ok": true,
+"why": "It is accounting."
+},
+{
+"t": "proves that income causes emissions",
+"ok": false,
+"why": "An identity holds whatever causes what."
+},
+{
+"t": "is useless",
+"ok": false,
+"why": "It directs attention to the factor that moved."
+},
+{
+"t": "needs a large sample",
+"ok": false,
+"why": "It is exact for one country."
+}
+],
+"objective": "Decompose a change exactly with logarithms",
+"verified": "author-checked"
+},
+{
+"id": "emissions-decomposition-3",
+"lesson": "emissions-decomposition",
+"area": "emissions-decomposition",
+"type": "num",
+"level": "Advanced",
+"pool": "assessment",
+"minutes": 3,
+"q": "Emissions go from 100 to 60 while population rises by 20% and income per person does not change. By what factor did CO₂ per unit of GDP change?",
+"answer": 0.5,
+"tol": 0.0001,
+"solution": "$0.6 = 1.2\\times 1\\times f$, so $f=0.5$: carbon intensity halved.",
+"misconception": "Answering 0.6 and ignoring population growth.",
+"objective": "Say why a decomposition is accounting and not causation",
+"verified": "numerically verified",
+"check": ".6/1.2"
+},
+{
+"id": "temperature-trend-1",
+"lesson": "temperature-trend",
+"area": "temperature-trend",
+"type": "num",
+"level": "Intermediate",
+"pool": "practice",
+"minutes": 3,
+"q": "A trend is 0.021 °C per year. How much warming is that over 45 years, in °C? Give two decimals.",
+"answer": 0.95,
+"tol": 0.006,
+"solution": "$0.021\\times 45 = 0.945$, which rounds to 0.95 (or 0.94).",
+"misconception": "Quoting the per-decade figure as the total.",
+"objective": "Estimate a linear trend and express it per decade",
+"verified": "numerically verified",
+"check": ".021*45"
+},
+{
+"id": "temperature-trend-2",
+"lesson": "temperature-trend",
+"area": "temperature-trend",
+"type": "num",
+"level": "Advanced",
+"pool": "practice",
+"minutes": 3,
+"q": "Residuals have lag-one autocorrelation 0.6. By what factor should the naive standard error of the trend be multiplied, approximately?",
+"answer": 2.0,
+"tol": 0.01,
+"solution": "$\\sqrt{(1+0.6)/(1-0.6)} = \\sqrt 4 = 2$.",
+"misconception": "Multiplying by $1+\\rho = 1.6$.",
+"objective": "Show how start and end years change a trend",
+"verified": "numerically verified",
+"check": "math.sqrt(1.6/.4)"
+},
+{
+"id": "temperature-trend-3",
+"lesson": "temperature-trend",
+"area": "temperature-trend",
+"type": "tf",
+"level": "Intermediate",
+"pool": "assessment",
+"minutes": 2,
+"q": "\"The trend over the last seven years is not significant, so warming has stopped.\"",
+"answer": false,
+"solution": "Seven noisy, related years carry little information. The interval may include both zero and the long-term rate, so the window cannot tell the two apart.",
+"misconception": "Reading low power as evidence of no change.",
+"objective": "Explain why autocorrelation widens the interval",
+"verified": "author-checked"
+},
+{
+"id": "research-portfolio-1",
+"lesson": "research-portfolio",
+"area": "research-portfolio",
+"type": "mc",
+"level": "Beginner",
+"pool": "practice",
+"minutes": 1.5,
+"q": "What should the first lines of a project README tell the reader?",
+"solution": "Question, finding, data, method, limits, how to run.",
+"misconception": "Describing tools instead of ideas.",
+"options": [
+{
+"t": "The question and what you found",
+"ok": true,
+"why": "That is what a visitor wants to know."
+},
+{
+"t": "The list of libraries",
+"ok": false,
+"why": "Useful later, for running the code."
+},
+{
+"t": "Your full CV",
+"ok": false,
+"why": "It belongs elsewhere."
+},
+{
+"t": "An apology for unfinished work",
+"ok": false,
+"why": "State limits plainly, after the finding."
+}
+],
+"objective": "Write a README that states question, finding, method and limits",
+"verified": "author-checked"
+},
+{
+"id": "research-portfolio-2",
+"lesson": "research-portfolio",
+"area": "research-portfolio",
+"type": "tf",
+"level": "Beginner",
+"pool": "practice",
+"minutes": 2,
+"q": "\"Choosing the break year that gives the biggest difference and then running an ordinary t-test at that year gives a fair p-value.\"",
+"answer": false,
+"solution": "The search over many years makes large differences easy to find by chance. The test must repeat the search, for example inside a permutation test.",
+"misconception": "Forgetting that looking is part of the analysis.",
+"objective": "Describe your own contribution accurately",
+"verified": "author-checked"
+},
+{
+"id": "research-portfolio-3",
+"lesson": "research-portfolio",
+"area": "research-portfolio",
+"type": "open",
+"level": "Beginner",
+"pool": "assessment",
+"minutes": 6,
+"q": "Write the QUESTION, FINDING and LIMITS lines for any small analysis you have done, or for the penguin analysis in the Python lesson.",
+"answer": "rubric",
+"solution": "Example. QUESTION: Do male and female Palmer penguins differ in body mass? FINDING: Males were heavier in all three species, by about 410 to 810 g on average. LIMITS: 11 birds without a recorded sex were left out, and no uncertainty was calculated.",
+"misconception": "Writing a finding that is only a topic, such as \"analysis of penguin mass\".",
+"rubric": [
+"The question ends with a question mark and can be answered",
+"The finding contains a number with a unit",
+"The limit says what could be wrong"
+],
+"objective": "Check a project against a release list before sharing it",
+"verified": "author-checked"
+},
+{
+"id": "diag-maths-1",
+"lesson": null,
+"area": "maths",
+"type": "num",
+"level": "Foundation",
+"pool": "diagnostic",
+"minutes": 3,
+"q": "If $y = 7 + 3x$, what is $y$ when $x = 4$?",
+"answer": 19.0,
+"tol": 0.001,
+"solution": "$7+12=19$.",
+"misconception": "Adding before multiplying.",
+"objective": "Find a suitable starting point",
+"verified": "numerically verified",
+"check": "7+3*4"
+},
+{
+"id": "diag-maths-2",
+"lesson": null,
+"area": "maths",
+"type": "num",
+"level": "Beginner",
+"pool": "diagnostic",
+"minutes": 3,
+"q": "Solve $2^x = 32$.",
+"answer": 5.0,
+"tol": 0.001,
+"solution": "$2^5=32$.",
+"misconception": "Dividing 32 by 2.",
+"objective": "Find a suitable starting point",
+"verified": "numerically verified",
+"check": "math.log2(32)"
+},
+{
+"id": "diag-maths-3",
+"lesson": null,
+"area": "maths",
+"type": "mc",
+"level": "Intermediate",
+"pool": "diagnostic",
+"minutes": 1.5,
+"q": "The derivative of $x^2$ at $x=5$ is",
+"solution": "$\\frac{d}{dx}x^2 = 2x$.",
+"misconception": "Mixing up a function and its slope.",
+"options": [
+{
+"t": "10",
+"ok": true,
+"why": "$2x$ at 5."
+},
+{
+"t": "25",
+"ok": false,
+"why": "That is the value, not the slope."
+},
+{
+"t": "5",
+"ok": false,
+"why": "The factor 2 is missing."
+},
+{
+"t": "I have not learned this yet",
+"ok": false,
+"why": "Thank you. That helps to place you."
+}
+],
+"objective": "Find a suitable starting point",
+"verified": "numerically verified",
+"check": "2*5 == 10"
+},
+{
+"id": "diag-statistics-1",
+"lesson": null,
+"area": "statistics",
+"type": "mc",
+"level": "Foundation",
+"pool": "diagnostic",
+"minutes": 1.5,
+"q": "Values: 2, 3, 3, 4, 88. Which describes a typical value better?",
+"solution": "The median resists extreme values.",
+"misconception": "Using the mean by habit.",
+"options": [
+{
+"t": "The median, 3",
+"ok": true,
+"why": "One extreme value drags the mean to 20."
+},
+{
+"t": "The mean, 20",
+"ok": false,
+"why": "Four of the five values are far below 20."
+},
+{
+"t": "The maximum, 88",
+"ok": false,
+"why": "It is the least typical value."
+},
+{
+"t": "I am not sure",
+"ok": false,
+"why": "Thank you. That helps to place you."
+}
+],
+"objective": "Find a suitable starting point",
+"verified": "numerically verified",
+"check": "np.median([2,3,3,4,88]) == 3 and np.mean([2,3,3,4,88]) == 20"
+},
+{
+"id": "diag-statistics-2",
+"lesson": null,
+"area": "statistics",
+"type": "num",
+"level": "Beginner",
+"pool": "diagnostic",
+"minutes": 3,
+"q": "A bag has 3 red and 7 blue balls. What is the probability of drawing red?",
+"answer": 0.3,
+"tol": 0.001,
+"solution": "$3/10$.",
+"misconception": "Dividing red by blue.",
+"objective": "Find a suitable starting point",
+"verified": "numerically verified",
+"check": "3/10"
+},
+{
+"id": "diag-statistics-3",
+"lesson": null,
+"area": "statistics",
+"type": "mc",
+"level": "Intermediate",
+"pool": "diagnostic",
+"minutes": 1.5,
+"q": "A very small p-value tells you that",
+"solution": "It is a statement about data under a model.",
+"misconception": "Reversing the condition.",
+"options": [
+{
+"t": "the data would be surprising if the null model were true",
+"ok": true,
+"why": "This is what it measures."
+},
+{
+"t": "the effect is large",
+"ok": false,
+"why": "It depends on sample size too."
+},
+{
+"t": "the null hypothesis has a very small probability",
+"ok": false,
+"why": "It is not a probability of the hypothesis."
+},
+{
+"t": "I have not learned this yet",
+"ok": false,
+"why": "Thank you. That helps to place you."
+}
+],
+"objective": "Find a suitable starting point",
+"verified": "author-checked"
+},
+{
+"id": "diag-programming-1",
+"lesson": null,
+"area": "programming",
+"type": "mc",
+"level": "Foundation",
+"pool": "diagnostic",
+"minutes": 1.5,
+"q": "In Python, what does `len([4, 7, 9])` return?",
+"solution": "`len` counts elements.",
+"misconception": "Confusing length with sum.",
+"options": [
+{
+"t": "3",
+"ok": true,
+"why": "The number of elements."
+},
+{
+"t": "20",
+"ok": false,
+"why": "That is the sum."
+},
+{
+"t": "9",
+"ok": false,
+"why": "That is the last (and largest) element."
+},
+{
+"t": "I have not used Python",
+"ok": false,
+"why": "Thank you. That helps to place you."
+}
+],
+"objective": "Find a suitable starting point",
+"verified": "numerically verified",
+"check": "len([4,7,9]) == 3"
+},
+{
+"id": "diag-programming-2",
+"lesson": null,
+"area": "programming",
+"type": "mc",
+"level": "Beginner",
+"pool": "diagnostic",
+"minutes": 1.5,
+"q": "Which SQL clause combines rows into groups?",
+"solution": "`GROUP BY` forms the groups that `COUNT` and `AVG` work on.",
+"misconception": "Mixing up sorting and grouping.",
+"options": [
+{
+"t": "GROUP BY",
+"ok": true,
+"why": "Yes."
+},
+{
+"t": "ORDER BY",
+"ok": false,
+"why": "That sorts."
+},
+{
+"t": "WHERE",
+"ok": false,
+"why": "That filters rows."
+},
+{
+"t": "I have not used SQL",
+"ok": false,
+"why": "Thank you. That helps to place you."
+}
+],
+"objective": "Find a suitable starting point",
+"verified": "author-checked"
+},
+{
+"id": "diag-research-1",
+"lesson": null,
+"area": "research",
+"type": "mc",
+"level": "Foundation",
+"pool": "diagnostic",
+"minutes": 1.5,
+"q": "Which question could be answered with data?",
+"solution": "Look for something measurable, a place and a period.",
+"misconception": "Preferring big questions to answerable ones.",
+"options": [
+{
+"t": "Did average commute time differ between two named cities in 2025?",
+"ok": true,
+"why": "Unit, measure, place and period are clear."
+},
+{
+"t": "Are cities good?",
+"ok": false,
+"why": "\"Good\" has not been defined."
+},
+{
+"t": "Why is commuting always terrible?",
+"ok": false,
+"why": "The answer is already inside the question."
+},
+{
+"t": "I am not sure",
+"ok": false,
+"why": "Thank you. That helps to place you."
+}
+],
+"objective": "Find a suitable starting point",
+"verified": "author-checked"
+},
+{
+"id": "diag-research-2",
+"lesson": null,
+"area": "research",
+"type": "mc",
+"level": "Beginner",
+"pool": "diagnostic",
+"minutes": 1.5,
+"q": "People who own running shoes have lower blood pressure. The safest conclusion is that",
+"solution": "An association may have many explanations.",
+"misconception": "Turning \"goes with\" into \"causes\".",
+"options": [
+{
+"t": "the two go together among these people",
+"ok": true,
+"why": "That is all an observation of this kind shows."
+},
+{
+"t": "buying running shoes lowers blood pressure",
+"ok": false,
+"why": "People who run differ in many ways."
+},
+{
+"t": "high blood pressure prevents shopping",
+"ok": false,
+"why": "Nothing suggests this."
+},
+{
+"t": "I am not sure",
+"ok": false,
+"why": "Thank you. That helps to place you."
+}
+],
+"objective": "Find a suitable starting point",
+"verified": "author-checked"
+}
+]

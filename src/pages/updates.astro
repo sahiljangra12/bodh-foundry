@@ -1,0 +1,4 @@
+---
+import Base from '../layouts/Base.astro'; import fs from 'node:fs'; import { renderMd } from '../lib/content'; const log = renderMd(fs.readFileSync('CHANGELOG.md', 'utf8').split('\n').slice(1).join('\n'));
+---
+<Base title="Updates" desc="What was added, corrected or withdrawn."><div class="wrap narrow"><div class="head"><h1>Updates</h1><p class="lead">What was added, and what was corrected.</p></div><div class="read" set:html={log} /></div></Base>

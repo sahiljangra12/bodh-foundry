@@ -1,0 +1,324 @@
+{
+ "0c4a12fc9603d369": {
+  "date": "2026-12-29",
+  "engine": "SQLite 3.55.0",
+  "lang": "sql",
+  "lesson": "education-poverty",
+  "output": "n   mean_hs  mean_poverty  intercept  slope    r_squared\n51  86.878   13.855        73.2646    -0.6838  0.5514"
+ },
+ "0ced697eb6cd39cd": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "derivatives",
+  "output": "m =  800.00   S'(m) =    -23870.00\nm =  900.00   S'(m) =     -3870.00\nm =  919.35   S'(m) =         0.00\nm = 1000.00   S'(m) =     16130.00\nmean of the data: 919.35"
+ },
+ "102b36fd9c1c5429": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "gradient-descent",
+  "output": "step   1  a=  2.771  b= -0.457  mse= 201.444\nstep   5  a=  9.315  b= -1.538  mse=  37.338\nstep  20  a= 13.695  b= -2.261  mse=   4.296\nstep 200  a= 13.855  b= -2.287  mse=   4.255\nexact     a= 13.855  b= -2.287"
+ },
+ "1107ec431d10528d": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "confounding",
+  "output": "pooled slope           -0.085\n  within Adelie        +0.179\n  within Chinstrap     +0.222\n  within Gentoo        +0.205\nadjusted for species   +0.200"
+ },
+ "1325b53178c40cfc": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "hypothesis-tests",
+  "output": "Chinstrap  minus Adelie:    32.4 g   p = 0.60812\nGentoo     minus Adelie:  1375.4 g   p = 0.00005"
+ },
+ "2b4c4f4a2e3b07bb": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "reproducible-work",
+  "output": "sha256 88e97bea7249e583 ...\nrows   100\npandas version recorded: True | python 3: True"
+ },
+ "327db5f07f9736e0": {
+  "lang": "r",
+  "lesson": "confidence-intervals",
+  "output": "[1] 3626.9 3774.4\nattr(,\"conf.level\")\n[1] 0.95",
+  "engine": "R version 4.6.0 (2026-04-24) (webR)",
+  "date": "2026-12-29"
+ },
+ "3d64b9d6bf9edfcc": {
+  "date": "2026-12-29",
+  "engine": "SQLite 3.55.0",
+  "lang": "sql",
+  "lesson": "joins-and-keys",
+  "output": "step           n_rows  billions\nbefore         153     7.91\ngood join      153     7.91\ncareless join  409     130.79"
+ },
+ "4f52df2bf79fe896": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "study-design",
+  "output": "students choose  estimated effect  8.32   motivation gap  1.05\ncoin decides     estimated effect  2.02   motivation gap -0.00"
+ },
+ "5903a0b9f509f1d6": {
+  "date": "2026-12-29",
+  "engine": "SQLite 3.55.0",
+  "lang": "sql",
+  "lesson": "sql-questions",
+  "output": "all_rows  sex_recorded  counted_as_not_male  unknown\n344       333           165                  11"
+ },
+ "5bf0b8f2069a78f0": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "classification-metrics",
+  "output": "alarm if radius >   recall  precision  specificity  accuracy\n               12    0.972      0.518        0.462     0.652\n               14    0.849      0.776        0.854     0.852\n               15    0.759      0.931        0.966     0.889\n               17    0.552      0.992        0.997     0.831\nAUC = 0.938"
+ },
+ "62f650ec688f0f41": {
+  "date": "2026-12-29",
+  "engine": "SQLite 3.55.0",
+  "lang": "sql",
+  "lesson": "sql-questions",
+  "output": "income_band  countries  avg_of_countries  tonnes_per_person\n1 under 5k   45         0.53              0.41\n2 5k to 20k  55         3.28              3.92\n3 over 20k   53         9.01              9.85"
+ },
+ "6fb97a51cf488b7f": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "emissions-decomposition",
+  "output": "million tonnes     total =   people +   income +  CO2/GDP\nChina               9207 =     1258 +    11088 +    -3139\nIndia               2237 =      710 +     1832 +     -304\nUnited States        -64 =     1522 +     2278 +    -3864\nUnited Kingdom      -292 =       76 +      167 +     -535\nGermany             -385 =       45 +      516 +     -947\nBrazil               262 =      114 +      215 +      -67"
+ },
+ "6fea868a3897df34": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "distributions",
+  "output": "all birds    n=342  within 1 sd 0.629  within 2 sd 0.974  skew +0.35\nAdelie       n=151  within 1 sd 0.709  within 2 sd 0.960  skew +0.09\nChinstrap    n= 68  within 1 sd 0.676  within 2 sd 0.941  skew -0.01\nGentoo       n=123  within 1 sd 0.626  within 2 sd 0.984  skew +0.39"
+ },
+ "6ff85e649549f3be": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "clustering",
+  "output": "raw units     wines in their cluster's majority cultivar: 125 of 178\nstandardized  wines in their cluster's majority cultivar: 172 of 178"
+ },
+ "75271b9db31e530d": {
+  "lang": "r",
+  "lesson": "education-poverty",
+  "output": "     hs_grad poverty\nn     51.000  51.000\nmean  86.878  13.855\nsd     3.378   3.111\nmin   79.900   8.500\nmax   91.800  21.900\n(Intercept)     hs_grad \n    73.2646     -0.6838 \n  2.5 %  97.5 % \n-0.8609 -0.5068 \nR-squared 0.5514",
+  "engine": "R version 4.6.0 (2026-04-24) (webR)",
+  "date": "2026-12-29"
+ },
+ "791d026effd32947": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "reproducible-work",
+  "output": "[ 0.305 -1.04   0.75 ]\n[ 0.305 -1.04   0.75 ] same seed, same numbers\n[ 0.244  0.678 -0.586] new seed\nmean of 2,000 simulations under five seeds: [49.86 50.   50.01 49.88 49.98]"
+ },
+ "7b090258e4297f44": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "logarithms",
+  "output": "mean income   19068\nmedian income 12659\nr, raw values: 0.758\nr, log values: 0.911\nlog-log slope: 1.055"
+ },
+ "80ffdf074a2cefd4": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "honest-charts",
+  "output": "axis starts at  0: B looks 1.04 times A   (true ratio 1.04)\n    A ####################\n    B #####################\naxis starts at 40: B looks 1.20 times A   (true ratio 1.04)\n    A ####################\n    B ########################\naxis starts at 48: B looks 2.00 times A   (true ratio 1.04)\n    A ####################\n    B ########################################"
+ },
+ "8bd8184ab43f498a": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "difference-in-differences",
+  "output": "trends parallel          estimate 7.03  truth 7\ntreated already growing  estimate 10.98  truth 7"
+ },
+ "8cd5902214b66890": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "python-first-analysis",
+  "output": "(344, 8)\n  species     island  bill_length_mm  bill_depth_mm  flipper_length_mm  body_mass_g     sex  year\n0  Adelie  Torgersen            39.1           18.7              181.0       3750.0    male  2007\n1  Adelie  Torgersen            39.5           17.4              186.0       3800.0  female  2007\n2  Adelie  Torgersen            40.3           18.0              195.0       3250.0  female  2007\nspecies               0\nisland                0\nbill_length_mm        2\nbill_depth_mm         2\nflipper_length_mm     2\nbody_mass_g           2\nsex                  11\nyear                  0"
+ },
+ "8ec2d3cd41ad9955": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "statistical-power",
+  "output": "n per group  10: power for d=0.5 is 0.185\nn per group  30: power for d=0.5 is 0.478\nn per group  64: power for d=0.5 is 0.801\nn per group 100: power for d=0.5 is 0.940\ntrue gap 0.50; average gap among significant results: 1.10"
+ },
+ "8faa1362c51051ad": {
+  "lang": "r",
+  "lesson": "describing-data",
+  "output": "    species body_mass_g.n body_mass_g.mean body_mass_g.median body_mass_g.sd body_mass_g.IQR\n1    Adelie         151.0           3700.7             3700.0          458.6           650.0\n2 Chinstrap          68.0           3733.1             3700.0          384.3           462.5\n3    Gentoo         123.0           5076.0             5000.0          504.1           800.0",
+  "engine": "R version 4.6.0 (2026-04-24) (webR)",
+  "date": "2026-12-29"
+ },
+ "96c462ec24e611e9": {
+  "lang": "r",
+  "lesson": "confounding",
+  "output": "bill_length_mm \n        -0.085 \nbill_length_mm \n           0.2",
+  "engine": "R version 4.6.0 (2026-04-24) (webR)",
+  "date": "2026-12-29"
+ },
+ "98356ba204bcee26": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "overfitting",
+  "output": "degree  train   10-fold CV   new data\n     1  0.189        0.205      0.308\n     3  0.060        0.075      0.076\n     5  0.052        0.094      0.072\n     7  0.047        0.084      0.112\n     9  0.046        0.277      0.178"
+ },
+ "a1b1a47a4e8907d5": {
+  "date": "2026-12-29",
+  "engine": "SQLite 3.55.0",
+  "lang": "sql",
+  "lesson": "joins-and-keys",
+  "output": "tbl          n_rows  n_keys\ncountries    153     153\nelectricity  204     204\npanel        264     8"
+ },
+ "a2047ee36ce4d979": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "confidence-intervals",
+  "output": "n=151  mean=3700.7  se=37.32  t*=1.976\n95% CI: 3626.9 to 3774.4 g\ncoverage in 10,000 repeats: 0.9523"
+ },
+ "a899b49a5ce24e35": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "temperature-trend",
+  "output": "window        per decade   naive SE   adjusted SE\n1980-2025     +0.208 C      0.012       0.017\n1998-2012     +0.134 C      0.049       0.049\n2016-2022     -0.123 C      0.135       0.135\n1880-2025     +0.083 C      0.004       0.012"
+ },
+ "a8d854582f7c1666": {
+  "date": "2026-12-29",
+  "engine": "SQLite 3.55.0",
+  "lang": "sql",
+  "lesson": "sql-questions",
+  "output": "country        population  co2_per_capita\nUnited States  341534041   14.833\nSouth Korea    51782515    11.721\nRussia         145579889   11.515\nIran           89524247    8.738\nJapan          124997585   8.221\nChina          1425179562  8.206"
+ },
+ "b4337b9dbad037ac": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "linear-regression",
+  "output": "poverty = 73.26 + (-0.684) * hs_grad    R2 = 0.551\n               state  hs_grad  poverty  residual\nDistrict of Columbia     87.1     18.4       4.7\n          New Jersey     87.4      9.4      -4.1\n          California     80.6     14.2      -3.9\n            Montana      90.8     15.1       3.9"
+ },
+ "b5f7bef953b29ace": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "bayes-rule",
+  "output": "base rate  0.1%  ->  P(spam | flagged) = 1.8%\nbase rate  2.0%  ->  P(spam | flagged) = 26.9%\nbase rate 20.0%  ->  P(spam | flagged) = 81.8%\nbase rate 50.0%  ->  P(spam | flagged) = 94.7%"
+ },
+ "b6a577b539e70420": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "research-portfolio",
+  "output": "largest change: 1899 onwards\nmean before 1098, after 850 (-23%)\np-value that accounts for the search: 0.0002"
+ },
+ "b70a9308e17e2a37": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "reporting-results",
+  "output": "n = 342; 49.7 g per mm (95% CI 46.7 to 52.7)"
+ },
+ "c9e6611236ab2c81": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "python-first-analysis",
+  "output": "birds left out: 11\nsex        female    male  difference\nspecies                              \nAdelie     3369.0  4043.0       674.0\nChinstrap  3527.0  3939.0       412.0\nGentoo     4680.0  5485.0       805.0"
+ },
+ "c9f94828925adc71": {
+  "lang": "r",
+  "lesson": "linear-regression",
+  "output": "            Estimate Std. Error t value Pr(>|t|)\n(Intercept)   73.265      7.661   9.564        0\nhs_grad       -0.684      0.088  -7.761        0\n            2.5 % 97.5 %\n(Intercept) 57.87  88.66\nhs_grad     -0.86  -0.51",
+  "engine": "R version 4.6.0 (2026-04-24) (webR)",
+  "date": "2026-12-29"
+ },
+ "d3a2b40d3702141d": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "missing-data",
+  "output": "bill_length_mm        2\nbill_depth_mm         2\nflipper_length_mm     2\nbody_mass_g           2\nsex                  11\n\n           sum  count\nspecies              \nAdelie       6    152\nChinstrap    0     68\nGentoo       5    124\n\nsd: complete 14.06, observed only 13.84, mean-filled 12.07"
+ },
+ "d3d0728514b98e9c": {
+  "date": "2026-12-29",
+  "engine": "SQLite 3.55.0",
+  "lang": "sql",
+  "lesson": "conditional-probability",
+  "output": "island     birds  chinstrap  share_chinstrap\nBiscoe     168    0          0.0\nDream      124    68         0.548\nTorgersen  52     0          0.0"
+ },
+ "d42cd7dc29507519": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "education-poverty",
+  "output": "       hs_grad  poverty\ncount   51.000   51.000\nmean    86.878   13.855\nstd      3.378    3.111\nmin     79.900    8.500\nmax     91.800   21.900\n\nintercept 73.2646\nslope     -0.6838   95% CI -0.8609 to -0.5068\nR-squared 0.5514"
+ },
+ "e7b27fab61be4246": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "expected-value",
+  "output": "     1 phones  mean  48.20   sd  190.36   theory  189.99\n   100 phones  mean  47.98   sd   19.15   theory   19.00\n 10000 phones  mean  48.00   sd    1.91   theory    1.90"
+ },
+ "e7d3f33c05f7217c": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "neural-networks",
+  "output": "step    0  mean squared error 0.959990\nstep 1000  mean squared error 0.000000\nstep 2000  mean squared error 0.000000\nstep 3000  mean squared error 0.000000\npredictions [0. 1. 1. 0.]"
+ },
+ "e96eae65edd8488c": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "language-models",
+  "output": "P(river   | the) = 4/10 = 0.400\nP(town    | the) = 2/10 = 0.200\nP(hill    | the) = 2/10 = 0.200\nP(night   | the) = 1/10 = 0.100\nP(morning | the) = 1/10 = 0.100\nperplexity of 'the town moved to the river': 1.904\n'the town rose' was never seen: 0 -> probability 0, perplexity infinite"
+ },
+ "eb3b658047b62652": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "functions",
+  "output": "intercept -5780.8, slope 49.69\nflipper 200 mm -> 4156 g\nflipper 201 mm -> 4206 g\ndomain: 172.0 to 231.0"
+ },
+ "ef6583d4cdd65137": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "sampling-clt",
+  "output": "the data itself: sd 5.45, skew 2.57\nn=  2  sd of means 3.890  theory 3.853  skew 1.87\nn= 10  sd of means 1.728  theory 1.723  skew 0.81\nn= 50  sd of means 0.770  theory 0.771  skew 0.39"
+ },
+ "f043177e06cacd41": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "bootstrap",
+  "output": "235 households, median food share 0.662\nbootstrap SE 0.0102, 95% interval 0.647 to 0.684"
+ },
+ "f4c966563eb2b8a3": {
+  "date": "2026-12-29",
+  "engine": "SQLite 3.55.0",
+  "lang": "sql",
+  "lesson": "joins-and-keys",
+  "output": "iso_code  country      millions\nUKR       Ukraine      41.0\nKHM       Cambodia     17.2\nSLV       El Salvador  6.3\nLSO       Lesotho      2.3"
+ },
+ "f888663818e95ebd": {
+  "date": "2026-12-29",
+  "engine": "Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, SciPy 1.18.1",
+  "lang": "python",
+  "lesson": "matrices",
+  "output": "covariance matrix\n [[9.498 1.946]\n [1.946 0.963]]\neigenvalues [0.54 9.92]\nshare of variance on the main axis 0.948\nC v == lambda v ? True"
+ }
+}

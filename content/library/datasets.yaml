@@ -1,0 +1,192 @@
+- id: penguins
+  title: Palmer Archipelago penguins
+  subject: Ecology
+  source: "Horst, Hill & Gorman (2020), palmerpenguins. Data by Dr. Kristen Gorman and the Palmer Station LTER"
+  url: https://allisonhorst.github.io/palmerpenguins/
+  license: CC0 1.0
+  period: 2007 to 2009
+  place: Three islands near Palmer Station, Antarctica
+  unit: One penguin
+  about: Size measurements of 344 adult penguins of three species.
+  why: Small, real, slightly incomplete, and it hides a reversal that surprises almost everyone.
+  vars: {species: "Adelie, Chinstrap or Gentoo", island: Island where the bird was measured, bill_length_mm: "Bill length, mm", bill_depth_mm: "Bill depth, mm", flipper_length_mm: "Flipper length, mm", body_mass_g: "Body mass, g", sex: male or female, year: Study year}
+  quality: 19 missing cells. Two birds have no measurements and 11 have no recorded sex.
+  ask: {beginner: "Which species is heaviest on average?", intermediate: "Does the link between bill length and depth hold within each species?", advanced: "How well can species be predicted from two measurements in birds not used for fitting?"}
+  methods: [Grouped summaries, Scatter plots, Regression with group intercepts, Classification]
+  avoid: Do not read shares of birds in the file as shares of the wild population. Birds were not sampled to represent it.
+- id: us-states-2009
+  title: Education, poverty and crime in US states
+  subject: Education and economics
+  source: "American Statistical Abstract, 2009, as compiled in statsmodels (statecrime)"
+  url: https://www.statsmodels.org/stable/datasets/generated/statecrime.html
+  license: Public domain (stated by the source)
+  period: "2009"
+  place: 50 US states and Washington DC
+  unit: One state
+  about: High-school completion, poverty, single-parent households, urban share and crime rates for each state.
+  why: A compact setting for the question everyone asks about education and income, and for the mistakes people make when answering it.
+  vars: {state: State name, hs_grad: Adults with at least high-school completion (%), poverty: People below the poverty line (%), single: Households with children headed by a single parent (%), urban: Population in urban areas (%), violent: "Violent crimes per 100,000 people", murder: "Murders per 100,000 people"}
+  quality: Complete. The source file also has a racial-composition column, which no lesson here needs, so it was left out.
+  ask: {beginner: "Which states have the highest poverty rates?", intermediate: "How strongly are completion and poverty related?", advanced: "How does the slope change when urban share and single parenthood are included?"}
+  methods: [Correlation, Simple and multiple regression, Residual analysis]
+  avoid: These are state averages. They say nothing about individuals, and the pattern is not evidence that one thing causes the other.
+- id: countries-2022
+  title: Income and emissions by country
+  subject: Climate and economics
+  source: "Our World in Data CO₂ dataset, using the Global Carbon Budget and the Maddison Project Database"
+  url: https://github.com/owid/co2-data
+  license: CC BY 4.0
+  period: "2022"
+  place: 153 countries with at least one million people and a GDP estimate
+  unit: One country
+  about: Population, real GDP and territorial CO₂ from fossil fuels and industry.
+  why: Differences between countries span a factor of hundreds, so it is ideal for learning logarithms.
+  vars: {iso_code: ISO country code, country: Country name, population: People, gdp: "GDP, international dollars at 2011 prices", co2: "CO₂, million tonnes", gdp_per_capita: GDP divided by population, co2_per_capita: "CO₂, tonnes per person"}
+  quality: Complete after selection. Countries without a GDP estimate are left out, which removes some conflict-affected states.
+  ask: {beginner: "Which large countries emit most per person?", intermediate: "Is the relationship with income closer to a line on raw or on log axes?", advanced: "Which countries emit much less than their income predicts?"}
+  methods: [Log transformation, Regression, Weighted averages]
+  avoid: The slope between countries is not what happens inside one country as it grows. Emissions embodied in trade are not included.
+- id: emissions-panel
+  title: Emissions of eight countries over time
+  subject: Climate and economics
+  source: "Our World in Data CO₂ dataset (Global Carbon Budget, Maddison Project Database)"
+  url: https://github.com/owid/co2-data
+  license: CC BY 4.0
+  period: 1990 to 2022
+  place: Brazil, China, Germany, India, Nigeria, South Africa, United Kingdom, United States
+  unit: One country in one year
+  about: Yearly population, real GDP and CO₂.
+  why: The same units over time, which is the structure behind panel methods and decompositions.
+  vars: {iso_code: ISO country code, country: Country name, year: Year, population: People, gdp: "GDP, international dollars at 2011 prices", co2: "CO₂, million tonnes"}
+  quality: Complete for these countries and years. The eight countries were chosen for contrast and are not a sample.
+  ask: {beginner: "In which countries did emissions fall?", intermediate: "How much of the change comes from people, income and carbon intensity?", advanced: "Do the shares change if you start in 2005?"}
+  methods: [Line charts, Logarithmic decomposition, Fixed effects]
+  avoid: Do not generalize from eight chosen countries to the world.
+- id: electricity-2023
+  title: How countries make electricity
+  subject: Energy
+  source: "Our World in Data energy dataset, using Ember and the Energy Institute"
+  url: https://github.com/owid/energy-data
+  license: CC BY 4.0 (Our World in Data). The original providers' terms also apply
+  period: "2023"
+  place: 204 countries and territories
+  unit: One country
+  about: Electricity generated and the shares from renewable, fossil and nuclear sources.
+  why: It shows how different the energy transition looks from place to place.
+  vars: {iso_code: ISO country code, country: Country name, electricity_generation: "Electricity generated, TWh", renewables_share_elec: Share from renewables (%), fossil_share_elec: Share from fossil fuels (%), nuclear_share_elec: Share from nuclear (%), carbon_intensity_elec: "Carbon intensity, g CO₂-equivalent per kWh"}
+  quality: Complete after removing countries with a missing share. Figures for small systems are less certain.
+  ask: {beginner: "Which countries generate more than 90% from renewables?", intermediate: "What do those countries have in common?", advanced: "How should an average share be weighted to describe the world?"}
+  methods: [Distribution plots, Weighted averages, Clustering]
+  avoid: A high renewable share can come from old hydropower. It is not a measure of recent effort, and electricity is only part of energy use.
+- id: global-temperature
+  title: Global surface temperature
+  subject: Climate
+  source: "NASA GISS Surface Temperature Analysis (GISTEMP v4), through the Frictionless Data mirror"
+  url: https://data.giss.nasa.gov/gistemp/
+  license: Public domain (US government work)
+  period: 1880 to 2025
+  place: Global land and ocean
+  unit: One year
+  about: Yearly difference from the 1951 to 1980 average.
+  why: Perhaps the most discussed time series in the world, and a good place to learn how windows mislead.
+  vars: {year: Year, anomaly_c: "Difference from the 1951 to 1980 mean, °C"}
+  quality: Complete. Coverage was sparser before 1900, so early values are less certain. NASA revises the record slightly every month.
+  ask: {beginner: "Which ten years were warmest?", intermediate: "What is the trend per decade since 1980?", advanced: "How does autocorrelation change the uncertainty?"}
+  methods: [Moving average, Linear trend, Autocorrelation]
+  avoid: A trend alone does not identify a cause. Do not quote windows of a few years.
+- id: co2-mauna-loa
+  title: Carbon dioxide at Mauna Loa
+  subject: Climate
+  source: "NOAA Global Monitoring Laboratory, through the Frictionless Data mirror"
+  url: https://gml.noaa.gov/ccgg/trends/
+  license: Public domain (US government work)
+  period: 1959 to 2025
+  place: Mauna Loa Observatory, Hawaii
+  unit: One year
+  about: Yearly mean concentration of CO₂ in the air.
+  why: A long, steady and very precise measurement that curves upward.
+  vars: {year: Year, co2_ppm: "Mean concentration, parts per million", uncertainty_ppm: "Estimated uncertainty, ppm"}
+  quality: Complete. The latest values are provisional until NOAA finalizes them.
+  ask: {beginner: "By how much did CO₂ rise in each decade?", intermediate: "Is the rise linear or accelerating?", advanced: "How do yearly increases vary with El Niño years?"}
+  methods: [Differences, Quadratic trend, Comparison of models]
+  avoid: One station is not a global mean, although the two track each other closely.
+- id: cell-nuclei
+  title: Cell nuclei measurements
+  subject: Measurement and classification
+  source: "Wolberg, Mangasarian, Street & Street (1995), Breast Cancer Wisconsin (Diagnostic), UCI Machine Learning Repository"
+  url: https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic
+  license: CC BY 4.0
+  period: Published 1995
+  place: University of Wisconsin
+  unit: One tissue sample
+  about: Five of the thirty measurements computed from images of cell nuclei, with the known class.
+  why: A clear example of two overlapping groups and of the cost of each kind of error.
+  vars: {mean_radius: Mean nucleus radius (pixels), mean_texture: Variation of gray values, mean_smoothness: Local variation in radius, mean_concavity: Depth of concave parts of the outline, mean_symmetry: Symmetry of the outline, malignant: "1 = malignant, 0 = benign"}
+  quality: Complete, with no personal identifiers.
+  ask: {beginner: "How do the two groups differ in radius?", intermediate: "Which threshold gives a recall of 95% and at what price?", advanced: "How would precision change if only 1% of samples were malignant?"}
+  methods: [Threshold analysis, ROC curve, Logistic regression]
+  avoid: For learning only. It must not be used to judge any person's health.
+- id: wine-chemistry
+  title: Chemistry of three wine cultivars
+  subject: Chemistry
+  source: "Aeberhard & Forina (1992), Wine, UCI Machine Learning Repository"
+  url: https://archive.ics.uci.edu/dataset/109/wine
+  license: CC BY 4.0
+  period: Published 1992
+  place: One region of Italy
+  unit: One wine
+  about: Thirteen chemical measurements of wines from three grape cultivars.
+  why: Variables on wildly different scales, so it shows at once why standardizing matters.
+  vars: {alcohol: Alcohol (%), malic_acid: Malic acid, ash: Ash, alcalinity_of_ash: Alkalinity of ash, magnesium: Magnesium, total_phenols: Total phenols, flavanoids: Flavanoids, nonflavanoid_phenols: Nonflavanoid phenols, proanthocyanins: Proanthocyanins, color_intensity: Color intensity, hue: Hue, od280_od315: Optical density ratio of diluted wine, proline: Proline, cultivar: "Grape cultivar, 1 to 3"}
+  quality: Complete. The source does not state units for every variable.
+  ask: {beginner: "Which measurement differs most between cultivars?", intermediate: "Do clusters match the cultivars before and after standardizing?", advanced: "How many principal components keep 80% of the variance?"}
+  methods: [Standardization, K-means, Principal components]
+  avoid: Three cultivars from one region do not represent wine in general.
+- id: engel-food
+  title: Household food spending in 1857
+  subject: Economic history
+  source: "Engel (1857) data, from Koenker & Bassett (1982), as compiled in statsmodels"
+  url: https://www.statsmodels.org/stable/datasets/generated/engel.html
+  license: Public domain (stated by the source)
+  period: Published 1857
+  place: Belgium
+  unit: One working-class household
+  about: Yearly income and food spending of 235 households.
+  why: The data behind one of the oldest regularities in economics, that poorer households spend a larger share on food.
+  vars: {income: "Yearly household income, Belgian francs", foodexp: "Yearly food spending, Belgian francs"}
+  quality: Complete. Values were rounded to two decimals here.
+  ask: {beginner: "What share of income goes on food in the median household?", intermediate: "Does the share fall as income rises?", advanced: "Does the spread of spending grow with income?"}
+  methods: [Bootstrap, Regression, Quantile regression]
+  avoid: These are working-class households only, so do not describe all of Belgium with them.
+- id: us-macro
+  title: US economy by quarter
+  subject: Economics
+  source: "Federal Reserve Economic Data (FRED) and the Bureau of Labor Statistics, as compiled in statsmodels (macrodata)"
+  url: https://www.statsmodels.org/stable/datasets/generated/macrodata.html
+  license: Public domain (stated by the source)
+  period: 1959 Q1 to 2009 Q3
+  place: United States
+  unit: One quarter
+  about: Real GDP, real consumption, unemployment and inflation.
+  why: Half a century of cycles, long enough to see recessions and to practice with trends.
+  vars: {year: Year, quarter: "Quarter, 1 to 4", realgdp: "Real GDP, billions of chained 2005 dollars", realcons: "Real personal consumption, same units", unemp: Unemployment rate (%), infl: "Inflation rate, annualized (%)"}
+  quality: Complete. It is a historical vintage that ends in 2009. Official figures have been revised since.
+  ask: {beginner: "When was unemployment highest?", intermediate: "How are changes in GDP and in unemployment related?", advanced: "Why do two unrelated growing series look strongly correlated?"}
+  methods: [Growth rates, Differencing, Time-series regression]
+  avoid: Never correlate two trending series without removing the trends. For learning, not for investment decisions.
+- id: nile-flow
+  title: Flow of the Nile
+  subject: Hydrology
+  source: "Cobb (1978), as compiled in statsmodels (nile)"
+  url: https://www.statsmodels.org/stable/datasets/generated/nile.html
+  license: Public domain (stated by the source)
+  period: 1871 to 1970
+  place: Aswan
+  unit: One year
+  about: Yearly flow of the river, 100 values.
+  why: It contains a famous sudden drop, and an equally famous trap for anyone who tests it carelessly.
+  vars: {year: Year, volume: "Yearly flow, 10⁸ cubic meters"}
+  quality: Complete.
+  ask: {beginner: "What was the average flow?", intermediate: "Is there a year when the level changed?", advanced: "How do you test for a change when you chose the year by looking?"}
+  methods: [Change-point search, Permutation test, Moving average]
+  avoid: One gauge on one river. Do not assume a cause from the date alone.

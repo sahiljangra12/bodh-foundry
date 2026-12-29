@@ -1,0 +1,5 @@
+---
+import School from '../components/School.astro'; import Tool from '../components/Tool.astro'; import { schools } from '../lib/content';
+export const getStaticPaths = () => [...schools.filter(s => s.route && s.route !== 'programming').map(s => ({ params: { subject: s.route }, props: { school: s.id } })), ...['python', 'r', 'sql', 'excel', 'stata', 'spss'].map(t => ({ params: { subject: t }, props: { tool: t } }))]; const { school, tool } = Astro.props as any;
+---
+{school ? <School id={school} /> : <Tool id={tool} />}

@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import LessonTile from './LessonTile.astro'; import { highlight, lessons, toolBlocks, u } from '../lib/content'; import { ops, tools } from '../lib/tools';
+const { id } = Astro.props as { id: string }; const t = tools[id], ls = lessons.filter(l => l.body.includes('```' + id + ' run')), block = toolBlocks()[id];
+---
+<Base title={t.name} desc={`${t.name} for data analysis: the same operations as in other tools, documented defaults, and worked examples.`}><div class="wrap"><div class="head"><p class="crumb"><a href={u('programming/')}>Programming</a> / {t.name}</p><h1>{t.name}</h1><p class="lead">{t.line}</p><div class="row" style="margin-top:1.4rem">{t.file ? <a class="btn solid" href={u(`downloads/${t.file}`)} download>Download the example</a> : <a class="btn solid" href={u(`playground/#${id}`)}>Open the playground</a>}<a class="btn" href={u('one-dataset-six-tools/')}>Compare six tools</a></div></div>
+<div class="note" style="margin-bottom:2.5rem"><p><b>Execution status.</b> {t.status}</p></div>
+<div class="two"><div><h2>Everyday operations</h2>{ops.map(o => <div style="margin-top:1.4rem"><h3>{o.t}</h3><pre class="plain" tabindex="0"><code set:html={highlight(o.c[id], id)} /></pre></div>)}</div>
+<div><h2>Defaults worth knowing</h2><ul>{t.defaults.map(d => <li>{d}</li>)}</ul>{block && <><h2 style="margin-top:2.5rem">A complete example</h2><p class="soft" style="margin-top:.6rem">Education and poverty across the US states in 2009.</p><Fragment set:html={block} /></>}</div></div>
+{ls.length > 0 && <section class="band"><div class="sec"><h2>Lessons that use {t.name}</h2></div><div class="grid">{ls.map(l => <LessonTile id={l.id} />)}</div></section>}</div></Base>
+<script>import '../scripts/code';</script>

@@ -1,0 +1,12 @@
+- {m: January, t: Mathematics foundations and statistical thinking, path: maths-for-data-science, lab: function-machine, data: nile-flow, project: penguin-field-report}
+- {m: February, t: Probability and distributions, path: statistics-for-researchers, lab: distribution-explorer, data: penguins, project: penguin-field-report}
+- {m: March, t: Statistical inference and hypothesis testing, path: statistics-for-researchers, lab: permutation-test, data: nile-flow, project: nile-change}
+- {m: April, t: Regression and interpretation, path: econometrics-researcher, lab: regression, data: us-states-2009, project: education-and-poverty}
+- {m: May, t: "Python, R and reproducible programming", path: junior-data-analyst, lab: probability-playground, data: electricity-2023, project: electricity-mix}
+- {m: June, t: Data visualization and storytelling, path: absolute-beginner, lab: axis-lab, data: countries-2022, project: income-and-carbon}
+- {m: July, t: Machine learning foundations, path: data-scientist, lab: bias-variance, data: cell-nuclei, project: fair-threshold}
+- {m: August, t: Artificial intelligence and neural networks, path: ai-foundations, lab: neural-network, data: wine-chemistry, project: wine-groups}
+- {m: September, t: Research methodology and literature discovery, path: independent-researcher, lab: randomization, data: engel-food, project: engel-law}
+- {m: October, t: Econometrics and causal inference, path: econometrics-researcher, lab: did, data: us-macro, project: spurious-trends}
+- {m: November, t: Applied research and scientific writing, path: sustainability-researcher, lab: time-series, data: global-temperature, project: warming-rate}
+- {m: December, t: Annual capstone and research presentation, path: independent-researcher, lab: confidence-intervals, data: emissions-panel, project: capstone-emissions}

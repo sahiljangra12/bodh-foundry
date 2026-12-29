@@ -1,0 +1,11 @@
+import { empty, parseState, type State } from '../lib/learn';
+export const base = document.documentElement.dataset.base!; export const u = (p = '') => base + p; const K = 'bodh:v1'; let mem: State | null = null;
+export const load = (): State => { if (mem) return mem; let s: string | null = null; try { s = localStorage.getItem(K); } catch { /* storage blocked: the page works for this visit only */ } return (mem = parseState(s) ?? empty()); };
+export const save = (f: (s: State) => void) => { mem = null; const s = load(); f(s); mem = s; try { localStorage.setItem(K, JSON.stringify(s)); } catch { /* full or blocked */ } dispatchEvent(new CustomEvent('bodh:change')); return s; };
+export const replaceState = (t: string) => { const s = parseState(t); if (!s) return false; mem = s; try { localStorage.setItem(K, JSON.stringify(s)); } catch { return false; } return true; };
+export const wipe = () => { mem = null; try { localStorage.removeItem(K); } catch { /* nothing stored */ } };
+addEventListener('storage', e => { if (e.key === K) { mem = null; dispatchEvent(new CustomEvent('bodh:change')); } });
+export const $ = <T extends HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s)!; export const $$ = <T extends HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
+export const h = (t: string, a: Record<string, any> = {}, ...c: (Node | string | null | false)[]) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (v === false || v == null) continue; if (k === 'html') e.innerHTML = v; else if (k.startsWith('on')) (e as any)[k] = v; else if (k === 'class') e.className = v; else e.setAttribute(k, v === true ? '' : String(v)); } e.append(...c.filter((x): x is Node | string => !!x)); return e; };
+export const download = (name: string, text: string, type = 'text/plain') => { const a = h('a', { href: URL.createObjectURL(new Blob([text], { type })), download: name }) as HTMLAnchorElement; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+export const json = (id: string) => JSON.parse(document.getElementById(id)!.textContent!);

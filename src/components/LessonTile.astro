@@ -1,0 +1,4 @@
+---
+import Pic from './Pic.astro'; import { lesson, school, u } from '../lib/content'; const { id } = Astro.props as { id: string }; const l = lesson[id], s = school[l.school];
+---
+<a class="tile" href={u(`lesson/${id}/`)} data-ac={s.accent} data-lesson={id}><Pic id={l.lab} /><span class="pad"><span class="meta">{s.name}</span><h3>{l.title}</h3><p>{l.summary}</p><span class="foot">{l.level}, about {l.minutes} minutes</span></span></a>

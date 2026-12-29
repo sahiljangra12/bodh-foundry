@@ -1,0 +1,792 @@
+@ functions num Foundation p
+Q: A courier charges \$6 plus \$1.25 per kilometer. What does a 14 km delivery cost, in dollars?
+A: 23.5 ~ 0.005
+C: 6+1.25*14
+S: $f(14) = 6 + 1.25\times 14 = 6 + 17.5 = 23.5$.
+M: Multiplying the starting charge by the distance too: $(6+1.25)\times 14$.
+@ functions mc Beginner p
+Q: A line predicts mass in grams from flipper length in millimeters with slope 50. You convert mass to kilograms. What is the new slope?
+O+ 0.05 || Every output is divided by 1,000, so the change in output per millimeter is too.
+O- 50 || The slope carries the units of the output. Those units changed.
+O- 50,000 || This multiplies where it should divide. A number of kilograms is smaller than the same mass in grams.
+O- It cannot be known || It can. Rescaling the output rescales the slope by the same factor.
+C: 50/1000 == 0.05
+S: Slope is output units per input unit. $50$ g/mm $= 0.05$ kg/mm.
+M: Treating the slope as a pure number without units.
+@ functions tf Beginner h
+Q: "If two different inputs give the same output, the rule is not a function."
+A: false
+S: A function needs exactly one output for each input. Several inputs may share an output, as with $f(x)=x^2$, where $f(2)=f(-2)=4$.
+M: Swapping the roles of input and output in the definition.
+@ logarithms num Beginner p
+Q: What is $\log_{10}(1000) + \log_{10}(0.01)$?
+A: 1 ~ 0.0001
+C: math.log10(1000)+math.log10(0.01)
+S: $3 + (-2) = 1$. The product rule agrees: $\log_{10}(1000\times 0.01) = \log_{10} 10 = 1$.
+M: Believing that logarithms of numbers below 1 are undefined. They are negative.
+@ logarithms mc Intermediate p
+Q: Across countries, $\ln(\text{emissions}) = a + 0.8\ln(\text{income})$. Comparing two countries whose incomes differ by 10%, emissions differ by about
+O+ 8% || The slope of a log-log line is an elasticity: 0.8% for each 1%.
+O- 0.8 tonnes || The slope compares percentages, not tonnes.
+O- 80% || This forgets that the income difference is only 10%.
+O- 10.8% || Percentages here multiply, they are not added.
+C: abs((1.1**0.8-1)-0.08) < 0.003
+S: $1.10^{0.8} = 1.079$, so about 8%.
+M: Reading a log-log slope in the original units.
+@ logarithms num Intermediate h
+Q: A quantity grows by 7% every year. After how many years has it doubled? Give one decimal.
+A: 10.2 ~ 0.06
+C: math.log(2)/math.log(1.07)
+S: Solve $1.07^t = 2$: $t = \ln 2/\ln 1.07 = 0.6931/0.0677 = 10.2$ years.
+M: Dividing 100 by 7, which ignores growth on earlier growth.
+@ derivatives num Beginner p
+Q: For $f(x) = 3x^2 - 12x + 5$, at which $x$ is the slope zero?
+A: 2 ~ 0.0001
+C: 12/(2*3)
+S: $f'(x) = 6x - 12 = 0$ gives $x = 2$. Since $f''(x) = 6 > 0$, it is a minimum.
+M: Solving $f(x)=0$ instead of $f'(x)=0$.
+@ derivatives mc Intermediate p
+Q: At $x=0$ the derivative of $f(x) = x^3$ is zero. What is there?
+O+ Neither a minimum nor a maximum || $x^3$ is negative to the left and positive to the right, so it passes straight through.
+O- A minimum || Values just to the left of 0 are smaller than $f(0)$.
+O- A maximum || Values just to the right of 0 are larger than $f(0)$.
+O- No derivative exists || It exists and equals $3\cdot 0^2 = 0$.
+S: Zero slope is necessary for a smooth interior extremum, not sufficient.
+M: "Zero derivative means a turning point."
+@ derivatives num Intermediate h
+Q: For $f(x)=x^2$, what is the slope of the secant between $x=4$ and $x=4.2$?
+A: 8.2 ~ 0.0005
+C: (4.2**2-4**2)/0.2
+S: $(17.64-16)/0.2 = 8.2$. The general form is $2x+h = 8+0.2$.
+M: Giving the tangent slope, 8, when a secant was asked for.
+@ matrices num Intermediate p
+Q: A shape has area 5. It is transformed by $\begin{pmatrix}2 & 1\\ 0 & 3\end{pmatrix}$. What is the new area?
+A: 30 ~ 0.0001
+C: 5*abs(2*3-1*0)
+S: $\det = 2\cdot 3 - 1\cdot 0 = 6$, and $5\times 6 = 30$.
+M: Adding the entries of the matrix instead of taking the determinant.
+@ matrices mc Intermediate p
+Q: Where does $\begin{pmatrix}0 & -1\\ 1 & 0\end{pmatrix}$ send the point $(1,0)$?
+O+ $(0,1)$ || It is the first column of the matrix.
+O- $(0,-1)$ || That is the first row, not the first column.
+O- $(-1,0)$ || That is where $(0,1)$ lands.
+O- $(1,0)$ || Only the identity on that axis would leave it there.
+C: (np.array([[0,-1],[1,0]])@np.array([1,0])).tolist() == [0,1]
+S: Multiply: $1\cdot(0,1) + 0\cdot(-1,0) = (0,1)$. The matrix is a quarter-turn anticlockwise.
+M: Reading rows as landing points.
+@ matrices tf Intermediate h
+Q: "If $\det A = 0$, some different inputs are sent to the same output."
+A: true
+S: A zero determinant flattens the plane onto a line or a point, so $Av = 0$ for some $v\neq 0$. Then $A(x+v) = Ax$ for every $x$. That is why no inverse exists.
+M: Thinking a zero determinant means every entry is zero.
+@ gradient-descent num Intermediate p
+Q: Minimize $f(x)=x^2$ by gradient descent from $x_0=10$ with learning rate 0.25. What is $x_2$?
+A: 2.5 ~ 0.0001
+C: 10*(1-2*0.25)**2
+S: $f'(x)=2x$, so $x_{t+1} = x_t - 0.25\cdot 2x_t = 0.5x_t$. That gives $10 \to 5 \to 2.5$.
+M: Subtracting $0.25\,x$ and forgetting the 2 in the derivative.
+@ gradient-descent mc Intermediate p
+Q: The training loss goes 4, 9, 31, 140. What is the most likely cause?
+O+ The learning rate is too large || Each step overshoots the valley and lands higher on the other side.
+O- The learning rate is too small || Then the loss would fall slowly, not explode.
+O- The model has converged || A converged loss is roughly constant.
+O- There is too little data || That affects performance on new data, not divergence of the training loss.
+S: Growth by a factor at every step is the signature of $|1-\eta k|>1$.
+M: Letting it run longer in the hope that it will settle.
+@ gradient-descent num Advanced h
+Q: For $f(x)=\frac{k}{2}x^2$ with $k=8$, below which learning rate does gradient descent converge?
+A: 0.25 ~ 0.0001
+C: 2/8
+S: Convergence needs $|1-8\eta|<1$, that is $0<\eta<2/8 = 0.25$.
+M: Using $1/k$. That is the fastest rate for this function, not the limit.
+@ conditional-probability num Foundation p
+Q: In a class of 30, 18 play sport, 12 play music and 6 do both. Among those who play music, what share play sport?
+A: 0.5 ~ 0.005
+C: 6/12
+S: $P(\text{sport}\mid\text{music}) = 6/12 = 0.5$. The 12 musicians are the new total.
+M: Dividing by the whole class, $6/30$, which gives the joint probability.
+@ conditional-probability multi Beginner p
+Q: A fair coin is tossed repeatedly with independent tosses. Which statements are true?
+O+ After five heads, the chance of tails next is 0.5 || Independence means the past does not change the next toss.
+O- After five heads, tails is more likely || This is the gambler's fallacy.
+O+ The sequence HHHHHT is as likely as HTHHTT || Each particular sequence of six has probability $1/64$.
+O- Six heads in a row is impossible || It has probability $1/64$, small but not zero.
+S: Every specific sequence of $n$ tosses has probability $2^{-n}$.
+M: Confusing "a mixed-looking result" (many sequences) with one particular mixed sequence.
+@ conditional-probability tf Beginner h
+Q: "If two events with positive probability cannot both happen, they are independent."
+A: false
+S: If $A$ and $B$ are mutually exclusive then $P(A\cap B)=0$, but $P(A)P(B)>0$. Learning that $A$ happened tells you that $B$ did not, which is strong dependence.
+M: Hearing "independent" as "separate".
+@ bayes-rule num Beginner p
+Q: 1% of parts are faulty. A scanner flags 95% of faulty parts and 10% of good ones. What is the probability that a flagged part is faulty? Give three decimals.
+A: 0.088 ~ 0.001
+C: .95*.01/(.95*.01+.10*.99)
+S: Of 10,000 parts, 100 are faulty (95 flagged) and 9,900 are good (990 flagged). $95/1085 = 0.088$.
+M: Answering 0.95, which is $P(\text{flagged}\mid\text{faulty})$.
+@ bayes-rule mc Intermediate p
+Q: The same scanner is moved to an older factory where 20% of parts are faulty. The probability that a flagged part is faulty will
+O+ rise || A higher base rate means more true cases behind each alarm. Here it becomes about 0.70.
+O- fall || More faulty parts produce more true alarms, not fewer.
+O- stay the same, because the scanner is the same || Sensitivity and false-alarm rate stay the same. The posterior also depends on the base rate.
+O- become 95% || That is the sensitivity.
+C: abs(.95*.2/(.95*.2+.10*.8)-0.70) < 0.01
+S: $0.95\cdot 0.2/(0.95\cdot 0.2+0.10\cdot 0.8) = 0.19/0.27 = 0.70$.
+M: Treating predictive value as a fixed property of a test.
+@ bayes-rule num Intermediate h
+Q: Prior odds are 1:9 and the likelihood ratio of the evidence is 27. What is the posterior probability?
+A: 0.75 ~ 0.002
+C: 27/(27+9)
+S: Posterior odds $= 27:9 = 3:1$, and the probability is $3/4$.
+M: Reporting the odds (3) as if they were a probability.
+@ expected-value num Beginner p
+Q: A raffle sells 500 tickets at \$2. One ticket wins \$400 and two win \$50. What is the expected net gain per ticket, in dollars?
+A: -1 ~ 0.001
+C: (400+2*50)/500-2
+S: Expected prize $= 500/500 = \$1$. Subtract the price: $1-2 = -\$1$.
+M: Forgetting to subtract the cost of the ticket.
+@ expected-value mc Intermediate p
+Q: $X$ and $Y$ are strongly correlated. Which statement is always true?
+O+ $E[X+Y]=E[X]+E[Y]$ || Linearity of expectation needs no independence.
+O- $\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)$ || Only if the covariance is zero.
+O- $E[XY]=E[X]E[Y]$ || Only if they are uncorrelated.
+O- $\operatorname{sd}(X+Y)=\operatorname{sd}(X)+\operatorname{sd}(Y)$ || Only for perfect positive correlation or a constant.
+S: The variance of a sum contains $2\operatorname{Cov}(X,Y)$. The expectation of a sum contains no such term.
+M: Requiring independence for expectations to add.
+@ expected-value num Intermediate h
+Q: $X$ is 0 with probability 0.7 and 10 with probability 0.3. What is $\operatorname{Var}(X)$?
+A: 21 ~ 0.001
+C: 100*.3-(10*.3)**2
+S: $E[X]=3$, $E[X^2]=30$, so $\operatorname{Var}(X)=30-9=21$.
+M: Reporting $E[X^2]$ and forgetting to subtract $E[X]^2$.
+@ distributions num Intermediate p
+Q: A page averages 2 typing errors and errors follow a Poisson distribution. What is the probability of a page with none? Give three decimals.
+A: 0.135 ~ 0.001
+C: math.exp(-2)
+S: $P(X=0)=e^{-2}=0.135$.
+M: Thinking "average of 2" makes zero nearly impossible.
+@ distributions mc Beginner p
+Q: Which count fits a binomial distribution best?
+O+ Correct guesses in a 20-question quiz answered by coin tosses || Fixed number of independent tries with the same probability.
+O- Cars passing in an hour || There is no fixed number of tries. Poisson is closer.
+O- Rainy days in a month || Wet days cluster, so the tries are not independent.
+O- The height of a tree || Height is continuous, not a count.
+S: Check the three parts of the story: fixed $n$, constant $p$, independence.
+M: Using a binomial for any count.
+@ distributions tf Intermediate h
+Q: "A probability density can never be greater than 1."
+A: false
+S: Only areas must not exceed 1. A uniform density on $[0, 0.5]$ has height 2, and its area is $2\times 0.5 = 1$.
+M: Reading height as probability.
+@ sampling-clt num Intermediate p
+Q: A population has standard deviation 12. What is the standard error of the mean of 36 independent observations?
+A: 2 ~ 0.001
+C: 12/math.sqrt(36)
+S: $12/\sqrt{36} = 2$.
+M: Dividing by 36 instead of its square root.
+@ sampling-clt mc Intermediate p
+Q: You raise the sample size from 100 to 400. The standard error of the mean
+O+ halves || $\sqrt{400/100} = 2$.
+O- falls to a quarter || The variance of the mean falls to a quarter. The standard error is its root.
+O- stays the same || It depends on $n$.
+O- doubles || More data means less error.
+C: math.sqrt(100/400) == 0.5
+S: $\operatorname{SE}=\sigma/\sqrt n$, so four times the data halves it.
+M: Expecting precision to grow in proportion to the data.
+@ sampling-clt tf Intermediate h
+Q: "By the central limit theorem, if I collect enough incomes, the histogram of incomes will look normal."
+A: false
+S: The theorem is about the distribution of the *average* over repeated samples. The histogram of incomes approaches the shape of the population, which is skewed.
+M: Confusing the data with the sampling distribution.
+@ describing-data num Foundation p
+Q: Five delivery times in minutes: 12, 15, 14, 90, 14. What is the median?
+A: 14 ~ 0.001
+C: float(np.median([12,15,14,90,14]))
+S: Sorted: 12, 14, 14, 15, 90. The middle value is 14. The mean is 29, longer than four of the five deliveries.
+M: Taking the middle of the list before sorting it.
+@ describing-data num Beginner p
+Q: What is the sample standard deviation (divide by $n-1$) of 3, 7, 8? Give two decimals.
+A: 2.65 ~ 0.006
+C: float(np.std([3,7,8],ddof=1))
+S: Mean 6, deviations $-3, 1, 2$, squares $9+1+4 = 14$, $\sqrt{14/2} = 2.65$.
+M: Dividing by 3, which gives 2.16.
+@ describing-data mc Beginner h
+Q: House prices in a town are strongly skewed to the right. The town needs to predict its total income from a tax of 1% of the price. Which summary helps?
+O+ The mean price || Total tax is 1% of (mean × number of houses).
+O- The median price || It describes a typical house but does not give the total.
+O- The mode || The most common price does not give a total.
+O- The interquartile range || It measures spread.
+S: Use the median for "a typical house" and the mean when the total matters.
+M: "Skewed data always needs the median."
+@ confidence-intervals num Intermediate p
+Q: $n=25$, $\bar x=50$, $s=10$, and $t^*_{24}=2.064$. What is the upper end of the 95% interval for the mean? Give two decimals.
+A: 54.13 ~ 0.006
+C: 50+2.064*10/math.sqrt(25)
+S: $50 + 2.064\times 10/5 = 50+4.128 = 54.13$.
+M: Forgetting to divide $s$ by $\sqrt n$.
+@ confidence-intervals mc Intermediate p
+Q: A 95% confidence interval for a mean is 4.1 to 5.3. Which reading is correct?
+O+ The method that produced it captures the true mean in 95% of repeated samples || Coverage describes the procedure.
+O- 95% of the data lie between 4.1 and 5.3 || The interval is for the mean, not for individual values.
+O- There is a 95% probability that this particular interval contains the mean || In this framework the mean is fixed and the interval is already drawn.
+O- 95% of future sample means will lie between 4.1 and 5.3 || Future means scatter around the true mean, not around this sample's.
+S: Before the data the probability belongs to the procedure. Afterwards this one interval either contains the mean or does not.
+M: Attaching the 95% to the parameter.
+@ confidence-intervals num Advanced h
+Q: You simulate 400 intervals from a correct 95% method. About how many do you expect to miss the true value?
+A: 20 ~ 0.5
+C: 400*0.05
+S: $400\times 0.05 = 20$, with a standard deviation of $\sqrt{400\cdot0.05\cdot0.95}\approx 4.4$, so 14 or 27 misses would not be alarming.
+M: Expecting exactly 20 every time.
+@ hypothesis-tests mc Intermediate p
+Q: A study reports $p=0.03$. This means
+O+ if the null model were true, data at least this extreme would occur about 3% of the time || This is the definition.
+O- there is a 3% chance that the null hypothesis is true || The p-value is calculated assuming the null.
+O- there is a 97% chance that the effect is real || Same mistake, turned around.
+O- the effect is large || A p-value mixes effect size and sample size.
+S: $p$ is a probability about data given a hypothesis.
+M: Swapping the two sides of the conditional bar.
+@ hypothesis-tests num Intermediate p
+Q: You run 10 independent tests and every null hypothesis is true. With $\alpha=0.05$, what is the probability of at least one "significant" result? Give two decimals.
+A: 0.40 ~ 0.006
+C: 1-0.95**10
+S: $1-0.95^{10} = 0.40$.
+M: Answering 0.05, the rate for a single test.
+@ hypothesis-tests tf Intermediate h
+Q: "A result of $p=0.40$ shows that the treatment has no effect."
+A: false
+S: It shows only that the data are compatible with no effect. They may be equally compatible with a useful one. The confidence interval shows which effects remain plausible.
+M: Treating absence of evidence as evidence of absence.
+@ statistical-power num Advanced p
+Q: With $n \approx 15.7/d^2$ per group (80% power, $\alpha = 0.05$), how many per group are needed for $d=0.2$? Round to a whole number.
+A: 392 ~ 2.5
+C: 15.7/0.2**2
+S: $15.7/0.04 = 392.5$. Round up to 393 in practice.
+M: Dividing by $d$ instead of $d^2$.
+@ statistical-power mc Advanced p
+Q: Among small studies of a real but modest effect, the ones that reach significance tend to
+O+ overestimate the effect || Only samples with an exaggerated difference clear the bar.
+O- underestimate it || Underestimates are the ones that fail to reach significance.
+O- estimate it correctly on average || *All* studies together do. The significant ones are a biased selection.
+O- have more participants || Not implied by anything here.
+S: Selecting on significance selects on luck in the direction of the effect.
+M: "It was significant even in a small sample, so it must be big."
+@ statistical-power num Intermediate h
+Q: A test has a type II error rate of 0.35 for a given effect. What is its power?
+A: 0.65 ~ 0.0001
+C: 1-0.35
+S: Power $=1-\beta = 0.65$.
+M: Computing $1-\alpha$, the chance of correctly finding nothing.
+@ linear-regression num Intermediate p
+Q: $r=0.6$, $s_x=2$, $s_y=5$. What is the least-squares slope of $y$ on $x$?
+A: 1.5 ~ 0.0001
+C: .6*5/2
+S: $b=r\,s_y/s_x = 0.6\times 5/2 = 1.5$.
+M: Inverting the ratio of standard deviations.
+@ linear-regression mc Intermediate p
+Q: Across cities, $\widehat{\text{asthma}} = 3 + 0.2\times\text{traffic}$ from observational data. Which sentence is defensible?
+O+ Cities with one more unit of traffic had 0.2 more asthma cases on average || It describes a comparison between cities.
+O- Cutting traffic by one unit would prevent 0.2 cases || That is a causal prediction. The design does not support it.
+O- Traffic explains asthma || "Explains" suggests a mechanism that was not tested.
+O- People near traffic get more asthma || This moves from cities to individuals (the ecological fallacy).
+S: Match the verb and the unit to the design.
+M: Reading a slope as the effect of an intervention.
+@ linear-regression num Advanced h
+Q: The total sum of squares is 200 and the residual sum of squares is 50. What is $R^2$?
+A: 0.75 ~ 0.0001
+C: 1-50/200
+S: $1-50/200 = 0.75$.
+M: Reporting the unexplained share, 0.25.
+@ bootstrap mc Advanced p
+Q: Why does the bootstrap sample *with replacement*?
+O+ Without it, every resample of size $n$ would contain exactly the same values || The statistic would never vary.
+O- To make the sample larger || The resample has the same size as the data.
+O- To remove outliers || Outliers can appear once, several times or not at all.
+O- Because computers are faster that way || Speed is not the reason.
+S: The variation between resamples imitates the variation between samples.
+M: Seeing the bootstrap as a way to get more data.
+@ bootstrap num Advanced p
+Q: Three observations are resampled with replacement, $n=3$. What is the probability that a given observation is left out? Give three decimals.
+A: 0.296 ~ 0.001
+C: (2/3)**3
+S: $(1-\tfrac13)^3 = 8/27 = 0.296$. As $n$ grows this approaches $e^{-1}=0.368$.
+M: Answering $1/3$.
+@ bootstrap tf Advanced h
+Q: "Using 100,000 resamples instead of 1,000 makes a small original sample more informative."
+A: false
+S: More resamples reduce the simulation noise in the bootstrap estimate. The uncertainty that comes from having few observations stays.
+M: Confusing the number of resamples with the sample size.
+@ missing-data mc Intermediate p
+Q: A clinic's scale fails for anyone above 150 kg and records nothing. The weights are
+O+ missing not at random || Whether a value is missing depends on the value itself.
+O- missing completely at random || Then heavy and light people would be equally likely to be missing.
+O- missing at random given height || Even among people of the same height, the heavier ones go missing.
+O- not missing, because they are above 150 || You know a bound, not the value.
+S: The average of the recorded weights is too low, and collecting more data with the same scale does not help.
+M: Calling anything unplanned "random".
+@ missing-data tf Intermediate p
+Q: "Replacing missing values with the mean leaves the average unchanged, so it is harmless."
+A: false
+S: The average is unchanged, but the standard deviation shrinks, standard errors become too small and correlations are pulled towards zero.
+M: Checking only one summary.
+@ missing-data num Intermediate h
+Q: Eight values have mean 10 and sample variance 7 (dividing by $n-1$). Two missing values are filled with 10. What is the new sample variance? Give two decimals.
+A: 5.44 ~ 0.006
+C: 7*7/9
+S: The sum of squares stays $7\times 7=49$. Now $n-1=9$, so $49/9=5.44$.
+M: Thinking the variance does not change because the mean does not.
+@ overfitting mc Intermediate p
+Q: Training error is 0.01 and error on new data is 0.90. The first thing to suspect is
+O+ overfitting || The model has learned the training data, noise included.
+O- underfitting || Then the training error would be high as well.
+O- too much data || More data usually helps against this problem.
+O- a perfect model || It fails on new data.
+S: A large gap between the two errors is the signature of high variance or of leakage.
+M: Celebrating a low training error.
+@ overfitting multi Intermediate p
+Q: Which of these leak information from the test set?
+O+ Standardizing with the mean of all the data before splitting || The test rows influenced the mean.
+O+ Choosing the ten best features on all the data, then cross-validating || The choice already used the held-out rows.
+O- Fitting the scaler inside each training fold || This is the correct procedure.
+O+ Trying 50 models and reporting the best test score || The test set became part of the selection.
+S: Anything learned from data must be learned inside the training part.
+M: Thinking that only the final model fit counts as "training".
+@ overfitting num Intermediate h
+Q: You run 5-fold cross-validation on 200 rows. How many rows does each model train on?
+A: 160 ~ 0.1
+C: 200*4/5
+S: Four of the five folds: $200\times 4/5=160$.
+M: Answering 40, the size of the held-out fold.
+@ classification-metrics num Intermediate p
+Q: $TP=40$, $FP=10$, $FN=20$, $TN=930$. What is the recall? Give three decimals.
+A: 0.667 ~ 0.001
+C: 40/(40+20)
+S: $40/(40+20) = 0.667$. Accuracy is 0.97, although a third of the cases are missed.
+M: Dividing by the alarms, which gives precision (0.8).
+@ classification-metrics mc Intermediate p
+Q: You lower the alarm threshold of a detector. Which of these can *not* happen?
+O+ Recall goes down || A lower threshold keeps every old alarm, so no found case is lost.
+O- Precision goes down || Common, since more false alarms join.
+O- The number of false alarms goes up || Common.
+O- Accuracy goes up || Possible if many missed cases are now found.
+S: The set of alarms can only grow, so $TP$ cannot fall while $TP+FN$ is fixed.
+M: Assuming that every metric moves together.
+@ classification-metrics num Advanced h
+Q: Recall is 0.90 and specificity is 0.95. In a population where 1% are cases, what is the precision? Give three decimals.
+A: 0.154 ~ 0.001
+C: .9*.01/(.9*.01+.05*.99)
+S: $0.009/(0.009+0.0495) = 0.154$. This is Bayes' rule again.
+M: Carrying over the precision measured on a balanced sample.
+@ clustering num Intermediate p
+Q: Points 2, 4, 12, 14 are clustered with starting centers 2 and 4. After one assign step and one update step, where is the second center?
+A: 10 ~ 0.001
+C: (4+12+14)/3
+S: Point 2 joins the first center. Points 4, 12 and 14 are nearer to 4. Their mean is $30/3 = 10$.
+M: Jumping to the final answer, 13.
+@ clustering mc Intermediate p
+Q: You run k-means with $k=5$ and get five clusters. This shows that
+O+ you asked for five clusters || The algorithm always returns the number requested.
+O- the data contain five natural groups || It would return five from uniform noise as well.
+O- the algorithm has converged to the best solution || It may have stopped at a local one.
+O- the variables were on the same scale || It gives no such guarantee.
+S: Evidence for real groups must come from outside: stability in new data, or differences on unused variables.
+M: Reading output as discovery.
+@ clustering tf Intermediate h
+Q: "Because total within-cluster distance falls when $k$ rises, the best $k$ is the one with the lowest total."
+A: false
+S: With $k=n$ every point is its own cluster and the total is zero, which summarizes nothing. Look for an elbow, for stability or for outside usefulness.
+M: Minimizing a quantity that always falls with complexity.
+@ neural-networks num Advanced p
+Q: Using $\hat y=\max(0,x_1+x_2)-2\max(0,x_1+x_2-1)$, what is the output for $(1,1)$?
+A: 0 ~ 0.0001
+C: max(0,2)-2*max(0,1)
+S: $\max(0,2)-2\max(0,1) = 2-2 = 0$, as XOR requires.
+M: Applying the activation after the final sum rather than to each hidden neuron.
+@ neural-networks mc Advanced p
+Q: You remove every activation function from a 50-layer network. It now
+O+ can represent only linear (affine) functions || A product of matrices is one matrix.
+O- becomes 50 times as powerful || Depth adds nothing without the bends.
+O- cannot be trained || It can, but only as a linear model.
+O- behaves the same but slower || It loses all its curved shapes.
+S: $W_{50}\cdots W_2W_1x = Wx$ for a single matrix $W$.
+M: Believing depth alone creates flexibility.
+@ neural-networks tf Advanced h
+Q: "Starting all weights of a hidden layer at the same value is fine because training will separate them."
+A: false
+S: Neurons with identical weights compute the same output and receive the same gradient, so they change identically and never separate. Random starting values break the symmetry.
+M: Expecting gradient descent to create differences by itself.
+@ language-models num Intermediate p
+Q: In a text, "data" occurs 40 times and is followed by "are" 10 times. What does a bigram model give for $P(\text{are}\mid\text{data})$?
+A: 0.25 ~ 0.0001
+C: 10/40
+S: $10/40 = 0.25$ (assuming "data" is never the last word).
+M: Dividing by the number of words in the whole text.
+@ language-models mc Intermediate p
+Q: A model invents a convincing reference. The best explanation is that
+O+ it was trained to produce likely text, and a likely reference need not exist || The objective rewards plausibility.
+O- it is trying to deceive you || Nothing in next-token prediction requires intent.
+O- the paper was deleted from the internet || Possible, but it is not the usual explanation.
+O- its perplexity was too high || Fluent inventions often have low perplexity.
+S: Check that the DOI opens and that the paper says what is claimed.
+M: Equating fluency with knowledge.
+@ language-models num Advanced h
+Q: A model gives each of four tokens probability 0.2. What is its perplexity on that sequence?
+A: 5 ~ 0.001
+C: math.exp(-math.log(.2))
+S: $\exp(-\ln 0.2) = 1/0.2 = 5$: as unsure as a choice among five equal options.
+M: Multiplying the probabilities and stopping there.
+@ python-first-analysis mc Foundation p
+Q: Which line keeps only the Gentoo rows of `birds`?
+O+ `birds[birds["species"] == "Gentoo"]` || The comparison gives True or False per row, and the brackets keep the True ones.
+O- `birds["species"] = "Gentoo"` || This overwrites the whole column.
+O- `birds["Gentoo"]` || This looks for a *column* called Gentoo.
+O- `birds.species("Gentoo")` || A column is not a function.
+S: Filtering is a comparison placed inside brackets.
+M: Using one equals sign to compare.
+@ python-first-analysis code Beginner p
+Q: Complete the line so that it gives the average body mass for each species: `birds.____("species")["body_mass_g"].mean()`
+A: groupby
+S: `groupby` splits the rows by species. `mean` is then applied to each group.
+M: Using `sort_values`, which only changes the order.
+@ python-first-analysis tf Foundation h
+Q: "If pandas computes a column mean without an error, the column has no missing values."
+A: false
+S: pandas skips missing values in `mean()` by default. Check with `isna().sum()`.
+M: Taking the absence of an error as proof of complete data.
+@ sql-questions mc Beginner p
+Q: You want regions whose *average* sale is above 100. Where does the condition go?
+O+ `HAVING AVG(sale) > 100` || HAVING filters groups after they are formed.
+O- `WHERE AVG(sale) > 100` || WHERE runs before the groups exist.
+O- `ORDER BY AVG(sale) > 100` || That sorts and removes nothing.
+O- `SELECT AVG(sale) > 100` || That adds a true/false column and removes nothing.
+S: WHERE keeps rows and HAVING keeps groups.
+M: Writing clauses in the order you think of them.
+@ sql-questions code Beginner p
+Q: Complete the condition that finds rows where `sex` is missing: `WHERE sex ____`
+A: is null
+S: `IS NULL` is the only correct test. `= NULL` is never true.
+M: Comparing with `= NULL`.
+@ sql-questions num Intermediate h
+Q: A table has 10 rows. In 3 of them `x` is NULL, in 4 it is 1 and in 3 it is 2. How many rows does `WHERE x <> 1` return?
+A: 3 ~ 0.01
+C: sqlite3.connect(":memory:").execute("with t(x) as (values (null),(null),(null),(1),(1),(1),(1),(2),(2),(2)) select count(*) from t where x<>1").fetchone()[0]
+S: Only the rows where $x=2$. For the NULL rows the comparison is unknown, so they are left out.
+M: Answering 6 by counting the missing rows as "not 1".
+@ reproducible-work mc Beginner p
+Q: Your result appears with seed 42 but not with seeds 1 to 20. The right conclusion is
+O+ the result depends on random luck and should not be trusted || A real pattern survives a change of seed.
+O- seed 42 is the correct seed || No seed is more correct than another.
+O- report seed 42 for reproducibility || It would be reproducible and misleading.
+O- remove the seed || Then nobody could check the run.
+S: A seed makes a run repeatable. Stability across seeds is evidence.
+M: Confusing "reproducible" with "true".
+@ reproducible-work tf Beginner p
+Q: "If I delete a password from my code and commit again, it is gone from the repository."
+A: false
+S: The old version stays in the history. Treat the password as exposed: change it first, then clean the history.
+M: Thinking a commit replaces the previous one.
+@ reproducible-work mc Beginner h
+Q: Another team repeats your study with *new* participants and finds a similar effect. Your work has been
+O+ replicated || New data, consistent finding.
+O- reproduced || That means the same data and code giving the same numbers.
+O- peer-reviewed || That is an assessment by readers.
+O- validated by a seed || Seeds control random numbers.
+S: Reproduce: same data. Replicate: new data.
+M: Using the two words as synonyms.
+@ joins-and-keys num Intermediate p
+Q: The left table has key A twice and B once. The right table has A three times and C once. How many rows does an inner join on the key return?
+A: 6 ~ 0.01
+C: 2*3+1*0+0*1
+S: A matches $2\times 3=6$ times. B and C have no partner.
+M: Expecting at most as many rows as the larger table.
+@ joins-and-keys mc Intermediate p
+Q: After a left join, the total of a left-table column has grown. The most likely reason is
+O+ some keys appear more than once on the right || Their left rows were repeated.
+O- some keys are missing on the right || A left join keeps such rows once, so the total does not change.
+O- the join was too slow || Speed does not change results.
+O- NULL values were added to the total || SUM ignores NULL.
+S: Test that the right-hand key is unique before joining.
+M: Assuming a left join never changes the left table.
+@ joins-and-keys num Intermediate h
+Q: The left table has 50 rows with unique keys. The right table has unique keys, and 8 of the left keys are missing there. How many rows does a LEFT JOIN return?
+A: 50 ~ 0.01
+C: 42+8
+S: Every left row appears exactly once. The 8 unmatched rows carry NULL on the right.
+M: Answering 42, the inner-join count.
+@ confounding mc Intermediate p
+Q: Coffee drinkers have more heart disease in a survey. Coffee drinkers also smoke more, and smoking raises the risk of heart disease. Smoking is a
+O+ confounder || It is a common cause of the exposure (here through habit) and the outcome.
+O- mediator || That would need coffee to cause smoking.
+O- collider || That would need smoking to be an *effect* of both.
+O- random error || Its influence is systematic.
+S: Compare drinkers and non-drinkers *among people with the same smoking habits*.
+M: Calling every third variable a confounder.
+@ confounding num Advanced p
+Q: The true model is $Y=2X+3Z$ and $\delta = \operatorname{Cov}(X,Z)/\operatorname{Var}(X) = 0.5$. If $Z$ is left out, what slope on $X$ does a large sample give?
+A: 3.5 ~ 0.0001
+C: 2+3*.5
+S: $\tilde\beta = \beta+\gamma\delta = 2 + 3\times 0.5 = 3.5$.
+M: Expecting 2 because "regression finds the true slope".
+@ confounding multi Advanced h
+Q: You want the *total* effect of $X$ on $Y$. Which variables should you leave out of the adjustment?
+O+ A mediator on the path $X\to M\to Y$ || Adjusting removes part of the effect.
+O- A common cause of $X$ and $Y$ || This is what you must adjust for.
+O+ A common effect of $X$ and $Y$ || Conditioning on a collider creates an association.
+O- A confounder that was measured before treatment || Adjust for it.
+S: Adjust for common causes. Leave mediators and colliders alone.
+M: "More controls are always better."
+@ difference-in-differences num Advanced p
+Q: Treated group: 20 before, 29 after. Comparison group: 15 before, 19 after. What is the difference-in-differences estimate?
+A: 5 ~ 0.0001
+C: (29-20)-(19-15)
+S: $(29-20)-(19-15) = 9-4 = 5$.
+M: Comparing the after values only, $29-19=10$.
+@ difference-in-differences mc Advanced p
+Q: Which assumption does difference-in-differences need most?
+O+ Without the policy, both groups' averages would have changed by the same amount || This is parallel trends.
+O- Both groups start at the same level || Different levels are allowed.
+O- The groups are the same size || Not needed.
+O- The policy was assigned by lottery || That would help, but the method exists for cases where it was not.
+S: The comparison group's change stands in for the treated group's missing counterfactual change.
+M: Checking for equal levels instead of equal trends.
+@ difference-in-differences tf Advanced h
+Q: "Parallel lines in the years before the policy prove the parallel-trends assumption."
+A: false
+S: The assumption concerns what would have happened *after* the policy without it, which is never observed. Parallel earlier trends make it more believable, not certain.
+M: Treating a supporting check as a proof.
+@ research-questions mc Foundation p
+Q: "How accurately can we guess next month's electricity use from this month's weather?" is mainly
+O+ predictive || It asks about accuracy on cases not yet seen.
+O- causal || It does not ask what would happen if someone changed the weather.
+O- descriptive || It goes beyond describing existing data.
+O- explanatory || It does not ask through which steps the two are linked.
+S: Look for the promise in the question. Here the promise is accuracy.
+M: Calling every question with two variables causal.
+@ research-questions open Foundation p
+Q: Rewrite "Is social media bad for students?" as an answerable question. Name the unit, population, measures, place and period.
+A: rubric
+S: One example: "Among first-year students at one named university in autumn 2027, how is daily time on social media (from phone logs) associated with hours of sleep (from a diary)?" Unit: a student. The question is associational and claims nothing about cause.
+M: Keeping a judgment word such as "bad" that no column can measure.
+R: Names one unit (what is a row?) ;; Limits the population ;; Turns each idea into something measurable ;; Gives place and period ;; The verb matches what the data could show
+@ research-questions tf Beginner h
+Q: "A question is well formed if some result would make you say your expectation was wrong."
+A: true
+S: If no possible result could count against your expectation, the data cannot answer the question. This is necessary, though a testable question may still be vague or unimportant.
+M: Preferring questions that every result will confirm.
+@ study-design mc Intermediate p
+Q: Volunteers are assigned to two diets by coin toss. The results can support
+O+ a causal statement about people like these volunteers || Assignment was random, sampling was not.
+O- a causal statement about all adults || The volunteers were not a random sample of adults.
+O- only an association || Random assignment supports more than that.
+O- nothing, because they volunteered || Volunteering limits generalizing. It does not break the comparison.
+S: Assignment gives "because". Sampling gives "for whom".
+M: Mixing up random sampling and random assignment.
+@ study-design tf Intermediate p
+Q: "Random assignment guarantees that the two groups have the same average age."
+A: false
+S: It makes them equal *on average over many randomizations*. One trial can be unbalanced by chance, and the statistical uncertainty takes account of that.
+M: Reading "balanced in expectation" as "identical".
+@ study-design open Intermediate h
+Q: A gym says members who bought personal training lost more weight than others, so training works. Propose a study that would test this, and name one weakness it still has.
+A: rubric
+S: Randomly offer free personal training to half of a list of members who all said they want it, weigh everyone at the start and after 12 weeks with staff who do not know the groups, and compare the groups as assigned. It still speaks only for motivated members of one gym, and people cannot be blinded to having a trainer.
+M: Comparing buyers with non-buyers in a bigger sample. Size does not remove self-selection.
+R: Uses random assignment ;; Defines the outcome and when it is measured ;; Compares groups as assigned ;; Names a real remaining weakness and its likely direction
+@ reading-papers mc Intermediate p
+Q: An abstract says: "The drug halved the risk (from 2 in 10,000 to 1 in 10,000)." The most useful reading is
+O+ the absolute reduction is 1 in 10,000 || Relative figures hide how rare the outcome is.
+O- the drug helps half of the patients || About 1 in 10,000 benefits.
+O- the risk falls by 50 percentage points || The fall is 0.01 percentage points.
+O- the result must be significant || Nothing about uncertainty is reported.
+C: abs((2-1)/10000-0.0001) < 1e-12
+S: Always ask: half of what?
+M: Being impressed by a relative change without the baseline.
+@ reading-papers mc Intermediate p
+Q: A paper lists 24 outcomes and highlights the one with $p=0.04$. What should you look for first?
+O+ Whether that outcome was named as primary before the data were seen || With 24 tests at 5%, about one false alarm is expected when nothing is going on.
+O- Whether the journal is famous || Prestige does not fix multiple testing.
+O- Whether $p$ rounds to 0.05 || Rounding is not the problem.
+O- Whether the authors agree with each other || Not relevant.
+C: abs(24*0.05-1.2) < 1e-9
+S: A registered plan or an earlier protocol answers this.
+M: Judging the highlighted result as if it were the only one.
+@ reading-papers open Intermediate h
+Q: "Children in homes with more books have larger vocabularies (r = 0.45). Parents should buy more books." In three or four sentences, separate the result from the claim.
+A: rubric
+S: The result is an association between the number of books and vocabulary among the children studied. The advice assumes that books cause the difference. Homes with many books may also differ in parents' education, income or reading habits, and any of these could influence vocabulary. A study that gave books to randomly chosen families would test the advice.
+M: Rejecting the correlation itself. The number may be right even when the advice does not follow.
+R: States the result without causal words ;; Identifies the causal claim ;; Names at least one plausible confounder ;; Suggests evidence that would test the claim
+@ honest-charts num Beginner p
+Q: A bar chart's axis starts at 90. Bars show 95 and 100. How many times as tall does the second bar look?
+A: 2 ~ 0.001
+C: (100-90)/(95-90)
+S: $(100-90)/(95-90) = 2$. The true ratio is 1.05.
+M: Believing that labeled axes cancel the visual effect.
+@ honest-charts mc Beginner p
+Q: You want readers to compare 12 countries on one number. Which chart is easiest to read accurately?
+O+ Dots or bars on one common scale, sorted || Position along a common scale is judged best.
+O- A pie with 12 slices || Angles are hard to compare, and the numbers may not be parts of a whole.
+O- Circles whose area shows the value || Areas are judged poorly.
+O- A map colored by value || Good for *where*, weak for *how much*.
+S: Encode the main comparison by position.
+M: Choosing the chart that looks most interesting.
+@ honest-charts tf Beginner h
+Q: "Every chart axis must start at zero."
+A: false
+S: Bars must, because length encodes the value. Line charts and dot plots encode by position, so they may use a range that fits the data, clearly labeled.
+M: Turning a rule about bars into a rule about everything.
+@ reporting-results mc Intermediate p
+Q: Which sentence reports a result best?
+O+ Trained staff made 1.8 fewer errors a week (95% CI 0.6 to 3.0) || Direction, size, units and uncertainty.
+O- Training was highly significant (p < 0.01) || It gives neither size nor units.
+O- Training had a huge impact on errors || It gives an opinion and no number.
+O- Errors differed between groups || It omits direction and size.
+S: Direction, size with units, uncertainty, and who.
+M: Letting the p-value stand in for the finding.
+@ reporting-results mc Intermediate p
+Q: An estimate is 12.3847 with a 95% interval from 9.1 to 15.7. How should it be reported?
+O+ 12.4 (95% CI 9.1 to 15.7) || The digits match the uncertainty.
+O- 12.3847 || It suggests a precision the interval contradicts.
+O- 12 ± 3.3847 || Mixed precision, and unclear whether that is a standard error or a half-width.
+O- Between 9 and 16, so nothing is known || The interval rules out a great deal.
+S: Digits are claims about precision.
+M: Copying every digit the software prints.
+@ reporting-results open Intermediate h
+Q: Rewrite as a limitation that helps the reader: "A limitation of our study is that we used an online survey."
+A: rubric
+S: One example: "We recruited online, so people without regular internet access, who tend to be older and poorer, are missing. Because they probably use the service less, our estimate of average use is likely to be too high."
+M: Listing a weakness without saying what it does to the answer.
+R: Says who or what is affected ;; Says in which direction the result may be wrong ;; Says how much it matters for the conclusion
+@ emissions-decomposition num Intermediate p
+Q: Population grows by 10%, income per person by 20%, and CO₂ per unit of GDP falls by 25%. By what percentage do emissions change? (Use a minus sign for a fall.)
+A: -1 ~ 0.05
+C: (1.1*1.2*.75-1)*100
+S: $1.10\times 1.20\times 0.75 = 0.99$, a fall of 1%.
+M: Adding the percentages: $10+20-25 = +5$.
+@ emissions-decomposition mc Intermediate p
+Q: The identity $C = P\times\frac GP\times\frac CG$ is true by definition. Therefore it
+O+ shows where a change sits but not why it happened || It is accounting.
+O- proves that income causes emissions || An identity holds whatever causes what.
+O- is useless || It directs attention to the factor that moved.
+O- needs a large sample || It is exact for one country.
+S: Causal claims need evidence from outside the identity.
+M: Reading a share of a change as an effect.
+@ emissions-decomposition num Advanced h
+Q: Emissions go from 100 to 60 while population rises by 20% and income per person does not change. By what factor did CO₂ per unit of GDP change?
+A: 0.5 ~ 0.0001
+C: .6/1.2
+S: $0.6 = 1.2\times 1\times f$, so $f=0.5$: carbon intensity halved.
+M: Answering 0.6 and ignoring population growth.
+@ temperature-trend num Intermediate p
+Q: A trend is 0.021 °C per year. How much warming is that over 45 years, in °C? Give two decimals.
+A: 0.95 ~ 0.006
+C: .021*45
+S: $0.021\times 45 = 0.945$, which rounds to 0.95 (or 0.94).
+M: Quoting the per-decade figure as the total.
+@ temperature-trend num Advanced p
+Q: Residuals have lag-one autocorrelation 0.6. By what factor should the naive standard error of the trend be multiplied, approximately?
+A: 2 ~ 0.01
+C: math.sqrt(1.6/.4)
+S: $\sqrt{(1+0.6)/(1-0.6)} = \sqrt 4 = 2$.
+M: Multiplying by $1+\rho = 1.6$.
+@ temperature-trend tf Intermediate h
+Q: "The trend over the last seven years is not significant, so warming has stopped."
+A: false
+S: Seven noisy, related years carry little information. The interval may include both zero and the long-term rate, so the window cannot tell the two apart.
+M: Reading low power as evidence of no change.
+@ research-portfolio mc Beginner p
+Q: What should the first lines of a project README tell the reader?
+O+ The question and what you found || That is what a visitor wants to know.
+O- The list of libraries || Useful later, for running the code.
+O- Your full CV || It belongs elsewhere.
+O- An apology for unfinished work || State limits plainly, after the finding.
+S: Question, finding, data, method, limits, how to run.
+M: Describing tools instead of ideas.
+@ research-portfolio tf Beginner p
+Q: "Choosing the break year that gives the biggest difference and then running an ordinary t-test at that year gives a fair p-value."
+A: false
+S: The search over many years makes large differences easy to find by chance. The test must repeat the search, for example inside a permutation test.
+M: Forgetting that looking is part of the analysis.
+@ research-portfolio open Beginner h
+Q: Write the QUESTION, FINDING and LIMITS lines for any small analysis you have done, or for the penguin analysis in the Python lesson.
+A: rubric
+S: Example. QUESTION: Do male and female Palmer penguins differ in body mass? FINDING: Males were heavier in all three species, by about 410 to 810 g on average. LIMITS: 11 birds without a recorded sex were left out, and no uncertainty was calculated.
+M: Writing a finding that is only a topic, such as "analysis of penguin mass".
+R: The question ends with a question mark and can be answered ;; The finding contains a number with a unit ;; The limit says what could be wrong
+@ diag:maths num Foundation d
+Q: If $y = 7 + 3x$, what is $y$ when $x = 4$?
+A: 19 ~ 0.001
+C: 7+3*4
+S: $7+12=19$.
+M: Adding before multiplying.
+@ diag:maths num Beginner d
+Q: Solve $2^x = 32$.
+A: 5 ~ 0.001
+C: math.log2(32)
+S: $2^5=32$.
+M: Dividing 32 by 2.
+@ diag:maths mc Intermediate d
+Q: The derivative of $x^2$ at $x=5$ is
+O+ 10 || $2x$ at 5.
+O- 25 || That is the value, not the slope.
+O- 5 || The factor 2 is missing.
+O- I have not learned this yet || Thank you. That helps to place you.
+C: 2*5 == 10
+S: $\frac{d}{dx}x^2 = 2x$.
+M: Mixing up a function and its slope.
+@ diag:statistics mc Foundation d
+Q: Values: 2, 3, 3, 4, 88. Which describes a typical value better?
+O+ The median, 3 || One extreme value drags the mean to 20.
+O- The mean, 20 || Four of the five values are far below 20.
+O- The maximum, 88 || It is the least typical value.
+O- I am not sure || Thank you. That helps to place you.
+C: np.median([2,3,3,4,88]) == 3 and np.mean([2,3,3,4,88]) == 20
+S: The median resists extreme values.
+M: Using the mean by habit.
+@ diag:statistics num Beginner d
+Q: A bag has 3 red and 7 blue balls. What is the probability of drawing red?
+A: 0.3 ~ 0.001
+C: 3/10
+S: $3/10$.
+M: Dividing red by blue.
+@ diag:statistics mc Intermediate d
+Q: A very small p-value tells you that
+O+ the data would be surprising if the null model were true || This is what it measures.
+O- the effect is large || It depends on sample size too.
+O- the null hypothesis has a very small probability || It is not a probability of the hypothesis.
+O- I have not learned this yet || Thank you. That helps to place you.
+S: It is a statement about data under a model.
+M: Reversing the condition.
+@ diag:programming mc Foundation d
+Q: In Python, what does `len([4, 7, 9])` return?
+O+ 3 || The number of elements.
+O- 20 || That is the sum.
+O- 9 || That is the last (and largest) element.
+O- I have not used Python || Thank you. That helps to place you.
+C: len([4,7,9]) == 3
+S: `len` counts elements.
+M: Confusing length with sum.
+@ diag:programming mc Beginner d
+Q: Which SQL clause combines rows into groups?
+O+ GROUP BY || Yes.
+O- ORDER BY || That sorts.
+O- WHERE || That filters rows.
+O- I have not used SQL || Thank you. That helps to place you.
+S: `GROUP BY` forms the groups that `COUNT` and `AVG` work on.
+M: Mixing up sorting and grouping.
+@ diag:research mc Foundation d
+Q: Which question could be answered with data?
+O+ Did average commute time differ between two named cities in 2025? || Unit, measure, place and period are clear.
+O- Are cities good? || "Good" has not been defined.
+O- Why is commuting always terrible? || The answer is already inside the question.
+O- I am not sure || Thank you. That helps to place you.
+S: Look for something measurable, a place and a period.
+M: Preferring big questions to answerable ones.
+@ diag:research mc Beginner d
+Q: People who own running shoes have lower blood pressure. The safest conclusion is that
+O+ the two go together among these people || That is all an observation of this kind shows.
+O- buying running shoes lowers blood pressure || People who run differ in many ways.
+O- high blood pressure prevents shopping || Nothing suggests this.
+O- I am not sure || Thank you. That helps to place you.
+S: An association may have many explanations.
+M: Turning "goes with" into "causes".

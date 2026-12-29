@@ -1,0 +1,28 @@
+name: Daily verification
+# 07:11 UTC is 2:11 in the morning in New York (3:11 in summer). Nothing here changes the site.
+on:
+  schedule: [{ cron: "11 7 * * *" }]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: daily }
+defaults: { run: { shell: bash } }
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with: { python-version: "3.13", cache: pip }
+      - run: npm ci --no-audit --no-fund && pip install -q -r requirements.txt
+      - name: Answer keys, formulas, daily tasks and laboratories
+        run: python3 validation/compile_questions.py && python3 validation/compile_content.py && npm test
+      - name: Live site and Datawise links
+        run: node scripts/live_check.mjs https://sahiljangra12.github.io/bodh-foundry/
+      - name: Code examples and references (Sundays, or started by hand)
+        if: ${{ !cancelled() }}
+        run: |
+          if [ "$(date -u +%u)" = 7 ] || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then python3 validation/run_examples.py --check && node validation/run_r.mjs --check && python3 validation/check_references.py; fi

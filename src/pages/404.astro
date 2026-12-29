@@ -1,0 +1,4 @@
+---
+import Base from '../layouts/Base.astro'; import { u } from '../lib/content';
+---
+<Base title="Page not found" desc="This address does not exist." noindex><div class="wrap"><div class="head"><h1>There is nothing at this address</h1><p class="lead">The page may have moved, or the link may have a typing error.</p><div class="row" style="margin-top:1.5rem"><a class="btn solid" href={u()}>Go to the homepage</a><a class="btn" href={u('courses/')}>Browse courses</a></div></div></div></Base>

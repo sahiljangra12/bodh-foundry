@@ -1,0 +1,269 @@
+{
+ "source": "https://github.com/sahiljangra12/stats-you-can-see",
+ "commit": "1032c2f1bea92c19a9487b310fdc283981267e27",
+ "read": "2026-12-29",
+ "site": "https://learn.sahillab.com/",
+ "episodes": [
+  {
+   "n": 1,
+   "title": "Population and sample",
+   "url": "https://learn.sahillab.com/episodes/1/",
+   "description": "How can 2.4 million answers be wrong? A documentary, 50,093 football matches to sample, real research, and code in Python, R and Excel.",
+   "film": true,
+   "lesson": "sampling-clt",
+   "note": "Two different things vary: the data, and the average of a sample. The film shows why a huge sample can still mislead."
+  },
+  {
+   "n": 2,
+   "title": "Mean and median",
+   "url": "https://learn.sahillab.com/episodes/2/",
+   "description": "Two honest averages that can disagree. A documentary about the average man, numbers you can drag, real research on world income, and code in Python, R and Excel.",
+   "film": true,
+   "lesson": "describing-data",
+   "note": "Practise saying what each average throws away."
+  },
+  {
+   "n": 3,
+   "title": "Variance and standard deviation",
+   "url": "https://learn.sahillab.com/episodes/3/",
+   "description": "How spread out is normal? The one-page memo that changed factories, numbers you can drag, real research on life expectancy, and code in Python, R and Excel.",
+   "film": true,
+   "lesson": "describing-data",
+   "note": "Work a standard deviation by hand and see why the divisor is n − 1."
+  },
+  {
+   "n": 4,
+   "title": "Skew and outliers",
+   "url": "https://learn.sahillab.com/episodes/4/",
+   "description": "Outliers, skew and the box rule. The true story of the ozone hole, numbers you can drag, real research on carbon dioxide, and code in Python, R and Excel.",
+   "film": true,
+   "lesson": "describing-data",
+   "note": "Move a single point in the lab and watch what it does to a line and to a mean."
+  },
+  {
+   "n": 5,
+   "title": "Probability",
+   "url": "https://learn.sahillab.com/episodes/5/",
+   "description": "What a probability really promises. The night of 26 blacks, a roulette wheel to spin, real research on home advantage, and code in Python, R and Excel.",
+   "film": true,
+   "lesson": "conditional-probability",
+   "note": "Go one step further: what happens to a probability when you learn something."
+  },
+  {
+   "n": 6,
+   "title": "Bayes’ rule",
+   "url": "https://learn.sahillab.com/episodes/6/",
+   "description": "What new evidence really means. The search for the submarine Scorpion, a test you can adjust, real research on the Titanic, and code in Python, R and Excel.",
+   "film": true,
+   "lesson": "bayes-rule",
+   "note": "The same rule with natural frequencies and with odds."
+  },
+  {
+   "n": 7,
+   "title": "Expected value",
+   "url": "https://learn.sahillab.com/episodes/7/",
+   "description": "Is the bet worth it? How a mathematician and Voltaire beat the Paris lottery, a gamble you can price, real research on car insurance, and code in Python, R and Excel.",
+   "film": true,
+   "lesson": "expected-value",
+   "note": "Why an insurer can promise what a single customer cannot."
+  },
+  {
+   "n": 8,
+   "title": "Binomial and Poisson",
+   "url": "https://learn.sahillab.com/episodes/8/",
+   "description": "Counting successes and surprises. The flying bombs of London, a map you can fill with random points, real research on football goals, and code in Python, R and Excel.",
+   "film": true,
+   "lesson": "distributions",
+   "note": "Match the story to the distribution before touching a formula."
+  },
+  {
+   "n": 9,
+   "title": "Normal distribution and z-scores",
+   "url": "https://learn.sahillab.com/episodes/9/",
+   "description": "The bell curve and your place in it. Quetelet’s soldiers, a slider on the real data, research on penguins, and code in Python, R and Excel.",
+   "film": true,
+   "lesson": "distributions",
+   "note": "Check whether real flipper lengths follow the curve."
+  },
+  {
+   "n": 10,
+   "title": "The law of large numbers",
+   "url": "https://learn.sahillab.com/episodes/10/",
+   "description": "Why averages settle and why luck is never paid back. John Kerrich’s ten thousand coin tosses, a coin you can bend, 50,093 football matches, and code in Python, R and Excel.",
+   "film": true,
+   "lesson": "expected-value",
+   "note": "See the average settle while single outcomes stay wild."
+  },
+  {
+   "n": 11,
+   "title": "The central limit theorem",
+   "url": "https://learn.sahillab.com/episodes/11/",
+   "description": "Why averages make a bell. Galton’s board in motion, incomes of 142 countries, and code in Python, R and Excel with loans, houses and rain.",
+   "film": true,
+   "lesson": "sampling-clt",
+   "note": "Follow the skew of the averages as the sample grows."
+  },
+  {
+   "n": 12,
+   "title": "Standard error and confidence intervals",
+   "url": "https://learn.sahillab.com/episodes/12/",
+   "description": "How sure is your number? Cavendish’s 29 measurements of the Earth, one hundred confidence intervals, a real race with 8,636 runners, and code in Python, R and Excel.",
+   "film": true,
+   "lesson": "confidence-intervals",
+   "note": "Measure the coverage of the method yourself."
+  },
+  {
+   "n": 13,
+   "title": "Is thirty enough?",
+   "url": "https://learn.sahillab.com/episodes/13/",
+   "description": "Small samples and the t distribution. William Gosset, the brewer who signed as Student, a curve you can shape, a test with real penguins and loans, and code in Python, R and Excel.",
+   "film": true,
+   "lesson": "confidence-intervals",
+   "note": "The t distribution in a full worked example."
+  },
+  {
+   "n": 14,
+   "title": "The bootstrap",
+   "url": "https://learn.sahillab.com/episodes/14/",
+   "description": "How sure are you when there is no formula? Efron’s bootstrap with fifteen law schools, a resampling machine you can operate, the sleep of 83 mammals, and code in Python, R and Excel.",
+   "film": true,
+   "lesson": "bootstrap",
+   "note": "Bootstrap a median food share from 1857, and learn when the method fails."
+  },
+  {
+   "n": 15,
+   "title": "What a p-value really says",
+   "url": "https://learn.sahillab.com/episodes/15/",
+   "description": "The p-value without the myths. Eight cups of tea to taste, seventy ways to guess, the first great drug trial of 1948, and code in Python, R and Excel.",
+   "film": true,
+   "lesson": "hypothesis-tests",
+   "note": "Build a p-value by shuffling, without a formula."
+  },
+  {
+   "n": 16,
+   "title": "t-tests and A/B tests",
+   "url": "https://learn.sahillab.com/episodes/16/",
+   "description": "Is the difference real? James Lind and the scurvy trial, a test you can adjust, 5,748 children in small and large classes, and code in Python, R and Excel.",
+   "film": true,
+   "lesson": "study-design",
+   "note": "What a coin toss does that a large sample cannot."
+  },
+  {
+   "n": 17,
+   "title": "Errors and power",
+   "url": "https://learn.sahillab.com/episodes/17/",
+   "description": "Two ways to be wrong, and how to avoid both. The polio vaccine trial of 1954, a power picture you can move, one hundred imaginary trials, and code in Python, R and Excel.",
+   "film": true,
+   "lesson": "statistical-power",
+   "note": "Plan a sample size, and see why small successes exaggerate."
+  },
+  {
+   "n": 18,
+   "title": "Maximum likelihood",
+   "url": "https://learn.sahillab.com/episodes/18/",
+   "description": "Which answer makes my data least surprising? Counting German tanks, a likelihood hill you can climb with 1,000 real earthquakes, and code in Python, R and Excel.",
+   "film": true,
+   "lesson": "distributions",
+   "note": "Compare a model with data before trusting its best-fitting parameter."
+  },
+  {
+   "n": 19,
+   "title": "Bayesian updating",
+   "url": "https://learn.sahillab.com/episodes/19/",
+   "description": "How far should this evidence move me? Turing’s decibans, a belief you can update shot by shot, a medical trial with 90 patients, and code in Python, R and Excel.",
+   "film": true,
+   "lesson": "bayes-rule",
+   "note": "Update with likelihood ratios, step by step."
+  },
+  {
+   "n": 20,
+   "title": "Correlation is not causation",
+   "url": "https://learn.sahillab.com/episodes/20/",
+   "description": "Why two things that move together may have nothing to do with each other. Cholera in London, a game to train your eye, health and wealth in 101 countries, and code in Python, R and Excel.",
+   "film": true,
+   "lesson": "confounding",
+   "note": "Draw the graph behind a misleading association."
+  },
+  {
+   "n": 21,
+   "title": "Linear regression",
+   "url": "https://learn.sahillab.com/episodes/21/",
+   "description": "Draw the best line through any cloud and read it correctly. Galton’s families, squares you can shrink by hand, stopping distances of cars, and code in Python, R and Excel.",
+   "film": true,
+   "lesson": "linear-regression",
+   "note": "Derive the slope and try to beat it by hand."
+  },
+  {
+   "n": 22,
+   "title": "Multiple regression",
+   "url": "https://learn.sahillab.com/episodes/22/",
+   "description": "Hold everything else still and see what one thing does. Berkeley 1973, Simpson’s paradox in penguins, 420 school districts, and code in Python, R and Excel.",
+   "film": true,
+   "lesson": "confounding",
+   "note": "Calculate the bias left by a missing variable, and learn when not to adjust."
+  },
+  {
+   "n": 23,
+   "title": "Residuals",
+   "url": "https://learn.sahillab.com/episodes/23/",
+   "description": "What a model cannot explain is often the most interesting part. The discovery of Neptune, 176 years of temperature, Scottish hill races with one impossible time, and code in Python, R and Excel.",
+   "film": true,
+   "lesson": "temperature-trend",
+   "note": "Let the residuals tell you how sure you may be."
+  },
+  {
+   "n": 24,
+   "title": "Overfitting and cross-validation",
+   "url": "https://learn.sahillab.com/episodes/24/",
+   "description": "A model that fits perfectly may have learned nothing. Google Flu Trends, curves you can bend, a crash helmet test, and code in Python, R and Excel.",
+   "film": true,
+   "lesson": "overfitting",
+   "note": "Split error into bias, variance and noise."
+  },
+  {
+   "n": 25,
+   "title": "Ridge and lasso",
+   "url": "https://learn.sahillab.com/episodes/25/",
+   "description": "Too many possible causes and too few cases. The leukaemia genes of 1999, a machine that finds false suspects, 442 people with diabetes, and code in Python, R and Excel.",
+   "film": true,
+   "lesson": "overfitting",
+   "note": "See why accepting some bias can lower the total error. The regularization lab continues from there."
+  },
+  {
+   "n": 26,
+   "title": "Logistic regression",
+   "url": "https://learn.sahillab.com/episodes/26/",
+   "description": "How to predict the chance of a yes. The Challenger data, an S curve you can fit by hand, 4,870 job applications, and code in Python, R and Excel.",
+   "film": true,
+   "lesson": "classification-metrics",
+   "note": "From a probability to a decision: choosing the threshold."
+  },
+  {
+   "n": 27,
+   "title": "Classification metrics",
+   "url": "https://learn.sahillab.com/episodes/27/",
+   "description": "Why 99% accuracy can be worthless. Radar operators, precision and recall, a threshold you can move, cancer cells, and code in Python, R and Excel.",
+   "film": true,
+   "lesson": "classification-metrics",
+   "note": "Precision, recall and the price of each mistake."
+  },
+  {
+   "n": 28,
+   "title": "Poisson regression and generalised linear models",
+   "url": "https://learn.sahillab.com/episodes/28/",
+   "description": "Counting accidents, fish and articles. The Prussian horse kicks, an army you must tell from pure chance, and code in Python, R and Excel.",
+   "film": true,
+   "lesson": "distributions",
+   "note": "When counts vary more than a Poisson allows."
+  },
+  {
+   "n": 29,
+   "title": "Neural networks",
+   "url": "https://learn.sahillab.com/episodes/29/",
+   "description": "What is inside a neural network? The perceptron of 1958, a network you can train yourself, one that reads your handwriting, and code in Python, R and Excel.",
+   "film": true,
+   "lesson": "neural-networks",
+   "note": "Prove that one neuron cannot learn XOR, then train eight that can."
+  }
+ ]
+}

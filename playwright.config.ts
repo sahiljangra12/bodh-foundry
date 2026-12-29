@@ -1,0 +1,5 @@
+import { defineConfig, devices } from '@playwright/test';
+const launchOptions = process.env.CHROME ? { executablePath: process.env.CHROME } : {}, all = !!process.env.ALL_BROWSERS;
+export default defineConfig({ testDir: 'tests/e2e', fullyParallel: true, workers: process.env.CI ? 3 : 2, retries: process.env.CI ? 1 : 0, timeout: 60000, reporter: process.env.CI ? [['list'], ['json', { outputFile: 'test-results/e2e.json' }]] : 'line',
+  use: { baseURL: process.env.LIVE_URL ?? 'http://localhost:4390/bodh-foundry/', reducedMotion: 'reduce', trace: 'retain-on-failure' }, webServer: process.env.LIVE_URL ? undefined : { command: 'node scripts/serve.mjs 4390', url: 'http://localhost:4390/bodh-foundry/', reuseExistingServer: true },
+  projects: [{ name: 'desktop', use: { ...devices['Desktop Chrome'], channel: undefined, launchOptions } }, { name: 'phone', use: { ...devices['Pixel 7'], launchOptions }, grepInvert: /@desktop/ }, ...(all ? [{ name: 'iphone', use: { ...devices['iPhone 15'] }, grep: /@smoke/ }, { name: 'firefox', use: { ...devices['Desktop Firefox'] }, grep: /@smoke/ }] : [])] });

@@ -1,0 +1,138 @@
+absolute risk | The probability of an outcome, on its own scale. | "2 in 10,000" is an absolute risk. | relative risk
+accuracy | The share of all predictions that are correct. | A program that always says "no" is 98% accurate when 2% are cases. | precision
+activation function | The bend applied to a neuron's weighted sum. | ReLU keeps positive values and turns negative ones into zero. | loss function
+anomaly | A difference from a chosen reference value or period. | 1.2 °C above the 1951–1980 average. | outlier
+association | Two variables whose values are related in some way. | Taller people tend to weigh more. | causation
+autocorrelation | Correlation between a series and its own earlier values. | A warm year tends to follow a warm year. | correlation
+backpropagation | Computing gradients layer by layer, backwards, with the chain rule. | It tells each weight how it contributed to the error. | gradient descent
+base rate | How common something is before you see any evidence about the case. | 1 in 100 parts is faulty. | sensitivity
+Bayes' rule | The rule for updating a probability with new evidence. | A positive test raises 2% to 27%. | conditional probability
+bias (of an estimator) | The difference between an estimator's average and the true value. | A scale that always reads 2 kg too much. | variance
+binomial distribution | The number of successes in a fixed number of independent tries with equal probability. | Heads in 10 tosses. | Poisson distribution
+blinding | Keeping people unaware of who received which treatment. | The person scoring the exam does not know the group. | randomization
+bootstrap | Estimating uncertainty by resampling the data with replacement. | Resample 235 households 10,000 times. | cross-validation
+calibration | Agreement between predicted probabilities and what happens. | It rains on 70% of the days given a 70% chance. | accuracy
+causal graph | A diagram with arrows from causes to effects. | species → bill length | flow chart
+causation | Changing one thing would change another. | Moving a switch turns on the light. | association
+central limit theorem | The mean of many independent draws with finite variance is approximately normally distributed. | Averages of 50 skewed values look bell-shaped. | law of large numbers
+centroid | The average position of a group of points. | K-means moves each center to its centroid. | median
+clustering | Grouping observations by similarity without labels. | Sorting wines by their chemistry. | classification
+coefficient | The number multiplying a variable in a model. | In y = 3 + 2x the coefficient of x is 2. | correlation
+collider | A variable caused by two others. | Fame, caused by talent and by looks. | confounder
+conditional probability | A probability among the cases that satisfy a condition. | P(rain | dark clouds). | joint probability
+confidence interval | A range from a method that captures the true value in a stated share of repeated samples. | 3,627 to 3,774 g. | credible interval
+confounder | A common cause of the two variables being compared. | Heat raises ice-cream sales and swimming. | mediator
+confusion matrix | A table of predictions against the truth. | TP, FP, FN and TN. | correlation matrix
+control group | The group that does not receive the treatment under study. | Pupils taught by the usual method. | control variable
+convergence | Settling towards a fixed value as steps continue. | 5, 4, 3.2, 2.56 heads for 0. | divergence
+correlation | A number from −1 to 1 for the strength of a straight-line relationship. | r = 0.91 | slope
+counterfactual | What would have happened under a different condition. | This patient, untreated. | prediction
+covariance | The average product of two variables' deviations from their means. | Positive when both tend to be high together. | correlation
+covariance matrix | A table of variances and covariances for several variables. | Its largest eigenvector is the first principal axis. | confusion matrix
+coverage | The share of repeated intervals that contain the true value. | 952 of 1,000 intervals. | confidence level
+credible interval | A range that contains the parameter with a stated probability, given a prior and the data. | A Bayesian "95% probability" range. | confidence interval
+cross-validation | Repeatedly training on part of the data and testing on the rest. | 10 folds. | bootstrap
+data dictionary | A list of variables with meaning, units and codes. | hs_grad: percent of adults, 2009. | schema
+data leakage | Information from the test data reaching the training process. | Scaling before splitting. | overfitting
+degrees of freedom | The number of values free to vary once the estimates are fixed. | n − 1 for a standard deviation. | sample size
+density | A curve whose area gives probability. | The bell curve. | probability
+dependent variable | The variable a model describes or predicts. Also called outcome. | Body mass. | independent variable
+derivative | The slope of a function at a point. | The derivative of x² at 3 is 6. | average rate
+determinant | The factor by which a matrix changes signed area or volume. | 6 means areas grow sixfold. | eigenvalue
+difference-in-differences | Comparing the change in a treated group with the change in a comparison group. | (112 − 100) − (85 − 80) | before-and-after comparison
+distribution | The possible values of a variable and how probability is spread over them. | Binomial, normal. | dataset
+domain | The set of inputs for which a function is defined or supported. | Flippers from 172 to 231 mm. | range
+ecological fallacy | Drawing conclusions about individuals from group data. | From states to people. | Simpson's paradox
+effect size | How large a difference or relationship is. | 1.8 fewer errors a week. | p-value
+eigenvector | A direction that a matrix stretches without turning. | The main axis of a cloud of points. | basis vector
+elasticity | The percentage change in one quantity per 1% change in another. | 1.05% more CO₂ per 1% more income. | slope
+estimator | A rule for calculating an estimate from data. | The sample mean. | estimate
+expected value | The probability-weighted average of the possible outcomes. | An average loss of $48 a phone. | most likely value
+exponential growth | Growth by a constant factor in each period. | 7% a year. | linear growth
+extrapolation | Using a model outside the range of its data. | Predicting mass for a 0 mm flipper. | interpolation
+false negative | A real case that was missed. | Spam in the inbox. | false positive
+false positive | An alarm without a real case. | A genuine letter marked as spam. | false negative
+feature | An input variable of a model. | Mean radius. | label
+fixed effects | A separate intercept for each unit, so that only changes within units are compared. | One intercept per species. | random effects
+function | A rule that gives exactly one output for each input. | Fare from distance. | equation
+gradient | The vector of partial derivatives, pointing towards the steepest increase. | Subtract it to go downhill. | slope
+gradient descent | Minimizing a function by repeated steps against the gradient. | Walking downhill in fog. | backpropagation
+hallucination | Fluent output of an AI system that is not supported by facts. | A reference that does not exist. | typing error
+histogram | Bars showing how many values fall into each interval. | Body mass in 200 g bins. | bar chart
+hypothesis | A statement that evidence could count against. | The two species have the same mean mass. | theory
+imputation | Filling in missing values by a stated rule. | Using a prediction from other variables. | deletion
+independence | Knowing one event or value tells you nothing about the other. | Two separate coin tosses. | mutually exclusive
+intercept | The predicted value when all predictors are zero. | The taxi's starting charge. | slope
+interquartile range | The width of the middle half of the data. | From 10 to 18 is 8. | range
+join | Combining tables by matching key values. | Emissions and electricity by country code. | append
+key | One or more columns that identify each row. | iso_code and year | index
+language model | A model that assigns probabilities to the next token given the text so far. | "the" is followed by "river" with probability 0.4. | search engine
+law of large numbers | The sample mean approaches the expected value as the sample grows. | The share of heads settles near 0.5. | central limit theorem
+learning rate | The size of the step in gradient descent. | 0.1 | gradient
+least squares | Choosing the model that minimizes the sum of squared residuals. | The regression line. | least absolute deviations
+likelihood | The probability (or density) of the data, viewed as a function of the parameter. | Which λ makes these counts most probable? | probability of the hypothesis
+likelihood ratio | How much more probable the evidence is under one hypothesis than under another. | 0.90 / 0.05 = 18 | odds ratio
+literature review | A structured account of what earlier studies found and how. | Grouped by method, not listed one by one. | annotated bibliography
+logarithm | The power to which a base must be raised to give a number. | log₁₀ 1000 = 3 | square root
+matrix | A rectangular table of numbers that represents a linear transformation. | A rotation. | dataset
+mean | The sum divided by the count. | 5 for 2, 4 and 9 | median
+median | The middle value after sorting. | 4 for 2, 4 and 9 | mean
+mediator | A variable on the path from cause to effect. | training → skill → fewer errors | confounder
+missing at random | Missingness depends only on what was observed. | Younger people skip the question. | missing completely at random
+missing not at random | Missingness depends on the missing value itself. | Very high incomes left blank. | missing at random
+model | A simplified description used to understand or predict. | A straight line through points. | reality
+multiple testing | Running many tests, which raises the chance of a false alarm. | 20 tests, 64% chance of at least one. | replication
+neural network | Layers of weighted sums and bends whose weights are learned. | Two hidden neurons can solve XOR. | decision tree
+normal distribution | The symmetric bell-shaped distribution given by its mean and standard deviation. | 68% lies within one σ. | uniform distribution
+null hypothesis | The model, often of no difference, that a test tries to contradict. | Species labels do not matter. | alternative hypothesis
+odds | The probability of an event divided by the probability of its absence. | 3 to 1 is a probability of 0.75. | probability
+operationalization | Turning an idea into something measurable. | "Education" becomes "completed secondary school". | definition
+outlier | A value far from the others that needs an explanation. | 90 minutes among 14s. | error
+overfitting | Fitting noise in the training data that does not appear elsewhere. | A degree-9 curve through 30 points. | underfitting
+p-value | The probability, if the null model holds, of data at least as extreme as those observed. | p = 0.61 | probability of the null
+panel data | The same units observed at several times. | Eight countries, 1990 to 2022. | cross-section
+parallel trends | The assumption that two groups would have changed equally without the treatment. | Needed for difference-in-differences. | equal levels
+parameter | An unknown fixed number that describes a population or model. | The true mean. | statistic
+perplexity | The effective number of equally likely choices a language model faces per token. | 8 | accuracy
+Poisson distribution | Counts of independent events that occur at a constant average rate. | Typing errors per page. | binomial distribution
+population | All the units a question is about. | All adults in a country. | sample
+power | The probability of detecting an effect of a stated size if it exists. | 0.80 | significance level
+precision | The share of alarms that are real. | 40 of 50 alarms. | recall
+preregistration | Recording the plan of a study before seeing the outcomes. | A dated public protocol. | peer review
+principal component | A direction of greatest remaining variance in the data. | The long axis of a cloud. | cluster
+prior | The probability or distribution assumed before seeing the data. | 2% of mail is spam. | posterior
+quartile | A value that cuts sorted data into quarters. | 25% lie below Q1. | quarter of the range
+R-squared | The share of the outcome's variation a model accounts for in the sample. | 0.55 | correlation
+random seed | A starting number that makes pseudo-random results repeatable. | default_rng(42) | random sample
+randomization | Assigning units to groups by chance. | A coin decides who gets the app. | random sampling
+recall | The share of real cases that are found. Also called sensitivity. | 40 of 60 cases. | precision
+regression | Modeling the average of an outcome as a function of other variables. | Poverty from school completion. | correlation
+regularization | Penalizing complexity to reduce overfitting. | Ridge shrinks coefficients. | standardization
+replication | Repeating a study with new data. | Another team finds the same pattern. | reproduction
+reproducibility | Getting the same results from the same data and code. | One command rebuilds the table. | replication
+residual | An observed value minus the predicted one. | +4.7 points for Washington DC. | error term
+sample | The units actually observed. | 342 measured penguins. | population
+sampling distribution | How a statistic varies over repeated samples. | Averages of many samples of 50. | distribution of the data
+sensitivity analysis | Checking how results change when assumptions change. | Repeat it without the largest outlier. | sensitivity
+significance level | The false-alarm rate accepted in advance. | α = 0.05 | p-value
+Simpson's paradox | A pattern in groups that reverses when the groups are pooled. | Bill length and depth in penguins. | ecological fallacy
+skewness | Asymmetry of a distribution. | Incomes have a long right tail. | outlier
+specificity | The share of non-cases correctly left alone. | 930 of 940 | sensitivity
+standard deviation | A typical distance of values from their mean. | 459 g among Adelies. | standard error
+standard error | The standard deviation of an estimate over repeated samples. | 37 g for the mean of 151 birds. | standard deviation
+standardization | Rescaling to mean 0 and standard deviation 1. | Needed before k-means with mixed units. | normal distribution
+statistic | A number calculated from a sample. | The sample median. | parameter
+systematic review | A review that searches, selects and assesses studies by a stated method. | With a published search strategy. | literature review
+t distribution | A bell shape with heavier tails, used when the spread is estimated. | 24 degrees of freedom. | normal distribution
+threshold | The score above which a classifier raises an alarm. | radius > 15 | significance level
+training data | The data used to fit a model. | 160 of 200 rows. | test data
+type I error | Rejecting a null hypothesis that is true. | A false alarm. | type II error
+type II error | Failing to reject a null hypothesis that is false. | A missed effect. | type I error
+unbiased | Correct on average over repeated samples. | s² with n − 1. | accurate every time
+underfitting | A model too simple to capture the pattern. | A straight line through a wave. | overfitting
+unit of observation | What one row of the data stands for. | A state, not a person. | sample size
+validity | Whether a study measures or shows what it claims to. | Does the test measure reading or speed? | reliability
+variable | A quantity or category that can differ between units. | Species, body mass. | constant
+variance | The average squared distance from the mean. | 21 | standard deviation
+vector | An ordered list of numbers, often pictured as an arrow. | (3, 4) | set
+version control | A system that records every change to files and who made it. | Git | backup

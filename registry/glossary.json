@@ -1,0 +1,1433 @@
+[
+{
+"id": "absolute-risk",
+"term": "absolute risk",
+"def": "The probability of an outcome, on its own scale.",
+"example": "\"2 in 10,000\" is an absolute risk.",
+"confused": "relative risk",
+"lessons": [],
+"formula": null
+},
+{
+"id": "accuracy",
+"term": "accuracy",
+"def": "The share of all predictions that are correct.",
+"example": "A program that always says \"no\" is 98% accurate when 2% are cases.",
+"confused": "precision",
+"lessons": [],
+"formula": null
+},
+{
+"id": "activation-function",
+"term": "activation function",
+"def": "The bend applied to a neuron's weighted sum.",
+"example": "ReLU keeps positive values and turns negative ones into zero.",
+"confused": "loss function",
+"lessons": [
+"neural-networks"
+],
+"formula": null
+},
+{
+"id": "anomaly",
+"term": "anomaly",
+"def": "A difference from a chosen reference value or period.",
+"example": "1.2 °C above the 1951–1980 average.",
+"confused": "outlier",
+"lessons": [
+"temperature-trend"
+],
+"formula": null
+},
+{
+"id": "association",
+"term": "association",
+"def": "Two variables whose values are related in some way.",
+"example": "Taller people tend to weigh more.",
+"confused": "causation",
+"lessons": [],
+"formula": null
+},
+{
+"id": "autocorrelation",
+"term": "autocorrelation",
+"def": "Correlation between a series and its own earlier values.",
+"example": "A warm year tends to follow a warm year.",
+"confused": "correlation",
+"lessons": [
+"temperature-trend"
+],
+"formula": "autocorrelation-correction"
+},
+{
+"id": "backpropagation",
+"term": "backpropagation",
+"def": "Computing gradients layer by layer, backwards, with the chain rule.",
+"example": "It tells each weight how it contributed to the error.",
+"confused": "gradient descent",
+"lessons": [
+"neural-networks"
+],
+"formula": null
+},
+{
+"id": "base-rate",
+"term": "base rate",
+"def": "How common something is before you see any evidence about the case.",
+"example": "1 in 100 parts is faulty.",
+"confused": "sensitivity",
+"lessons": [
+"bayes-rule"
+],
+"formula": null
+},
+{
+"id": "bayes-rule",
+"term": "Bayes' rule",
+"def": "The rule for updating a probability with new evidence.",
+"example": "A positive test raises 2% to 27%.",
+"confused": "conditional probability",
+"lessons": [
+"bayes-rule"
+],
+"formula": "bayes-rule"
+},
+{
+"id": "bias-of-an-estimator",
+"term": "bias (of an estimator)",
+"def": "The difference between an estimator's average and the true value.",
+"example": "A scale that always reads 2 kg too much.",
+"confused": "variance",
+"lessons": [
+"overfitting"
+],
+"formula": "omitted-variable-bias"
+},
+{
+"id": "binomial-distribution",
+"term": "binomial distribution",
+"def": "The number of successes in a fixed number of independent tries with equal probability.",
+"example": "Heads in 10 tosses.",
+"confused": "Poisson distribution",
+"lessons": [],
+"formula": null
+},
+{
+"id": "blinding",
+"term": "blinding",
+"def": "Keeping people unaware of who received which treatment.",
+"example": "The person scoring the exam does not know the group.",
+"confused": "randomization",
+"lessons": [
+"study-design"
+],
+"formula": null
+},
+{
+"id": "bootstrap",
+"term": "bootstrap",
+"def": "Estimating uncertainty by resampling the data with replacement.",
+"example": "Resample 235 households 10,000 times.",
+"confused": "cross-validation",
+"lessons": [
+"bootstrap"
+],
+"formula": null
+},
+{
+"id": "calibration",
+"term": "calibration",
+"def": "Agreement between predicted probabilities and what happens.",
+"example": "It rains on 70% of the days given a 70% chance.",
+"confused": "accuracy",
+"lessons": [],
+"formula": null
+},
+{
+"id": "causal-graph",
+"term": "causal graph",
+"def": "A diagram with arrows from causes to effects.",
+"example": "species → bill length",
+"confused": "flow chart",
+"lessons": [
+"confounding"
+],
+"formula": null
+},
+{
+"id": "causation",
+"term": "causation",
+"def": "Changing one thing would change another.",
+"example": "Moving a switch turns on the light.",
+"confused": "association",
+"lessons": [],
+"formula": null
+},
+{
+"id": "central-limit-theorem",
+"term": "central limit theorem",
+"def": "The mean of many independent draws with finite variance is approximately normally distributed.",
+"example": "Averages of 50 skewed values look bell-shaped.",
+"confused": "law of large numbers",
+"lessons": [
+"sampling-clt"
+],
+"formula": null
+},
+{
+"id": "centroid",
+"term": "centroid",
+"def": "The average position of a group of points.",
+"example": "K-means moves each center to its centroid.",
+"confused": "median",
+"lessons": [
+"clustering"
+],
+"formula": null
+},
+{
+"id": "clustering",
+"term": "clustering",
+"def": "Grouping observations by similarity without labels.",
+"example": "Sorting wines by their chemistry.",
+"confused": "classification",
+"lessons": [
+"clustering"
+],
+"formula": null
+},
+{
+"id": "coefficient",
+"term": "coefficient",
+"def": "The number multiplying a variable in a model.",
+"example": "In y = 3 + 2x the coefficient of x is 2.",
+"confused": "correlation",
+"lessons": [],
+"formula": "correlation-coefficient"
+},
+{
+"id": "collider",
+"term": "collider",
+"def": "A variable caused by two others.",
+"example": "Fame, caused by talent and by looks.",
+"confused": "confounder",
+"lessons": [
+"confounding"
+],
+"formula": null
+},
+{
+"id": "conditional-probability",
+"term": "conditional probability",
+"def": "A probability among the cases that satisfy a condition.",
+"example": "P(rain | dark clouds).",
+"confused": "joint probability",
+"lessons": [
+"conditional-probability"
+],
+"formula": "conditional-probability"
+},
+{
+"id": "confidence-interval",
+"term": "confidence interval",
+"def": "A range from a method that captures the true value in a stated share of repeated samples.",
+"example": "3,627 to 3,774 g.",
+"confused": "credible interval",
+"lessons": [
+"reporting-results",
+"confidence-intervals",
+"reading-papers"
+],
+"formula": "confidence-interval-for-a-mean"
+},
+{
+"id": "confounder",
+"term": "confounder",
+"def": "A common cause of the two variables being compared.",
+"example": "Heat raises ice-cream sales and swimming.",
+"confused": "mediator",
+"lessons": [
+"confounding"
+],
+"formula": null
+},
+{
+"id": "confusion-matrix",
+"term": "confusion matrix",
+"def": "A table of predictions against the truth.",
+"example": "TP, FP, FN and TN.",
+"confused": "correlation matrix",
+"lessons": [
+"classification-metrics"
+],
+"formula": null
+},
+{
+"id": "control-group",
+"term": "control group",
+"def": "The group that does not receive the treatment under study.",
+"example": "Pupils taught by the usual method.",
+"confused": "control variable",
+"lessons": [
+"study-design"
+],
+"formula": null
+},
+{
+"id": "convergence",
+"term": "convergence",
+"def": "Settling towards a fixed value as steps continue.",
+"example": "5, 4, 3.2, 2.56 heads for 0.",
+"confused": "divergence",
+"lessons": [
+"gradient-descent"
+],
+"formula": null
+},
+{
+"id": "correlation",
+"term": "correlation",
+"def": "A number from −1 to 1 for the strength of a straight-line relationship.",
+"example": "r = 0.91",
+"confused": "slope",
+"lessons": [
+"linear-regression"
+],
+"formula": "correlation-coefficient"
+},
+{
+"id": "counterfactual",
+"term": "counterfactual",
+"def": "What would have happened under a different condition.",
+"example": "This patient, untreated.",
+"confused": "prediction",
+"lessons": [
+"difference-in-differences"
+],
+"formula": null
+},
+{
+"id": "covariance",
+"term": "covariance",
+"def": "The average product of two variables' deviations from their means.",
+"example": "Positive when both tend to be high together.",
+"confused": "correlation",
+"lessons": [
+"matrices",
+"expected-value"
+],
+"formula": null
+},
+{
+"id": "covariance-matrix",
+"term": "covariance matrix",
+"def": "A table of variances and covariances for several variables.",
+"example": "Its largest eigenvector is the first principal axis.",
+"confused": "confusion matrix",
+"lessons": [],
+"formula": null
+},
+{
+"id": "coverage",
+"term": "coverage",
+"def": "The share of repeated intervals that contain the true value.",
+"example": "952 of 1,000 intervals.",
+"confused": "confidence level",
+"lessons": [
+"confidence-intervals"
+],
+"formula": null
+},
+{
+"id": "credible-interval",
+"term": "credible interval",
+"def": "A range that contains the parameter with a stated probability, given a prior and the data.",
+"example": "A Bayesian \"95% probability\" range.",
+"confused": "confidence interval",
+"lessons": [],
+"formula": null
+},
+{
+"id": "cross-validation",
+"term": "cross-validation",
+"def": "Repeatedly training on part of the data and testing on the rest.",
+"example": "10 folds.",
+"confused": "bootstrap",
+"lessons": [
+"overfitting"
+],
+"formula": null
+},
+{
+"id": "data-dictionary",
+"term": "data dictionary",
+"def": "A list of variables with meaning, units and codes.",
+"example": "hs_grad: percent of adults, 2009.",
+"confused": "schema",
+"lessons": [],
+"formula": null
+},
+{
+"id": "data-leakage",
+"term": "data leakage",
+"def": "Information from the test data reaching the training process.",
+"example": "Scaling before splitting.",
+"confused": "overfitting",
+"lessons": [],
+"formula": null
+},
+{
+"id": "degrees-of-freedom",
+"term": "degrees of freedom",
+"def": "The number of values free to vary once the estimates are fixed.",
+"example": "n − 1 for a standard deviation.",
+"confused": "sample size",
+"lessons": [],
+"formula": null
+},
+{
+"id": "density",
+"term": "density",
+"def": "A curve whose area gives probability.",
+"example": "The bell curve.",
+"confused": "probability",
+"lessons": [
+"distributions"
+],
+"formula": "normal-density"
+},
+{
+"id": "dependent-variable",
+"term": "dependent variable",
+"def": "The variable a model describes or predicts. Also called outcome.",
+"example": "Body mass.",
+"confused": "independent variable",
+"lessons": [],
+"formula": null
+},
+{
+"id": "derivative",
+"term": "derivative",
+"def": "The slope of a function at a point.",
+"example": "The derivative of x² at 3 is 6.",
+"confused": "average rate",
+"lessons": [
+"derivatives"
+],
+"formula": "derivative-definition"
+},
+{
+"id": "determinant",
+"term": "determinant",
+"def": "The factor by which a matrix changes signed area or volume.",
+"example": "6 means areas grow sixfold.",
+"confused": "eigenvalue",
+"lessons": [
+"matrices"
+],
+"formula": "determinant-of-a-2-2-matrix"
+},
+{
+"id": "difference-in-differences",
+"term": "difference-in-differences",
+"def": "Comparing the change in a treated group with the change in a comparison group.",
+"example": "(112 − 100) − (85 − 80)",
+"confused": "before-and-after comparison",
+"lessons": [
+"difference-in-differences"
+],
+"formula": "difference-in-differences"
+},
+{
+"id": "distribution",
+"term": "distribution",
+"def": "The possible values of a variable and how probability is spread over them.",
+"example": "Binomial, normal.",
+"confused": "dataset",
+"lessons": [
+"distributions"
+],
+"formula": "geometric-distribution"
+},
+{
+"id": "domain",
+"term": "domain",
+"def": "The set of inputs for which a function is defined or supported.",
+"example": "Flippers from 172 to 231 mm.",
+"confused": "range",
+"lessons": [
+"functions"
+],
+"formula": null
+},
+{
+"id": "ecological-fallacy",
+"term": "ecological fallacy",
+"def": "Drawing conclusions about individuals from group data.",
+"example": "From states to people.",
+"confused": "Simpson's paradox",
+"lessons": [],
+"formula": null
+},
+{
+"id": "effect-size",
+"term": "effect size",
+"def": "How large a difference or relationship is.",
+"example": "1.8 fewer errors a week.",
+"confused": "p-value",
+"lessons": [
+"reporting-results",
+"reading-papers",
+"statistical-power",
+"hypothesis-tests"
+],
+"formula": null
+},
+{
+"id": "eigenvector",
+"term": "eigenvector",
+"def": "A direction that a matrix stretches without turning.",
+"example": "The main axis of a cloud of points.",
+"confused": "basis vector",
+"lessons": [
+"matrices"
+],
+"formula": null
+},
+{
+"id": "elasticity",
+"term": "elasticity",
+"def": "The percentage change in one quantity per 1% change in another.",
+"example": "1.05% more CO₂ per 1% more income.",
+"confused": "slope",
+"lessons": [
+"logarithms"
+],
+"formula": null
+},
+{
+"id": "estimator",
+"term": "estimator",
+"def": "A rule for calculating an estimate from data.",
+"example": "The sample mean.",
+"confused": "estimate",
+"lessons": [],
+"formula": "instrumental-variable-wald-estimator"
+},
+{
+"id": "expected-value",
+"term": "expected value",
+"def": "The probability-weighted average of the possible outcomes.",
+"example": "An average loss of $48 a phone.",
+"confused": "most likely value",
+"lessons": [
+"expected-value"
+],
+"formula": "expected-value"
+},
+{
+"id": "exponential-growth",
+"term": "exponential growth",
+"def": "Growth by a constant factor in each period.",
+"example": "7% a year.",
+"confused": "linear growth",
+"lessons": [],
+"formula": null
+},
+{
+"id": "extrapolation",
+"term": "extrapolation",
+"def": "Using a model outside the range of its data.",
+"example": "Predicting mass for a 0 mm flipper.",
+"confused": "interpolation",
+"lessons": [],
+"formula": null
+},
+{
+"id": "false-negative",
+"term": "false negative",
+"def": "A real case that was missed.",
+"example": "Spam in the inbox.",
+"confused": "false positive",
+"lessons": [],
+"formula": null
+},
+{
+"id": "false-positive",
+"term": "false positive",
+"def": "An alarm without a real case.",
+"example": "A genuine letter marked as spam.",
+"confused": "false negative",
+"lessons": [],
+"formula": null
+},
+{
+"id": "feature",
+"term": "feature",
+"def": "An input variable of a model.",
+"example": "Mean radius.",
+"confused": "label",
+"lessons": [],
+"formula": null
+},
+{
+"id": "fixed-effects",
+"term": "fixed effects",
+"def": "A separate intercept for each unit, so that only changes within units are compared.",
+"example": "One intercept per species.",
+"confused": "random effects",
+"lessons": [],
+"formula": null
+},
+{
+"id": "function",
+"term": "function",
+"def": "A rule that gives exactly one output for each input.",
+"example": "Fare from distance.",
+"confused": "equation",
+"lessons": [
+"functions"
+],
+"formula": "logistic-function"
+},
+{
+"id": "gradient",
+"term": "gradient",
+"def": "The vector of partial derivatives, pointing towards the steepest increase.",
+"example": "Subtract it to go downhill.",
+"confused": "slope",
+"lessons": [
+"gradient-descent"
+],
+"formula": "gradient-descent-update"
+},
+{
+"id": "gradient-descent",
+"term": "gradient descent",
+"def": "Minimizing a function by repeated steps against the gradient.",
+"example": "Walking downhill in fog.",
+"confused": "backpropagation",
+"lessons": [],
+"formula": "gradient-descent-update"
+},
+{
+"id": "hallucination",
+"term": "hallucination",
+"def": "Fluent output of an AI system that is not supported by facts.",
+"example": "A reference that does not exist.",
+"confused": "typing error",
+"lessons": [
+"language-models"
+],
+"formula": null
+},
+{
+"id": "histogram",
+"term": "histogram",
+"def": "Bars showing how many values fall into each interval.",
+"example": "Body mass in 200 g bins.",
+"confused": "bar chart",
+"lessons": [],
+"formula": null
+},
+{
+"id": "hypothesis",
+"term": "hypothesis",
+"def": "A statement that evidence could count against.",
+"example": "The two species have the same mean mass.",
+"confused": "theory",
+"lessons": [],
+"formula": null
+},
+{
+"id": "imputation",
+"term": "imputation",
+"def": "Filling in missing values by a stated rule.",
+"example": "Using a prediction from other variables.",
+"confused": "deletion",
+"lessons": [
+"missing-data"
+],
+"formula": null
+},
+{
+"id": "independence",
+"term": "independence",
+"def": "Knowing one event or value tells you nothing about the other.",
+"example": "Two separate coin tosses.",
+"confused": "mutually exclusive",
+"lessons": [
+"conditional-probability"
+],
+"formula": null
+},
+{
+"id": "intercept",
+"term": "intercept",
+"def": "The predicted value when all predictors are zero.",
+"example": "The taxi's starting charge.",
+"confused": "slope",
+"lessons": [
+"functions"
+],
+"formula": null
+},
+{
+"id": "interquartile-range",
+"term": "interquartile range",
+"def": "The width of the middle half of the data.",
+"example": "From 10 to 18 is 8.",
+"confused": "range",
+"lessons": [],
+"formula": "interquartile-range-fences"
+},
+{
+"id": "join",
+"term": "join",
+"def": "Combining tables by matching key values.",
+"example": "Emissions and electricity by country code.",
+"confused": "append",
+"lessons": [
+"joins-and-keys"
+],
+"formula": null
+},
+{
+"id": "key",
+"term": "key",
+"def": "One or more columns that identify each row.",
+"example": "iso_code and year",
+"confused": "index",
+"lessons": [],
+"formula": null
+},
+{
+"id": "language-model",
+"term": "language model",
+"def": "A model that assigns probabilities to the next token given the text so far.",
+"example": "\"the\" is followed by \"river\" with probability 0.4.",
+"confused": "search engine",
+"lessons": [
+"language-models"
+],
+"formula": null
+},
+{
+"id": "law-of-large-numbers",
+"term": "law of large numbers",
+"def": "The sample mean approaches the expected value as the sample grows.",
+"example": "The share of heads settles near 0.5.",
+"confused": "central limit theorem",
+"lessons": [
+"sampling-clt"
+],
+"formula": null
+},
+{
+"id": "learning-rate",
+"term": "learning rate",
+"def": "The size of the step in gradient descent.",
+"example": "0.1",
+"confused": "gradient",
+"lessons": [
+"gradient-descent"
+],
+"formula": null
+},
+{
+"id": "least-squares",
+"term": "least squares",
+"def": "Choosing the model that minimizes the sum of squared residuals.",
+"example": "The regression line.",
+"confused": "least absolute deviations",
+"lessons": [
+"linear-regression"
+],
+"formula": null
+},
+{
+"id": "likelihood",
+"term": "likelihood",
+"def": "The probability (or density) of the data, viewed as a function of the parameter.",
+"example": "Which λ makes these counts most probable?",
+"confused": "probability of the hypothesis",
+"lessons": [],
+"formula": null
+},
+{
+"id": "likelihood-ratio",
+"term": "likelihood ratio",
+"def": "How much more probable the evidence is under one hypothesis than under another.",
+"example": "0.90 / 0.05 = 18",
+"confused": "odds ratio",
+"lessons": [
+"bayes-rule"
+],
+"formula": null
+},
+{
+"id": "literature-review",
+"term": "literature review",
+"def": "A structured account of what earlier studies found and how.",
+"example": "Grouped by method, not listed one by one.",
+"confused": "annotated bibliography",
+"lessons": [
+"reading-papers"
+],
+"formula": null
+},
+{
+"id": "logarithm",
+"term": "logarithm",
+"def": "The power to which a base must be raised to give a number.",
+"example": "log₁₀ 1000 = 3",
+"confused": "square root",
+"lessons": [
+"logarithms",
+"emissions-decomposition"
+],
+"formula": "logarithm-of-a-product"
+},
+{
+"id": "matrix",
+"term": "matrix",
+"def": "A rectangular table of numbers that represents a linear transformation.",
+"example": "A rotation.",
+"confused": "dataset",
+"lessons": [
+"matrices"
+],
+"formula": "determinant-of-a-2-2-matrix"
+},
+{
+"id": "mean",
+"term": "mean",
+"def": "The sum divided by the count.",
+"example": "5 for 2, 4 and 9",
+"confused": "median",
+"lessons": [
+"describing-data",
+"derivatives"
+],
+"formula": "sample-mean"
+},
+{
+"id": "median",
+"term": "median",
+"def": "The middle value after sorting.",
+"example": "4 for 2, 4 and 9",
+"confused": "mean",
+"lessons": [
+"describing-data",
+"bootstrap"
+],
+"formula": null
+},
+{
+"id": "mediator",
+"term": "mediator",
+"def": "A variable on the path from cause to effect.",
+"example": "training → skill → fewer errors",
+"confused": "confounder",
+"lessons": [],
+"formula": null
+},
+{
+"id": "missing-at-random",
+"term": "missing at random",
+"def": "Missingness depends only on what was observed.",
+"example": "Younger people skip the question.",
+"confused": "missing completely at random",
+"lessons": [],
+"formula": null
+},
+{
+"id": "missing-not-at-random",
+"term": "missing not at random",
+"def": "Missingness depends on the missing value itself.",
+"example": "Very high incomes left blank.",
+"confused": "missing at random",
+"lessons": [],
+"formula": null
+},
+{
+"id": "model",
+"term": "model",
+"def": "A simplified description used to understand or predict.",
+"example": "A straight line through points.",
+"confused": "reality",
+"lessons": [],
+"formula": null
+},
+{
+"id": "multiple-testing",
+"term": "multiple testing",
+"def": "Running many tests, which raises the chance of a false alarm.",
+"example": "20 tests, 64% chance of at least one.",
+"confused": "replication",
+"lessons": [],
+"formula": null
+},
+{
+"id": "neural-network",
+"term": "neural network",
+"def": "Layers of weighted sums and bends whose weights are learned.",
+"example": "Two hidden neurons can solve XOR.",
+"confused": "decision tree",
+"lessons": [
+"neural-networks"
+],
+"formula": null
+},
+{
+"id": "normal-distribution",
+"term": "normal distribution",
+"def": "The symmetric bell-shaped distribution given by its mean and standard deviation.",
+"example": "68% lies within one σ.",
+"confused": "uniform distribution",
+"lessons": [],
+"formula": null
+},
+{
+"id": "null-hypothesis",
+"term": "null hypothesis",
+"def": "The model, often of no difference, that a test tries to contradict.",
+"example": "Species labels do not matter.",
+"confused": "alternative hypothesis",
+"lessons": [
+"hypothesis-tests"
+],
+"formula": null
+},
+{
+"id": "odds",
+"term": "odds",
+"def": "The probability of an event divided by the probability of its absence.",
+"example": "3 to 1 is a probability of 0.75.",
+"confused": "probability",
+"lessons": [],
+"formula": null
+},
+{
+"id": "operationalization",
+"term": "operationalization",
+"def": "Turning an idea into something measurable.",
+"example": "\"Education\" becomes \"completed secondary school\".",
+"confused": "definition",
+"lessons": [
+"research-questions"
+],
+"formula": null
+},
+{
+"id": "outlier",
+"term": "outlier",
+"def": "A value far from the others that needs an explanation.",
+"example": "90 minutes among 14s.",
+"confused": "error",
+"lessons": [
+"describing-data"
+],
+"formula": null
+},
+{
+"id": "overfitting",
+"term": "overfitting",
+"def": "Fitting noise in the training data that does not appear elsewhere.",
+"example": "A degree-9 curve through 30 points.",
+"confused": "underfitting",
+"lessons": [
+"overfitting"
+],
+"formula": null
+},
+{
+"id": "p-value",
+"term": "p-value",
+"def": "The probability, if the null model holds, of data at least as extreme as those observed.",
+"example": "p = 0.61",
+"confused": "probability of the null",
+"lessons": [
+"hypothesis-tests"
+],
+"formula": null
+},
+{
+"id": "panel-data",
+"term": "panel data",
+"def": "The same units observed at several times.",
+"example": "Eight countries, 1990 to 2022.",
+"confused": "cross-section",
+"lessons": [
+"difference-in-differences"
+],
+"formula": null
+},
+{
+"id": "parallel-trends",
+"term": "parallel trends",
+"def": "The assumption that two groups would have changed equally without the treatment.",
+"example": "Needed for difference-in-differences.",
+"confused": "equal levels",
+"lessons": [
+"difference-in-differences"
+],
+"formula": null
+},
+{
+"id": "parameter",
+"term": "parameter",
+"def": "An unknown fixed number that describes a population or model.",
+"example": "The true mean.",
+"confused": "statistic",
+"lessons": [],
+"formula": null
+},
+{
+"id": "perplexity",
+"term": "perplexity",
+"def": "The effective number of equally likely choices a language model faces per token.",
+"example": "8",
+"confused": "accuracy",
+"lessons": [
+"language-models"
+],
+"formula": "perplexity"
+},
+{
+"id": "poisson-distribution",
+"term": "Poisson distribution",
+"def": "Counts of independent events that occur at a constant average rate.",
+"example": "Typing errors per page.",
+"confused": "binomial distribution",
+"lessons": [],
+"formula": null
+},
+{
+"id": "population",
+"term": "population",
+"def": "All the units a question is about.",
+"example": "All adults in a country.",
+"confused": "sample",
+"lessons": [
+"research-questions"
+],
+"formula": null
+},
+{
+"id": "power",
+"term": "power",
+"def": "The probability of detecting an effect of a stated size if it exists.",
+"example": "0.80",
+"confused": "significance level",
+"lessons": [
+"statistical-power"
+],
+"formula": "power-rule"
+},
+{
+"id": "precision",
+"term": "precision",
+"def": "The share of alarms that are real.",
+"example": "40 of 50 alarms.",
+"confused": "recall",
+"lessons": [
+"classification-metrics"
+],
+"formula": "precision"
+},
+{
+"id": "preregistration",
+"term": "preregistration",
+"def": "Recording the plan of a study before seeing the outcomes.",
+"example": "A dated public protocol.",
+"confused": "peer review",
+"lessons": [
+"study-design"
+],
+"formula": null
+},
+{
+"id": "principal-component",
+"term": "principal component",
+"def": "A direction of greatest remaining variance in the data.",
+"example": "The long axis of a cloud.",
+"confused": "cluster",
+"lessons": [],
+"formula": null
+},
+{
+"id": "prior",
+"term": "prior",
+"def": "The probability or distribution assumed before seeing the data.",
+"example": "2% of mail is spam.",
+"confused": "posterior",
+"lessons": [],
+"formula": null
+},
+{
+"id": "quartile",
+"term": "quartile",
+"def": "A value that cuts sorted data into quarters.",
+"example": "25% lie below Q1.",
+"confused": "quarter of the range",
+"lessons": [
+"describing-data"
+],
+"formula": "interquartile-range-fences"
+},
+{
+"id": "r-squared",
+"term": "R-squared",
+"def": "The share of the outcome's variation a model accounts for in the sample.",
+"example": "0.55",
+"confused": "correlation",
+"lessons": [
+"linear-regression"
+],
+"formula": null
+},
+{
+"id": "random-seed",
+"term": "random seed",
+"def": "A starting number that makes pseudo-random results repeatable.",
+"example": "default_rng(42)",
+"confused": "random sample",
+"lessons": [
+"reproducible-work"
+],
+"formula": null
+},
+{
+"id": "randomization",
+"term": "randomization",
+"def": "Assigning units to groups by chance.",
+"example": "A coin decides who gets the app.",
+"confused": "random sampling",
+"lessons": [
+"study-design"
+],
+"formula": null
+},
+{
+"id": "recall",
+"term": "recall",
+"def": "The share of real cases that are found. Also called sensitivity.",
+"example": "40 of 60 cases.",
+"confused": "precision",
+"lessons": [
+"classification-metrics"
+],
+"formula": "recall-sensitivity"
+},
+{
+"id": "regression",
+"term": "regression",
+"def": "Modeling the average of an outcome as a function of other variables.",
+"example": "Poverty from school completion.",
+"confused": "correlation",
+"lessons": [
+"linear-regression"
+],
+"formula": null
+},
+{
+"id": "regularization",
+"term": "regularization",
+"def": "Penalizing complexity to reduce overfitting.",
+"example": "Ridge shrinks coefficients.",
+"confused": "standardization",
+"lessons": [],
+"formula": null
+},
+{
+"id": "replication",
+"term": "replication",
+"def": "Repeating a study with new data.",
+"example": "Another team finds the same pattern.",
+"confused": "reproduction",
+"lessons": [],
+"formula": null
+},
+{
+"id": "reproducibility",
+"term": "reproducibility",
+"def": "Getting the same results from the same data and code.",
+"example": "One command rebuilds the table.",
+"confused": "replication",
+"lessons": [
+"research-portfolio",
+"reproducible-work"
+],
+"formula": null
+},
+{
+"id": "residual",
+"term": "residual",
+"def": "An observed value minus the predicted one.",
+"example": "+4.7 points for Washington DC.",
+"confused": "error term",
+"lessons": [
+"linear-regression"
+],
+"formula": null
+},
+{
+"id": "sample",
+"term": "sample",
+"def": "The units actually observed.",
+"example": "342 measured penguins.",
+"confused": "population",
+"lessons": [],
+"formula": "sample-mean"
+},
+{
+"id": "sampling-distribution",
+"term": "sampling distribution",
+"def": "How a statistic varies over repeated samples.",
+"example": "Averages of many samples of 50.",
+"confused": "distribution of the data",
+"lessons": [
+"sampling-clt"
+],
+"formula": null
+},
+{
+"id": "sensitivity-analysis",
+"term": "sensitivity analysis",
+"def": "Checking how results change when assumptions change.",
+"example": "Repeat it without the largest outlier.",
+"confused": "sensitivity",
+"lessons": [],
+"formula": null
+},
+{
+"id": "significance-level",
+"term": "significance level",
+"def": "The false-alarm rate accepted in advance.",
+"example": "α = 0.05",
+"confused": "p-value",
+"lessons": [],
+"formula": null
+},
+{
+"id": "simpson-s-paradox",
+"term": "Simpson's paradox",
+"def": "A pattern in groups that reverses when the groups are pooled.",
+"example": "Bill length and depth in penguins.",
+"confused": "ecological fallacy",
+"lessons": [
+"confounding"
+],
+"formula": null
+},
+{
+"id": "skewness",
+"term": "skewness",
+"def": "Asymmetry of a distribution.",
+"example": "Incomes have a long right tail.",
+"confused": "outlier",
+"lessons": [
+"logarithms"
+],
+"formula": null
+},
+{
+"id": "specificity",
+"term": "specificity",
+"def": "The share of non-cases correctly left alone.",
+"example": "930 of 940",
+"confused": "sensitivity",
+"lessons": [
+"bayes-rule",
+"classification-metrics"
+],
+"formula": null
+},
+{
+"id": "standard-deviation",
+"term": "standard deviation",
+"def": "A typical distance of values from their mean.",
+"example": "459 g among Adelies.",
+"confused": "standard error",
+"lessons": [
+"describing-data"
+],
+"formula": "sample-standard-deviation"
+},
+{
+"id": "standard-error",
+"term": "standard error",
+"def": "The standard deviation of an estimate over repeated samples.",
+"example": "37 g for the mean of 151 birds.",
+"confused": "standard deviation",
+"lessons": [
+"confidence-intervals",
+"sampling-clt"
+],
+"formula": "standard-error-of-a-mean"
+},
+{
+"id": "standardization",
+"term": "standardization",
+"def": "Rescaling to mean 0 and standard deviation 1.",
+"example": "Needed before k-means with mixed units.",
+"confused": "normal distribution",
+"lessons": [
+"clustering"
+],
+"formula": null
+},
+{
+"id": "statistic",
+"term": "statistic",
+"def": "A number calculated from a sample.",
+"example": "The sample median.",
+"confused": "parameter",
+"lessons": [],
+"formula": "one-sample-t-statistic"
+},
+{
+"id": "systematic-review",
+"term": "systematic review",
+"def": "A review that searches, selects and assesses studies by a stated method.",
+"example": "With a published search strategy.",
+"confused": "literature review",
+"lessons": [],
+"formula": null
+},
+{
+"id": "t-distribution",
+"term": "t distribution",
+"def": "A bell shape with heavier tails, used when the spread is estimated.",
+"example": "24 degrees of freedom.",
+"confused": "normal distribution",
+"lessons": [
+"confidence-intervals"
+],
+"formula": null
+},
+{
+"id": "threshold",
+"term": "threshold",
+"def": "The score above which a classifier raises an alarm.",
+"example": "radius > 15",
+"confused": "significance level",
+"lessons": [
+"classification-metrics"
+],
+"formula": null
+},
+{
+"id": "training-data",
+"term": "training data",
+"def": "The data used to fit a model.",
+"example": "160 of 200 rows.",
+"confused": "test data",
+"lessons": [],
+"formula": null
+},
+{
+"id": "type-i-error",
+"term": "type I error",
+"def": "Rejecting a null hypothesis that is true.",
+"example": "A false alarm.",
+"confused": "type II error",
+"lessons": [
+"statistical-power"
+],
+"formula": null
+},
+{
+"id": "type-ii-error",
+"term": "type II error",
+"def": "Failing to reject a null hypothesis that is false.",
+"example": "A missed effect.",
+"confused": "type I error",
+"lessons": [
+"statistical-power"
+],
+"formula": null
+},
+{
+"id": "unbiased",
+"term": "unbiased",
+"def": "Correct on average over repeated samples.",
+"example": "s² with n − 1.",
+"confused": "accurate every time",
+"lessons": [],
+"formula": null
+},
+{
+"id": "underfitting",
+"term": "underfitting",
+"def": "A model too simple to capture the pattern.",
+"example": "A straight line through a wave.",
+"confused": "overfitting",
+"lessons": [],
+"formula": null
+},
+{
+"id": "unit-of-observation",
+"term": "unit of observation",
+"def": "What one row of the data stands for.",
+"example": "A state, not a person.",
+"confused": "sample size",
+"lessons": [
+"research-questions"
+],
+"formula": null
+},
+{
+"id": "validity",
+"term": "validity",
+"def": "Whether a study measures or shows what it claims to.",
+"example": "Does the test measure reading or speed?",
+"confused": "reliability",
+"lessons": [
+"study-design"
+],
+"formula": null
+},
+{
+"id": "variable",
+"term": "variable",
+"def": "A quantity or category that can differ between units.",
+"example": "Species, body mass.",
+"confused": "constant",
+"lessons": [],
+"formula": "omitted-variable-bias"
+},
+{
+"id": "variance",
+"term": "variance",
+"def": "The average squared distance from the mean.",
+"example": "21",
+"confused": "standard deviation",
+"lessons": [
+"expected-value",
+"overfitting"
+],
+"formula": "variance"
+},
+{
+"id": "vector",
+"term": "vector",
+"def": "An ordered list of numbers, often pictured as an arrow.",
+"example": "(3, 4)",
+"confused": "set",
+"lessons": [],
+"formula": null
+},
+{
+"id": "version-control",
+"term": "version control",
+"def": "A system that records every change to files and who made it.",
+"example": "Git",
+"confused": "backup",
+"lessons": [
+"reproducible-work"
+],
+"formula": null
+}
+]
