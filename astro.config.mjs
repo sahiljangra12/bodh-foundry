@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
-export default defineConfig({
+import siteIndex from './src/family/site-index.mjs';
+export default defineConfig({ integrations: [siteIndex()],
   site: (process.env.SITE_ORIGIN || 'https://sahiljangra12.github.io').replace(/^http:/, 'https:'),
   base: process.env.BASE_PATH || '/bodh-foundry',
   trailingSlash: 'always',

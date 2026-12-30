@@ -65,3 +65,4 @@ sub, sup { line-height: 0; font-size: .75em; } .nb { white-space: nowrap; } .mat
 .card3 { width: min(560px, 100%); min-height: 300px; margin: 1.5rem auto; padding: 2rem; display: grid; place-items: center; text-align: center; border-radius: 24px; background: var(--bg2); border: 1px solid var(--line); font-size: 1.3rem; color: var(--ink); font-family: inherit; cursor: pointer; width: 100%; line-height: 1.45; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 @media print {.toc,.btn,.lab .ctl,.no-print,.top{ display: none !important; } body { background: #fff; color: #000; } .lesson { display: block; } }
+:not(pre)>code{overflow-wrap:anywhere}
