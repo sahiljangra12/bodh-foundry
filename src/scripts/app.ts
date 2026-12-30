@@ -1,6 +1,6 @@
 import { $, $$, h, load, save, u } from './store'; import { calculate, search, type Doc } from '../lib/guide';
-const menu = $<HTMLDialogElement>('#menu'), guide = $<HTMLDialogElement>('#guide'), d = document.documentElement;
-$('#menu-btn').onclick = () => menu.showModal(); $('#guide-btn').onclick = () => { guide.showModal(); $('#guide-q').focus(); idx(); };
+const guide = $<HTMLDialogElement>('#guide'), d = document.documentElement;
+$('#guide-btn').onclick = () => { guide.showModal(); $('#guide-q').focus(); idx(); };
 $$('[data-close]').forEach(b => (b.onclick = () => (b.closest('dialog') as HTMLDialogElement).close())); guide.onclick = e => { if (e.target === guide) guide.close(); };
 $('#theme-btn').onclick = () => { d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('bodh:theme', d.dataset.theme); } catch { /* fine */ } dispatchEvent(new CustomEvent('bodh:theme')); };
 addEventListener('keydown', e => { const t = e.target as HTMLElement; if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(t.tagName) && !document.querySelector('dialog[open]')) { e.preventDefault(); $('#guide-btn').click(); } });
