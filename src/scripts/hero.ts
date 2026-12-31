@@ -27,4 +27,4 @@ const stop = () => { cancelAnimationFrame(raf); T = END; draw(END); btn.textCont
 const tick = (now: number) => { T = Math.max(0, now - t0) / 1000; if (T >= END) return stop(); draw(T); raf = requestAnimationFrame(tick); };
 const play = () => { btn.textContent = 'Skip'; t0 = performance.now(); raf = requestAnimationFrame(tick); };
 btn.onclick = () => (T < END ? stop() : play()); theme(); addEventListener('bodh:theme', () => { theme(); draw(T); }); new ResizeObserver(() => { if (T >= END) draw(END); }).observe(cv);
-document.addEventListener('visibilitychange', () => { if (document.hidden && T < END) stop(); }); (document.fonts?.ready ?? Promise.resolve()).then(() => (seen || calm ? stop() : play()));
+document.addEventListener('visibilitychange', () => { if (document.hidden && T < END) stop(); }); (document.fonts?.ready ?? Promise.resolve()).then(() => { if (seen || calm) return stop(); btn.textContent = 'Skip'; T = 0; draw(0); const io = new IntersectionObserver(e => { if (!e[0].isIntersecting) return; io.disconnect(); if (T === 0) play(); }, { threshold: .35 }); io.observe(cv); }); // it starts when the drawing comes into view
